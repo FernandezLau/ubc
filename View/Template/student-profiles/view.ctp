@@ -104,31 +104,38 @@ table{
               <div class="tab-pane" id="student">
                 <div class="clearfix"></div><hr>
                 <div class="row">
-                  <div class="col-md-12 mb-2">        
+                  <div class="col-md-12">        
                     <div id="accordion1" class="according">
                       <div class="card">
                         <div class="card-header">
-                          <a class="card-link" data-toggle="collapse" data-target="#accordion4" style="cursor: pointer"><h5> BASIC INFORMATION </h5></a>
+                          <a class="card-link" data-toggle="collapse" data-target="#accordion2" style="cursor: pointer"><h5> BASIC INFORMATION </h5></a>
                         </div>
-                        <div id="accordion4" class="collapse" data-parent="#accordion1">
+                        <div id="accordion2" class="collapse" data-parent="#accordion1">
                           <div class="panel-body mt-2">
                             <div class="row">
                               <div class="col-md-12">
-                                <table class="table table-bordered table-striped table-hover">
-                                  <tbody>
-                                    <tr ng-repeat="sub in data.EmployeeService">
-                                      <td style="width: 15px;"> {{ $index + 1 }} </td>
-                                      <td class="text-left">{{ sub.service }}</td>
-                                      <td class="text-center">{{ sub.rating }}</td>
-                                      <td class="text-center">{{ sub.date }}</td>
-                                      <td class="text-center">{{ sub.place }}</td>
-                                      <td class="text-left">{{ sub.license_number }}</td>
-                                      <td class="text-center">{{ sub.date_validity }}</td>
+                                <table class="table table-sm table-borderless table-hover  border-0">
+
+                                    <tr>
+                                      <th style="width: 15%" class="text-right"> SEX : </th>
+                                      <td class="uppercase italic" style="width: 25%">{{ data.Student.gender != null ? data.Student.gender : "(Not Set)" }}</td>
                                     </tr>
-                                    <tr ng-if="data.EmployeeService == ''">
-                                      <td class="text-center" colspan="7">No data available.</td>
+                                    <tr>
+                                      <th class="text-right"> NATIONALITY : </th>
+                                      <td class="uppercase italic">{{ data.Student.College.nationality != null ? data.Student.College.nationality : "(Not Set)" }}</td>
+                                    </tr> 
+                                     <tr>
+                                      <th style="width: 15%" class="text-right"> DATE OF BIRTH : </th>
+                                      <td class="uppercase italic" style="width: 25%">{{ data.Student.date_of_birth != null ? data.Student.date_of_birth : "(Not Set)" }}</td>
                                     </tr>
-                                  </tbody>
+                                    <tr>
+                                      <th class="text-right"> PLACE OF BIRTH : </th>
+                                      <td class="uppercase italic">{{ data.Student.birth_place != null ? data.Student.birth_place : "(Not Set)" }}</td>
+                                    </tr>  
+                                    <tr>
+                                      <th class="text-right"> MOBILE # : </th>
+                                      <td class="uppercase italic">{{ data.StudentProfile.contact_no != null ? data.StudentProfile.contact_no : "(Not Set)" }}</td>
+                                    </tr>  
                                 </table>
                               </div>
                             </div>
@@ -137,58 +144,92 @@ table{
                       </div>
                     </div>
                   </div>
-                  <div class="col-md-12">
-                    <div class="clearfix"></div><hr>
-                  </div>
-                  <div class="col-md-12 mb-2">        
+
+                  <!-- ADDRESS INFO -->
+
+                  <div class="col-md-12">        
                     <div id="accordion1" class="according">
                       <div class="card">
                         <div class="card-header">
-                          <a class="card-link" data-toggle="collapse" data-target="#accordion5" style="cursor: pointer"><h5>V. WORK EXPERIENCE<br>(Include private employment.  Start from your recent work) Description of duties should be indicated in the attached Work Experience sheet.</h5></a>
+                          <a class="card-link" data-toggle="collapse" data-target="#accordion3" style="cursor: pointer"><h5> ADDRESS INFORMATION </h5></a>
                         </div>
-                        <div id="accordion5" class="collapse" data-parent="#accordion1">
+                        <div id="accordion3" class="collapse" data-parent="#accordion1">
                           <div class="panel-body mt-2">
-                            <div class="col-md-12" style="width:100%; height:100%; overflow-y:auto;">
-                              <table class="table table-bordered table-striped table-hover">
-                                <thead>
-                                  <tr class="bg-info">
-                                    <th style="width: 15px;" rowspan="2">#</th>
-                                    <th class="text-center" colspan="2"> 28. INCLUSIVE DATES<br>(mm/dd/yyyy) </th>
-                                    <th class="text-center" rowspan="2"> POSITION TITLE<br>(Write in full/Do not abbreviate) </th>
-                                    <th class="text-center" rowspan="2"> DEPARTMENT / AGENCY / OFFICE / COMPANY </th>
-                                    <th class="text-center" rowspan="2"> MONTHLY SALARY </th>
-                                    <th class="text-center" rowspan="2"> SALARY/ JOB/<br>PAY GRADE (if<br>applicable)&<br>STEP  (Format<br>"00-0")/<br>INCREMENT </th>
-                                    <th class="text-center" rowspan="2"> STATUS OF<br>APPOINTMENT </th>
-                                    <th class="text-center" rowspan="2"> GOV'T<br>SERVICE<br>(Y/ N)</th>
-                                  </tr>
-                                  <tr class="bg-info">
-                                    <th class="text-center">From</th>
-                                    <th class="text-center">To</th>
-                                  </tr>
-                                </thead>
-                                <tbody>
-                                  <tr ng-repeat="sub in data.EmployeePreviousEmployer">
-                                    <td style="width: 15px;"> {{ $index + 1 }} </td>
-                                    <td class="text-center">{{ sub.start_date }}</td>
-                                    <td class="text-center">{{ sub.end_date }}</td>
-                                    <td class="text-left uppercase">{{ sub.name }}</td>
-                                    <td class="text-left uppercase">{{ sub.department }}</td>
-                                    <td class="text-right"> {{ sub.salary | number : 2 }} </td>
-                                    <td class="text-left uppercase">{{ sub.grade }}</td>
-                                    <td class="text-left uppercase">{{ sub.description }}</td>
-                                    <td class="text-center">{{ sub.service }}</td>
-                                  </tr>
-                                  <tr ng-if="data.EmployeePreviousEmployer == ''">
-                                    <td class="text-center" colspan="9">No data available.</td>
-                                  </tr>
-                                </tbody>
-                              </table>
+                            <div class="row">
+                              <div class="col-md-12">
+                                <table class="table table-sm table-borderless table-hover border-0">
+
+                                    <tr>
+                                      <th style="width: 15%" class="text-right"> HOUSE # & STREET : </th>
+                                      <td class="uppercase italic" style="width: 25%">{{ data.StudentProfile.house_no != null ? data.StudentProfile.house_no : "(Not Set)" }}</td>
+                                    </tr>
+                                    <tr>
+                                      <th class="text-right"> BARANGAY : </th>
+                                      <td class="uppercase italic">{{ data.StudentProfile.barangay != null ? data.StudentProfile.barangay : "(Not Set)" }}</td>
+                                    </tr> 
+                                     <tr>
+                                      <th style="width: 15%" class="text-right"> TOWN / CITY : </th>
+                                      <td class="uppercase italic" style="width: 25%">{{ data.StudentProfile.town != null ? data.StudentProfile.town : "(Not Set)" }}</td>
+                                    </tr>
+                                    <tr>
+                                      <th class="text-right"> ZIP CODE : </th>
+                                      <td class="uppercase italic">{{ data.StudentProfile.zip_code != null ? data.StudentProfile.zip_code : "(Not Set)" }}</td>
+                                    </tr>  
+                                    <tr>
+                                      <th class="text-right"> PROVINCE : </th>
+                                      <td class="uppercase italic">{{ data.StudentProfile.province != null ? data.StudentProfile.province : "(Not Set)" }}</td>
+                                    </tr>  
+                                </table>
+                              </div>
                             </div>
                           </div>
                         </div>
                       </div>
                     </div>
                   </div>
+
+
+                  <!-- PARENT'S INFO -->
+
+                  <div class="col-md-12">        
+                    <div id="accordion1" class="according">
+                      <div class="card">
+                        <div class="card-header">
+                          <a class="card-link" data-toggle="collapse" data-target="#accordion4" style="cursor: pointer"><h5> PARENT'S INFORMATION </h5></a>
+                        </div>
+                        <div id="accordion4" class="collapse" data-parent="#accordion1">
+                          <div class="panel-body mt-2">
+                            <div class="row">
+                              <div class="col-md-12">
+                                <table class="table table-sm table-borderless table-hover border-0">
+
+                                    <tr>
+                                      <th style="width: 15%" class="text-right"> FATHER'S NAME : </th>
+                                      <td class="uppercase italic" style="width: 25%">{{ data.StudentProfile.father_name != null ? data.StudentProfile.father_name : "(Not Set)" }}</td>
+                                      <th style="width: 15%" class="text-right"> MOTHER'S NAME : </th>
+                                      <td class="uppercase italic" style="width: 25%">{{ data.StudentProfile.mother_name != null ? data.StudentProfile.mother_name : "(Not Set)" }}</td>
+                                    </tr>
+                                    <tr>
+                                      <th style="width: 15%" class="text-right"> FATHER'S OCCUPATION : </th>
+                                      <td class="uppercase italic" style="width: 25%">{{ data.StudentProfile.father_occupation != null ? data.StudentProfile.father_occupation : "(Not Set)" }}</td>
+                                      <th style="width: 15%" class="text-right"> MOTHER'S OCCUPATION : </th>
+                                      <td class="uppercase italic" style="width: 25%">{{ data.StudentProfile.mother_occupation != null ? data.StudentProfile.mother_occupation : "(Not Set)" }}</td>
+                                    </tr> 
+                                     <tr>
+                                      <th style="width: 15%" class="text-right"> FATHER'S MOBILE # : </th>
+                                      <td class="uppercase italic" style="width: 25%">{{ data.StudentProfile.father_no != null ? data.StudentProfile.father_no : "(Not Set)" }}</td>
+                                      <th style="width: 15%" class="text-right"> MOTHER'S MOBILE # : </th>
+                                      <td class="uppercase italic" style="width: 25%">{{ data.StudentProfile.mother_no != null ? data.StudentProfile.mother_no : "(Not Set)" }}</td>
+                                    </tr>  
+                                </table>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                 
                 </div>   
               </div>
 
