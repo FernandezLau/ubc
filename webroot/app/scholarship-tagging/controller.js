@@ -1,4 +1,4 @@
-app.controller('ScholarshipTaggingController', function($scope, ScholarshipTagging) {
+app.controller('ScholarshipTaggingController', function($scope, ScholarshipTagging, Select) {
 
   $scope.today = Date.parse('today').toString('MM/dd/yyyy');
 
@@ -108,7 +108,7 @@ app.controller('ScholarshipTaggingController', function($scope, ScholarshipTaggi
 
 });
 
-app.controller('ScholarshipTaggingAddController', function($scope, ScholarshipTagging) {
+app.controller('ScholarshipTaggingAddController', function($scope, ScholarshipTagging, Select) {
 
  $('.datepicker').datepicker({
 
