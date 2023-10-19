@@ -238,3 +238,193 @@ app.controller('StudentProfileViewController', function($scope, $routeParams, St
   };
 
 });
+
+app.controller('StudentProfileEditController', function($scope, $routeParams, StudentProfile, Select) {
+  
+  $scope.id = $routeParams.id;
+
+  $("#form").validationEngine('attach');
+
+  $('.datepicker').datepicker({
+
+    format:    'mm/dd/yyyy',
+
+    autoclose: true,
+
+    todayHighlight: true,
+
+  });
+
+  Select.get({ code: 'college-list'}, function (e){
+
+    $scope.colleges = e.data;
+
+  });
+
+  Select.get({ code: 'degree-list'}, function (e){
+
+    $scope.degrees = e.data;
+
+  });
+
+  Select.get({ code: 'income-list'}, function (e){
+
+    $scope.incomes = e.data;
+
+  });
+
+  Select.get({ code: 'province-list'}, function (e){
+
+    $scope.provinces = e.data;
+
+  });
+
+  Select.get({ code: 'student-department-list'}, function (e){
+
+    $scope.departments = e.data;
+
+  });
+
+  Select.get({ code: 'student-program-list'}, function (e){
+
+    $scope.programs = e.data;
+
+  });
+
+  Select.get({ code: 'student-curriculum-list'}, function (e){
+
+    $scope.curriculums = e.data;
+
+  });
+
+  // load 
+
+  $scope.load = function() {
+
+    StudentProfile.get({ id: $scope.id }, function(e) {
+
+      $scope.data = e.data;
+
+      $scope.getTown($scope.data.StudentProfile.province_id);
+
+      $scope.getBarangayLoad($scope.data.StudentProfile.town_id);
+
+    });
+
+  }
+
+  $scope.load();
+
+  $scope.getTown = function(id){
+
+    if(id !== undefined && id !== '' && id !== null){
+
+      Select.get({ code: 'town-list',province_id: id}, function (e){
+
+        $scope.towns = e.data;
+
+      });
+
+    }else{
+
+      $scope.towns = [];
+
+    }
+
+  }
+
+  $scope.getBarangayLoad = function(id){
+
+    if(id !== undefined && id !== '' && id !== null){
+
+      Select.get({ code: 'barangay-list',town_id: id}, function (e){
+
+        $scope.barangays = e.data;
+
+      });
+
+    }else{
+
+      $scope.barangays = [];
+      
+    }
+
+  }
+
+  $scope.getBarangay = function(id){
+
+    if(id !== undefined && id !== '' && id !== null){
+
+      Select.get({ code: 'barangay-list',town_id: id}, function (e){
+
+        $scope.barangays = e.data;
+
+      });
+
+      Select.get({ code: 'zip-list',town_id: id}, function (e){
+
+        $scope.data.StudentProfile.zip_code = e.data;
+
+      });
+
+    }else{
+
+      $scope.barangays = [];
+      
+    }
+
+  }
+
+  $scope.cancel = function(){ 
+
+    bootbox.confirm('Are you sure you want to cancel this transaction ?', function(b){
+
+      if(b) {
+        
+        window.location = '#/student-details'; 
+
+      }
+
+    });
+
+  }
+
+  $scope.save = function() {
+
+    valid = $("#form").validationEngine('validate');
+
+    if (valid) {
+
+      StudentProfile.update({id:$scope.id}, $scope.data, function(e) {
+
+        if (e.ok) {
+
+          $.gritter.add({
+
+            title: 'Successful!',
+
+            text:  e.msg,
+
+          });
+
+          window.location = '#/student-details';
+
+        } else {
+
+          $.gritter.add({
+
+            title: 'Warning!',
+
+            text:  e.msg,
+            
+          });
+
+        }
+        
+      }); 
+
+    }
+
+  }
+
+});
