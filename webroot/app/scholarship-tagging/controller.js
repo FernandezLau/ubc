@@ -1,4 +1,4 @@
-app.controller('ScholarshipTaggingController', function($scope, ScholarshipTagging) {
+app.controller('ScholarshipTaggingController', function($scope, ScholarshipTagging, Select) {
 
   $scope.today = Date.parse('today').toString('MM/dd/yyyy');
 
@@ -108,7 +108,7 @@ app.controller('ScholarshipTaggingController', function($scope, ScholarshipTaggi
 
 });
 
-app.controller('ScholarshipTaggingAddController', function($scope, ScholarshipTagging) {
+app.controller('ScholarshipTaggingAddController', function($scope, ScholarshipTagging, Select) {
 
  $('.datepicker').datepicker({
 
@@ -164,126 +164,3 @@ app.controller('ScholarshipTaggingAddController', function($scope, ScholarshipTa
   }
 
 });
-
-// app.controller('RoomTypeViewController', function($scope, $routeParams, RoomType) {
-
-//   $scope.id = $routeParams.id;
-
-//   $scope.data = {};
-
-//   // load 
-//   $scope.load = function() {
-
-//     RoomType.get({ id: $scope.id }, function(e) {
-
-//       $scope.data = e.data;
-
-//     });
-
-//   }
-
-//   $scope.load();  
-
-//   // remove 
-//   $scope.remove = function(data) {
-
-//     bootbox.confirm('Are you sure you want to remove '+ data.code +' ?', function(c) {
-
-//       if (c) {
-
-//         RoomType.remove({ id: data.id }, function(e) {
-
-//           if (e.ok) {
-
-//             $.gritter.add({
-
-//               title: 'Successful!',
-
-//               text:  e.msg,
-
-//             });
-
-//             window.location = "#/room-type";
-
-//           }
-
-//         });
-
-//       }
-
-//     });
-
-//   } 
-
-// });
-
-// app.controller('RoomTypeEditController', function($scope, $routeParams, RoomType) {
-  
-//   $scope.id = $routeParams.id;
-
-
-//   $("#form").validationEngine('attach');
-
-//   $('.datepicker').datepicker({
-
-//     format:    'mm/dd/yyyy',
-
-//     autoclose: true,
-
-//     todayHighlight: true,
-
-//   });
-
-
-//   // load 
-//   $scope.load = function() {
-
-//     RoomType.get({ id: $scope.id }, function(e) {
-
-//       $scope.data = e.data;
-
-//     });
-
-//   }
-
-//   $scope.load();
-
-//   $scope.update = function() {
-
-//     valid = $("#form").validationEngine('validate');
-
-//     if (valid) {
-
-//       RoomType.update({id:$scope.id}, $scope.data, function(e) {
-
-//         if (e.ok) {
-
-//           $.gritter.add({
-
-//             title: 'Successful!',
-
-//             text:  e.msg,
-
-//           });
-
-//           window.location = '#/room-type';
-
-//         } else {
-
-//           $.gritter.add({
-
-//             title: 'Warning!',
-
-//             text:  e.msg,
-            
-//           });
-
-//         }
-        
-//       }); 
-
-//     }
-
-//   }
-
-// });

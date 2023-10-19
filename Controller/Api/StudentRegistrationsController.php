@@ -28,6 +28,8 @@ class StudentRegistrationsController extends AppController {
 
     'CorStudentRegistration',
 
+    'SubjectList',
+
     'AcademicTerm',
 
     'YearLevelTerm',
@@ -1069,6 +1071,31 @@ class StudentRegistrationsController extends AppController {
 
       $this->CorStudentRegistration->save($cor);
       
+      $preregistration_subjects = $request['PreregistrationSubject'];
+
+      $subject_list = array();
+
+      if(!empty($preregistration_subjects)){
+
+        foreach ($preregistration_subjects as $key => $value) {
+            
+          $subject_list[] = array(
+
+            'course_schedule_id' => $value['course_schedule_id'],
+
+            'academic_term_id' => $value['academic_term_id'],
+
+            'student_id' => $value['student_id'],
+
+          );
+
+        }
+
+      }
+
+      $this->SubjectList->create();
+
+      $this->SubjectList->savemany($subject_list);
 
       $response = array(
 
