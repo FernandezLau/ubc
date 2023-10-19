@@ -129349,3 +129349,21 @@ Stack Trace:
 #13 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
 #14 {main}
 >>>>>>> f0377c04800c2e1db412f8bbea5a742c5f27f180
+2023-10-19 13:29:53 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(77): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-19 13:29:54 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(77): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
