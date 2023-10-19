@@ -126,10 +126,10 @@
                              <span class="glyphicon glyphicon-ok" ng-if = "class.academic_term_id"></span>
                           </td>
                           <tr ng-show=" students != null && students != ''">
-                            <th class="text-left" colspan="8">Total number of students : {{ students.length }} </th>
+                            <th class="text-left" colspan="9">Total number of students : {{ students.length }} </th>
                           </tr>    
                           <tr ng-show=" students == null || students == ''">
-                           <td colspan="8">No available data</td>
+                           <td colspan="9">No available data</td>
                           </tr>
                         </div>
                       </div>                    
