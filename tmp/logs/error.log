@@ -126509,3 +126509,285 @@ Request URL: /bicolU/images/img.jpg
 Stack Trace:
 #0 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
 #1 {main}
+2023-10-19 09:34:43 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-19 09:34:44 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-19 09:34:53 Error: [PDOException] SQLSTATE[42S22]: Column not found: 1054 Unknown column 'ScholarshipTagging.academic_term_id' in 'field list'
+Request URL: /bicolU/api/select?academic_term_id=3&code=student-for-tagging&id=6
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(502): PDOStatement->execute(Array)
+#1 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(468): DboSource->_execute('SELECT\r\n\r\n     ...', Array)
+#2 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(715): DboSource->execute('\r\n\r\n        SEL...', Array, Array)
+#3 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(641): DboSource->fetchAll('\r\n\r\n        SEL...', Array)
+#4 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Model.php(3489): DboSource->query('\r\n\r\n        SEL...', false)
+#5 C:\xampp2\htdocs\bicolU\Controller\Api\SelectController.php(357): Model->query('\r\n\r\n        SEL...')
+#6 [internal function]: SelectController->index()
+#7 C:\xampp2\htdocs\bicolU\lib\Cake\Controller\Controller.php(499): ReflectionMethod->invokeArgs(Object(SelectController), Array)
+#8 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#9 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SelectController), Object(CakeRequest))
+#10 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#11 {main}
+2023-10-19 09:35:06 Error: [PDOException] SQLSTATE[42S22]: Column not found: 1054 Unknown column 'ScholarshipTagging.academic_term_id' in 'field list'
+Request URL: /bicolU/api/select?academic_term_id=3&code=student-for-tagging&id=6
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(502): PDOStatement->execute(Array)
+#1 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(468): DboSource->_execute('SELECT\r\n\r\n     ...', Array)
+#2 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(715): DboSource->execute('\r\n\r\n        SEL...', Array, Array)
+#3 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(641): DboSource->fetchAll('\r\n\r\n        SEL...', Array)
+#4 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Model.php(3489): DboSource->query('\r\n\r\n        SEL...', false)
+#5 C:\xampp2\htdocs\bicolU\Controller\Api\SelectController.php(357): Model->query('\r\n\r\n        SEL...')
+#6 [internal function]: SelectController->index()
+#7 C:\xampp2\htdocs\bicolU\lib\Cake\Controller\Controller.php(499): ReflectionMethod->invokeArgs(Object(SelectController), Array)
+#8 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#9 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SelectController), Object(CakeRequest))
+#10 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#11 {main}
+2023-10-19 10:28:34 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-19 10:28:40 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-19 10:28:55 Error: [PDOException] SQLSTATE[42S22]: Column not found: 1054 Unknown column 'ScholarshipTagging.student_id' in 'field list'
+Request URL: /bicolU/api/select?academic_term_id=3&code=student-for-tagging&id=6
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(502): PDOStatement->execute(Array)
+#1 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(468): DboSource->_execute('SELECT\r\n\r\n     ...', Array)
+#2 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(715): DboSource->execute('\r\n\r\n        SEL...', Array, Array)
+#3 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(641): DboSource->fetchAll('\r\n\r\n        SEL...', Array)
+#4 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Model.php(3489): DboSource->query('\r\n\r\n        SEL...', false)
+#5 C:\xampp2\htdocs\bicolU\Controller\Api\SelectController.php(350): Model->query('\r\n\r\n        SEL...')
+#6 [internal function]: SelectController->index()
+#7 C:\xampp2\htdocs\bicolU\lib\Cake\Controller\Controller.php(499): ReflectionMethod->invokeArgs(Object(SelectController), Array)
+#8 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#9 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SelectController), Object(CakeRequest))
+#10 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#11 {main}
+2023-10-19 10:29:11 Error: [PDOException] SQLSTATE[42S22]: Column not found: 1054 Unknown column 'SubjectList.midterm_grade' in 'field list'
+Request URL: /bicolU/api/select?academic_term_id=3&code=student-for-tagging&id=6
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(502): PDOStatement->execute(Array)
+#1 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(468): DboSource->_execute('SELECT\r\n\r\n     ...', Array)
+#2 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(715): DboSource->execute('\r\n\r\n           ...', Array, Array)
+#3 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(641): DboSource->fetchAll('\r\n\r\n           ...', Array)
+#4 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Model.php(3489): DboSource->query('\r\n\r\n           ...', false)
+#5 C:\xampp2\htdocs\bicolU\Controller\Api\SelectController.php(402): Model->query('\r\n\r\n           ...')
+#6 [internal function]: SelectController->index()
+#7 C:\xampp2\htdocs\bicolU\lib\Cake\Controller\Controller.php(499): ReflectionMethod->invokeArgs(Object(SelectController), Array)
+#8 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#9 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SelectController), Object(CakeRequest))
+#10 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#11 {main}
+2023-10-19 10:31:11 Error: [PDOException] SQLSTATE[42S22]: Column not found: 1054 Unknown column 'SubjectList.transaction' in 'where clause'
+Request URL: /bicolU/api/select?academic_term_id=3&code=student-for-tagging&id=6
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(502): PDOStatement->execute(Array)
+#1 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(468): DboSource->_execute('SELECT\r\n\r\n     ...', Array)
+#2 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(715): DboSource->execute('\r\n\r\n           ...', Array, Array)
+#3 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(641): DboSource->fetchAll('\r\n\r\n           ...', Array)
+#4 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Model.php(3489): DboSource->query('\r\n\r\n           ...', false)
+#5 C:\xampp2\htdocs\bicolU\Controller\Api\SelectController.php(402): Model->query('\r\n\r\n           ...')
+#6 [internal function]: SelectController->index()
+#7 C:\xampp2\htdocs\bicolU\lib\Cake\Controller\Controller.php(499): ReflectionMethod->invokeArgs(Object(SelectController), Array)
+#8 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#9 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(SelectController), Object(CakeRequest))
+#10 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#11 {main}
+2023-10-19 11:01:44 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-19 11:01:45 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-19 11:06:53 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-19 11:06:54 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-19 11:15:59 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-19 11:16:44 Error: [PDOException] SQLSTATE[42S02]: Base table or view not found: 1146 Table 'bicol_db.enrollment_schedules' doesn't exist
+Request URL: /bicolU/api/enrollment_schedules
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(502): PDOStatement->execute(Array)
+#1 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(468): DboSource->_execute('SELECT\r\n\r\n     ...', Array)
+#2 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(715): DboSource->execute('SELECT\r\n\r\n     ...', Array, Array)
+#3 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(641): DboSource->fetchAll('SELECT\r\n\r\n     ...', Array)
+#4 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Model.php(3489): DboSource->query('SELECT\r\n\r\n     ...', false)
+#5 C:\xampp2\htdocs\bicolU\Model\EnrollmentSchedule.php(123): Model->query('SELECT\r\n\r\n     ...')
+#6 C:\xampp2\htdocs\bicolU\lib\Cake\Controller\Component\PaginatorComponent.php(205): EnrollmentSchedule->paginate(Array, NULL, NULL, 25, 1, -1, Array)
+#7 C:\xampp2\htdocs\bicolU\lib\Cake\Controller\Controller.php(1107): PaginatorComponent->paginate(Object(EnrollmentSchedule), Array, Array)
+#8 C:\xampp2\htdocs\bicolU\Controller\Api\EnrollmentSchedulesController.php(65): Controller->paginate('EnrollmentSched...')
+#9 [internal function]: EnrollmentSchedulesController->index()
+#10 C:\xampp2\htdocs\bicolU\lib\Cake\Controller\Controller.php(499): ReflectionMethod->invokeArgs(Object(EnrollmentSchedulesController), Array)
+#11 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#12 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(EnrollmentSchedulesController), Object(CakeRequest))
+#13 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#14 {main}
+2023-10-19 11:18:48 Error: [PDOException] SQLSTATE[42S02]: Base table or view not found: 1146 Table 'bicol_db.counseling_intakes' doesn't exist
+Request URL: /bicolU/api/counseling_intakes
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(502): PDOStatement->execute(Array)
+#1 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(468): DboSource->_execute('SELECT\r\n\r\n     ...', Array)
+#2 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(715): DboSource->execute('SELECT\r\n\r\n     ...', Array, Array)
+#3 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(641): DboSource->fetchAll('SELECT\r\n\r\n     ...', Array)
+#4 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Model.php(3489): DboSource->query('SELECT\r\n\r\n     ...', false)
+#5 C:\xampp2\htdocs\bicolU\Model\CounselingIntake.php(122): Model->query('SELECT\r\n\r\n     ...')
+#6 C:\xampp2\htdocs\bicolU\lib\Cake\Controller\Component\PaginatorComponent.php(205): CounselingIntake->paginate(Array, NULL, NULL, 25, 1, -1, Array)
+#7 C:\xampp2\htdocs\bicolU\lib\Cake\Controller\Controller.php(1107): PaginatorComponent->paginate(Object(CounselingIntake), Array, Array)
+#8 C:\xampp2\htdocs\bicolU\Controller\Api\CounselingIntakesController.php(61): Controller->paginate('CounselingIntak...')
+#9 [internal function]: CounselingIntakesController->index()
+#10 C:\xampp2\htdocs\bicolU\lib\Cake\Controller\Controller.php(499): ReflectionMethod->invokeArgs(Object(CounselingIntakesController), Array)
+#11 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#12 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(CounselingIntakesController), Object(CakeRequest))
+#13 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#14 {main}
+2023-10-19 11:30:03 Error: [PDOException] SQLSTATE[42S02]: Base table or view not found: 1146 Table 'bicol_db.enrollment_schedules' doesn't exist
+Request URL: /bicolU/api/enrollment_schedules
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(502): PDOStatement->execute(Array)
+#1 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(468): DboSource->_execute('SELECT\r\n\r\n     ...', Array)
+#2 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(715): DboSource->execute('SELECT\r\n\r\n     ...', Array, Array)
+#3 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(641): DboSource->fetchAll('SELECT\r\n\r\n     ...', Array)
+#4 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Model.php(3489): DboSource->query('SELECT\r\n\r\n     ...', false)
+#5 C:\xampp2\htdocs\bicolU\Model\EnrollmentSchedule.php(123): Model->query('SELECT\r\n\r\n     ...')
+#6 C:\xampp2\htdocs\bicolU\lib\Cake\Controller\Component\PaginatorComponent.php(205): EnrollmentSchedule->paginate(Array, NULL, NULL, 25, 1, -1, Array)
+#7 C:\xampp2\htdocs\bicolU\lib\Cake\Controller\Controller.php(1107): PaginatorComponent->paginate(Object(EnrollmentSchedule), Array, Array)
+#8 C:\xampp2\htdocs\bicolU\Controller\Api\EnrollmentSchedulesController.php(65): Controller->paginate('EnrollmentSched...')
+#9 [internal function]: EnrollmentSchedulesController->index()
+#10 C:\xampp2\htdocs\bicolU\lib\Cake\Controller\Controller.php(499): ReflectionMethod->invokeArgs(Object(EnrollmentSchedulesController), Array)
+#11 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#12 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(EnrollmentSchedulesController), Object(CakeRequest))
+#13 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#14 {main}
+2023-10-19 11:53:02 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-19 11:53:06 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-19 13:14:48 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-19 13:14:49 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-19 13:15:03 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-19 13:15:04 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-19 13:15:06 Error: [PDOException] SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ')' at line 19
+Request URL: /bicolU/api/scholarship_taggings
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(502): PDOStatement->execute(Array)
+#1 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(468): DboSource->_execute('SELECT\r\n\r\n     ...', Array)
+#2 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(715): DboSource->execute('SELECT\r\n\r\n     ...', Array, Array)
+#3 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(641): DboSource->fetchAll('SELECT\r\n\r\n     ...', Array)
+#4 C:\xampp2\htdocs\bicolU\lib\Cake\Model\Model.php(3489): DboSource->query('SELECT\r\n\r\n     ...', false)
+#5 C:\xampp2\htdocs\bicolU\Model\ScholarshipTagging.php(109): Model->query('SELECT\r\n\r\n     ...')
+#6 C:\xampp2\htdocs\bicolU\lib\Cake\Controller\Component\PaginatorComponent.php(220): ScholarshipTagging->paginateCount(Array, -1, Array)
+#7 C:\xampp2\htdocs\bicolU\lib\Cake\Controller\Controller.php(1107): PaginatorComponent->paginate(Object(ScholarshipTagging), Array, Array)
+#8 C:\xampp2\htdocs\bicolU\Controller\Api\ScholarshipTaggingsController.php(57): Controller->paginate('ScholarshipTagg...')
+#9 [internal function]: ScholarshipTaggingsController->index()
+#10 C:\xampp2\htdocs\bicolU\lib\Cake\Controller\Controller.php(499): ReflectionMethod->invokeArgs(Object(ScholarshipTaggingsController), Array)
+#11 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#12 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(ScholarshipTaggingsController), Object(CakeRequest))
+#13 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#14 {main}

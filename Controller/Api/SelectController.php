@@ -333,13 +333,9 @@ class SelectController extends AppController {
 
           StudentRegistration.transaction_date,
 
-          ScholarshipTagging.student_id,
-
-          ScholarshipTagging.academic_term_id,
+          StudentRegistration.transaction_type_id,
 
           StudentRegistration.isofficiallyenrolled,
-
-          StudentRegistration.transaction_type_id,
 
           CONCAT(Student.first_name, ', ', IFNULL(Student.last_name,''),'', IFNULL(CONCAT(' ',Student.middle_name), '')) as full_name
 
@@ -347,20 +343,13 @@ class SelectController extends AppController {
 
           students as Student LEFT JOIN 
 
-          student_registrations  as StudentRegistration ON Student.id = StudentRegistration.student_id LEFT JOIN 
-
-          scholarship_taggings  as ScholarshipTagging ON Student.id = ScholarshipTagging.student_id
-
+          student_registrations  as StudentRegistration ON Student.id = StudentRegistration.student_id 
 
         WHERE 
 
           Student.visible = true $academic_term AND
 
-          StudentRegistration.visible = true AND
-
-          ScholarshipTagging.visible = true
-
-
+          StudentRegistration.visible = true 
 
         GROUP BY 
 
@@ -492,9 +481,9 @@ class SelectController extends AppController {
 
             'transaction_date'           => $data['StudentRegistration']['transaction_date'],
 
-            'student_id'                 => $data['ScholarshipTagging']['student_id'],
+            // 'student_id'                 => $data['ScholarshipTagging']['student_id'],
 
-            'academic_term_id'           => $data['ScholarshipTagging']['academic_term_id'],
+            // 'academic_term_id'           => $data['ScholarshipTagging']['academic_term_id'],
 
             'isofficiallyenrolled'       => $data['StudentRegistration']['isofficiallyenrolled'],
 
