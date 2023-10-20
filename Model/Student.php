@@ -26,11 +26,18 @@ class Student extends AppModel {
 
     ),
 
+    'Department' => array(
+
+      'foreignKey' => 'department_id'
+
+    ),
+
     'StudentMonthlyFamilyIncome' => array(
 
       'foreignKey' => 'income_id'
 
     ),
+
 
     'Degree' => array(
 

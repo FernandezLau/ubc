@@ -93,6 +93,14 @@ class TemplateController extends AppController {
 
   public function student_details__view() {}
 
+  public function student_profiles__index() {}
+
+  public function student_profiles__add() {}
+
+  public function student_profiles__edit() {}
+
+  public function student_profiles__view() {}
+
   //COLLEGE
 
   public function campus__index() {}

@@ -165,6 +165,8 @@
     'import_uploads',
 
     'students',
+
+    'student_profiles',
     
     //COLLEGE
 
@@ -315,6 +317,8 @@
     'referral_slips',
 
     'counseling_intakes',
+
+
 
 
   );
