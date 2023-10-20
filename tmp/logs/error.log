@@ -126791,3 +126791,30 @@ Stack Trace:
 #12 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(ScholarshipTaggingsController), Object(CakeRequest))
 #13 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
 #14 {main}
+2023-10-19 13:57:38 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-19 13:57:40 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 13:02:59 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
