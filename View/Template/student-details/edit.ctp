@@ -96,6 +96,43 @@
                       <input type="text" class="form-control" autocomplete="off" ng-model="data.StudentProfile.contact_no" data-validation-engine="validate[required]">
                     </div>
                   </div>
+                  <div class="clearfix"></div><hr>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label> FATHER'S NAME <i class="required">*</i></label>
+                      <input type="text" class="form-control" autocomplete="off" ng-model="data.StudentProfile.father_name" data-validation-engine="validate[required]">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label> MOTHER'S NAME <i class="required">*</i></label>
+                      <input type="text" class="form-control" autocomplete="off" ng-model="data.StudentProfile.mother_name" data-validation-engine="validate[required]">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label> FATHER'S OCCUPATION <i class="required">*</i></label>
+                      <input type="text" class="form-control" autocomplete="off" ng-model="data.StudentProfile.father_occupation" data-validation-engine="validate[required]">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label> MOTHER'S OCCUPATION <i class="required">*</i></label>
+                      <input type="text" class="form-control" autocomplete="off" ng-model="data.StudentProfile.mother_occupation" data-validation-engine="validate[required]">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label> FATHER'S MOBILE # <i class="required">*</i></label>
+                      <input type="text" class="form-control" autocomplete="off" ng-model="data.StudentProfile.father_no" data-validation-engine="validate[required]">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label> MOTHER'S MOBILE # <i class="required">*</i></label>
+                      <input type="text" class="form-control" autocomplete="off" ng-model="data.StudentProfile.mother_no" data-validation-engine="validate[required]">
+                    </div>
+                  </div>
                 </div>
                 <div class="tab-pane fade show" id="address">
                   <div class="clearfix"></div><hr>

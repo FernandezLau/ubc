@@ -39,6 +39,8 @@
 
     'student-details',
 
+    'student-profiles',
+
     //COLLEGES
 
     'campus',
