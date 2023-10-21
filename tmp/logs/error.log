@@ -130466,3 +130466,3167 @@ Stack Trace:
 #0 C:\xamppLatest\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
 >>>>>>> 9bbaad26dbbdb4d07310b21876280c43de5ea6d3
 #1 {main}
+2023-10-20 14:41:54 Error: [MissingConnectionException] Database connection "Mysql" is missing, or could not be created.
+Exception Attributes: array (
+  'class' => 'Mysql',
+  'message' => 'SQLSTATE[HY000] [1049] Unknown database \'bicol_db\'',
+  'enabled' => true,
+)
+Request URL: /bicolU/login
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Model\Datasource\DboSource.php(278): Mysql->connect()
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Model\ConnectionManager.php(105): DboSource->__construct(Array)
+#2 C:\xampp\htdocs\bicolU\lib\Cake\Model\Model.php(3659): ConnectionManager::getDataSource('default')
+#3 C:\xampp\htdocs\bicolU\lib\Cake\Model\Model.php(1162): Model->setDataSource('default')
+#4 C:\xampp\htdocs\bicolU\lib\Cake\Model\Model.php(3686): Model->setSource('settings')
+#5 C:\xampp\htdocs\bicolU\lib\Cake\Model\Model.php(1757): Model->getDataSource()
+#6 C:\xampp\htdocs\bicolU\Controller\MainController.php(149): Model->save(Array)
+#7 [internal function]: MainController->login()
+#8 C:\xampp\htdocs\bicolU\lib\Cake\Controller\Controller.php(499): ReflectionMethod->invokeArgs(Object(MainController), Array)
+#9 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#10 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(MainController), Object(CakeRequest))
+#11 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#12 {main}
+2023-10-20 14:41:54 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/css/cake.generic.css
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 14:41:54 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/img/cake.power.gif
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 14:43:37 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697784216
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:43:37 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697784216
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:43:37 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 14:43:37 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697784216
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:43:37 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697784216
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:43:37 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697784216
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:43:37 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697784216
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:43:37 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697784216
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:43:37 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697784216
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:43:37 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697784216
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:43:38 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697784216
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:43:38 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697784216
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:54:50 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 14:54:50 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697784890
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:54:51 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697784890
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:54:51 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697784890
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:54:51 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697784890
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:54:51 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 14:54:51 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697784890
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:54:51 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697784890
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:54:51 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697784890
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:54:51 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697784890
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:54:51 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697784890
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:54:51 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697784890
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:54:51 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697784890
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:54:51 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697784890
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:56:36 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 14:56:36 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/controller.js?version=1697784996
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:56:37 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/route.js?version=1697784996
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:56:37 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/service.js?version=1697784996
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:56:37 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697784996
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:56:37 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697784996
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:56:37 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 14:56:37 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697784996
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:56:37 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697784996
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:56:37 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697784996
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:56:37 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697784996
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:56:37 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/service.js?version=1697784996
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:56:37 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/route.js?version=1697784996
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:56:37 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/controller.js?version=1697784996
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:56:37 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697784996
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:56:37 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697784996
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:56:38 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697784996
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:56:38 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697784996
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:56:38 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697784996
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:56:38 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697784996
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:59:17 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/controller.js?version=1697785157
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:59:17 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/service.js?version=1697785157
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:59:17 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/route.js?version=1697785157
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:59:18 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697785157
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:59:18 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697785157
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:59:18 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 14:59:18 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697785157
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:59:18 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697785157
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:59:18 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697785157
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:59:18 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697785157
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:59:18 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/service.js?version=1697785157
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:59:18 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/route.js?version=1697785157
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:59:18 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/controller.js?version=1697785157
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:59:18 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697785157
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:59:18 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697785157
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:59:18 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697785157
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:59:18 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697785157
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:59:19 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697785157
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 14:59:19 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697785157
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:17:34 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/service.js?version=1697786253
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:17:34 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:17:34 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/route.js?version=1697786253
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:17:34 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/controller.js?version=1697786253
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:17:34 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697786253
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:17:34 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697786253
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:17:34 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:17:34 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697786253
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:17:34 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697786253
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:17:35 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697786253
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:17:35 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697786253
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:17:35 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/service.js?version=1697786253
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:17:35 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/route.js?version=1697786253
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:17:35 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/controller.js?version=1697786253
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:17:35 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697786253
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:17:35 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697786253
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:17:35 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697786253
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:17:35 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697786253
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:17:35 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697786253
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:17:35 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697786253
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:18:35 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:18:35 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/controller.js?version=1697786314
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:18:35 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/service.js?version=1697786314
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:18:35 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/route.js?version=1697786314
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:18:35 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697786314
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:18:35 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697786314
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:18:35 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:18:35 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697786314
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:18:36 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697786314
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:18:36 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697786314
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:18:36 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697786314
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:18:36 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/service.js?version=1697786314
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:18:36 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/route.js?version=1697786314
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:18:36 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/controller.js?version=1697786314
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:18:36 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697786314
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:18:36 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697786314
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:18:36 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697786314
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:18:36 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697786314
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:18:36 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697786314
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:18:36 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697786314
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:19:26 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/controller.js?version=1697786366
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:19:27 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/route.js?version=1697786366
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:19:27 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/service.js?version=1697786366
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:19:27 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697786366
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:19:27 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697786366
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:19:27 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:19:27 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697786366
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:19:27 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697786366
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:19:27 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697786366
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:19:27 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697786366
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:19:27 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/service.js?version=1697786366
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:19:27 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/route.js?version=1697786366
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:19:27 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/controller.js?version=1697786366
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:19:27 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697786366
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:19:27 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697786366
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:19:27 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697786366
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:19:28 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697786366
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:19:28 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697786366
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:19:28 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697786366
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:20:23 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/route.js?version=1697786423
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:20:23 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:20:23 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/controller.js?version=1697786423
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:20:23 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/service.js?version=1697786423
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:20:23 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697786423
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:20:23 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697786423
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:20:24 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697786423
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:20:24 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697786423
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:20:24 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697786423
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:20:24 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697786423
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:20:24 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/service.js?version=1697786423
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:20:24 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/route.js?version=1697786423
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:20:24 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/controller.js?version=1697786423
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:20:24 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697786423
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:20:24 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697786423
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:20:24 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697786423
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:20:24 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697786423
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:20:24 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697786423
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:20:25 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697786423
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:22:27 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/route.js?version=1697786546
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:22:27 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/service.js?version=1697786546
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:22:27 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/controller.js?version=1697786546
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:22:27 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697786546
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:22:27 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:22:27 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697786546
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:22:27 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697786546
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:22:27 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697786546
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:22:27 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697786546
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:22:27 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697786546
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:22:27 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/service.js?version=1697786546
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:22:27 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/route.js?version=1697786546
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:22:27 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/controller.js?version=1697786546
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:22:28 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697786546
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:22:28 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697786546
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:22:28 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697786546
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:22:28 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697786546
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:22:28 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697786546
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:22:28 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697786546
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:24:38 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:24:38 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/route.js?version=1697786677
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:24:38 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/service.js?version=1697786677
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:24:38 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/controller.js?version=1697786677
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:24:38 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697786677
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:24:38 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697786677
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:24:38 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:24:38 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697786677
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:24:38 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697786677
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:24:38 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697786677
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:24:38 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697786677
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:24:38 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/service.js?version=1697786677
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:24:38 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/route.js?version=1697786677
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:24:39 Error: [MissingActionException] Action AppController::schedule=course-new() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'schedule=course-new',
+)
+Request URL: /bicolU/app/schedule=course-new/controller.js?version=1697786677
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:24:39 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697786677
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:24:39 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697786677
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:24:39 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697786677
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:24:39 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697786677
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:24:39 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697786677
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:24:39 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697786677
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:26:03 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:26:04 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697786763
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:26:04 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697786763
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:26:04 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697786763
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:26:04 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:26:04 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697786763
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:26:04 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697786763
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:26:04 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697786763
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:26:04 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697786763
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:26:04 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697786763
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:26:04 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697786763
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:26:04 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697786763
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:26:04 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697786763
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:26:04 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697786763
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:26:28 Error: [Exception] FPDF error: Can't open image file: https://localhost/bicolU//assets/img/bu-logo.png
+Request URL: /bicolU/print/curriculums?print=1&program_id=2
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\Controller\Api\fpdf181\fpdf.php(1267): FPDF->Error('Can't open imag...')
+#1 C:\xampp\htdocs\bicolU\Controller\Api\fpdf181\fpdf.php(891): FPDF->_parsepng('https://localho...')
+#2 C:\xampp\htdocs\bicolU\Controller\Api\PrintController.php(1176): FPDF->Image('https://localho...', 85, 10, 25, 25)
+#3 [internal function]: PrintController->curriculums()
+#4 C:\xampp\htdocs\bicolU\lib\Cake\Controller\Controller.php(499): ReflectionMethod->invokeArgs(Object(PrintController), Array)
+#5 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#6 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(PrintController), Object(CakeRequest))
+#7 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#8 {main}
+2023-10-20 15:26:28 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/css/cake.generic.css
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:26:28 Error: [MissingControllerException] Controller class ImgController could not be found.
+Exception Attributes: array (
+  'class' => 'ImgController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/img/cake.power.gif
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:26:28 Error: [MissingControllerException] Controller class Favicon.icoController could not be found.
+Exception Attributes: array (
+  'class' => 'Favicon.icoController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/favicon.ico
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:29:41 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:29:41 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697786980
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:29:41 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697786980
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:29:41 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697786980
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:29:41 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:29:41 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697786980
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:29:41 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697786980
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:29:41 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697786980
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:29:42 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697786980
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:29:42 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697786980
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:29:42 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697786980
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:29:42 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697786980
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:29:42 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697786980
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:29:49 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:29:50 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697786989
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:29:50 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697786989
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:29:50 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:29:50 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697786989
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:29:50 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697786989
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:29:50 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697786989
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:29:50 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697786989
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:29:50 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697786989
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:29:50 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697786989
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:29:50 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697786989
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:29:50 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697786989
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:10 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:31:10 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697787069
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:10 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697787069
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:10 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:31:10 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697787069
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:10 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697787069
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:10 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697787069
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:11 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697787069
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:11 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697787069
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:11 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697787069
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:11 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697787069
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:11 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697787069
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:14 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:31:15 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697787074
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:15 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697787074
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:15 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697787074
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:15 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:31:15 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697787074
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:15 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697787074
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:15 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697787074
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:15 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697787074
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:15 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697787074
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:15 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697787074
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:15 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697787074
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:15 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697787074
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:31:15 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697787074
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:32:49 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:32:49 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697787168
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:32:49 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697787168
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:32:49 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:32:49 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697787168
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:32:49 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697787168
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:32:49 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697787168
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:32:49 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697787168
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:32:49 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697787168
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:32:49 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697787168
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:32:49 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697787168
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:32:49 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697787168
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:34:08 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:34:09 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697787248
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:34:09 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697787248
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:34:09 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697787248
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:34:09 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697787248
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:34:09 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697787248
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:34:09 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697787248
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:34:09 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-20 15:34:10 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697787248
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:34:10 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697787248
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:34:10 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697787248
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:34:10 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697787248
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:34:10 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697787248
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-20 15:34:10 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697787248
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-21 08:03:26 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697846604
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-21 08:03:26 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697846604
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-21 08:03:26 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697846604
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-21 08:03:26 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697846604
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-21 08:03:26 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697846604
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-21 08:03:26 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-21 08:03:26 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697846604
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-21 08:03:26 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/service.js?version=1697846604
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-21 08:03:26 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/route.js?version=1697846604
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-21 08:03:27 Error: [MissingActionException] Action AppController::referral-slip() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'referral-slip',
+)
+Request URL: /bicolU/app/referral-slip/controller.js?version=1697846604
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-21 08:03:27 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/service.js?version=1697846604
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-21 08:03:27 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/route.js?version=1697846604
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}
+2023-10-21 08:03:27 Error: [MissingActionException] Action AppController::counseling-intake() could not be found.
+Exception Attributes: array (
+  'controller' => 'AppController',
+  'action' => 'counseling-intake',
+)
+Request URL: /bicolU/app/counseling-intake/controller.js?version=1697846604
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(193): Controller->invokeAction(Object(CakeRequest))
+#1 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(AppController), Object(CakeRequest))
+#2 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#3 {main}

@@ -200,6 +200,8 @@
 
     'schedule_course_by_students',
 
+    'schedule_course_news',
+
     'course_schedules',
 
     'class_schedules',
