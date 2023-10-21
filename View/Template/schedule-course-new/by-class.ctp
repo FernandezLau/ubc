@@ -1,17 +1,14 @@
-<?php if (hasAccess('student log management/index', $currentUser)): ?>
+<?php if (hasAccess('schedule of courses management/view by class', $currentUser)): ?>
 <div class="row">
   <div class="col-lg-12 mt-3">
-    <div class="card">
+    <div class="card" style="margin-bottom: 20px;">
       <div class="card-body">
-        <h4 class="header-title">STUDENT LOG MANAGEMENT</h4>
+        <h4 class="header-title">SCHEDULE COURSE (NEW) MANAGEMENT</h4>
         <div class="clearfix"></div><hr>
         <div class="col-md-12">
           <div class="row">
             <div class="col-md-8 col-xs-12" style="margin-bottom: 2px;padding-left: 0px">
-              <?php if (hasAccess('student log management/add', $currentUser)): ?>
-                <a href="#/student-log/add" class="btn btn-primary btn-sm btn-min"><i class="fa fa-plus"></i> ADD RECORD </a>
-              <?php endif ?> 
-              <?php if (hasAccess('student log management/print', $currentUser)): ?>
+              <?php if (hasAccess('schedule of courses management/view by class (print)', $currentUser)): ?>
                 <a ng-click="print()" class="btn btn-danger btn-sm btn-min"><i class="fa fa-print"></i> PRINT </a>
               <?php endif ?>
               <button type="button" class="btn btn-warning btn-min" ng-click="reload()"><i class="fa fa-refresh"></i> RELOAD </button>
@@ -19,9 +16,9 @@
             <div class="col-md-4 col-xs-12 pull-right">
               <div class="input-group-prepend">
                 <span class="input-group-text"><i class="fa fa-search"></i></span>
-                <input type="text" class="form-control search" ng-enter="searchy(searchTxt)" placeholder="SEARCH HERE" ng-model="searchTxt">
+                <input type="text" class="form-control search" ng-enter="searchy(searchTxt)" placeholder="SEARCH COLLEGE HERE" ng-model="searchTxt">
               </div>
-              <sup style="font-color:gray">Press Enter to search</sup> 
+              <sup style="font-color:gray">Press Enter to search</sup>
             </div>
           </div>
         </div>
@@ -32,36 +29,26 @@
               <thead>
                 <tr class="bg-info">
                   <th class="w10px" style="width: 50px">#</th>
-                  <th style="width: 600px">STUDENT NAME</th>
-                  <th>DATE</th>
-                  <th>TIME</th>
-                  <th>CONCERN</th>
+                  <th style="width: 200px">COLLEGE CODE</th>
+                  <th>COLLEGE NAME</th>                
                   <th class="w90px"></th>
                 </tr>
               </thead>
               <tbody>
                 <tr ng-repeat="data in datas">
                   <td class="text-center">{{ (paginator.page - 1 ) * paginator.limit + $index + 1 }}</td>
-                  <td class="text-center">{{ data.student_name }}</td>
-                  <td class="text-center">{{ data.date }}</td>
-                  <td class="text-center">{{ data.time }}</td>
-                  <td class="text-center">{{ data.concern }}</td>
+                  <td class="text-center">{{ data.code }}</td>
+                  <td class="text-left">{{ data.name }}</td>
                   <td>
                     <div class="btn-group btn-group-xs">
-                      <?php if (hasAccess('student log management/view', $currentUser)): ?>
-                      	<a href="#/student-log/view/{{ data.id }}" class="btn btn-success" title="VIEW"><i class="fa fa-eye"></i></a>
-                      <?php endif ?> 
-                      <?php if (hasAccess('student log management/edit', $currentUser)): ?>
-                      	<a href="#/student-log/edit/{{ data.id }}" class="btn btn-primary" title="EDIT"><i class="fa fa-edit"></i></a>
-                      <?php endif ?> 
-                      <?php if (hasAccess('student log management/delete', $currentUser)): ?>
-                      <a href="javascript:void(0)" ng-click="remove(data)" class="btn btn-danger" title="DELETE"><i class="fa fa-trash"></i></a>
+                      <?php if (hasAccess('schedule of courses management/view by class (view programs)', $currentUser)): ?>
+                      	<a href="#/schedule-course-new/view-by-class-programs/{{ data.id }}" class="btn btn-success" title="VIEW PROGRAMS"><i class="fa fa-eye"></i></a>
                       <?php endif ?> 
                     </div>
                   </td> 
                 </tr>
                 <tr ng-show="datas == null || datas == ''">
-                  <td colspan="10">No available data</td>
+                  <td colspan="4">No available data</td>
                 </tr>
               </tbody>
             </table>

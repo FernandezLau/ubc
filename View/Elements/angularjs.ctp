@@ -71,6 +71,8 @@
 
     'schedule-courses',
 
+    'schedule-course-new',
+
     'course-schedule',
 
     'class-schedule',
