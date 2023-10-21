@@ -32,7 +32,9 @@ class StudentProfile extends AppModel {
 
         CONCAT(Student.last_name, ', ', IFNULL(Student.first_name,''),'', IFNULL(CONCAT(' ',Student.middle_name), '')) as full_name,
 
-        Student.student_no
+        Student.student_no,
+
+        Student.id
 
       FROM
 

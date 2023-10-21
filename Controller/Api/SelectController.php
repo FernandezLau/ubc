@@ -267,6 +267,44 @@ class SelectController extends AppController {
 
       }
 
+    }else if ($code == 'college-program-list') {
+
+      $id = $this->request->query['college_id'];
+     
+      $tmp = $this->CollegeProgram->find('all', array(
+
+        'conditions' => array(
+
+          'CollegeProgram.visible' => true,
+
+          'CollegeProgram.college_id' => $id
+
+        ),
+
+        'order' => array(
+
+          'CollegeProgram.id' => 'ASC',
+
+        )
+
+      ));
+
+      if(!empty($tmp)){
+
+        foreach ($tmp as $k => $data) {
+
+          $datas[] = array(
+
+            'id'    => $data['CollegeProgram']['id'],
+
+            'value' => $data['CollegeProgram']['code'].' - '.$data['CollegeProgram']['name'],
+
+          );
+
+        }
+
+      }
+
     } else if ($code == 'scholarship-sub-list') {
      
       $tmp = $this->ScholarshipSub->find('all', array(

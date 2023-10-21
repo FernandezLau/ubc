@@ -43,8 +43,8 @@
                   <td class="text-left">{{ data.full_name }}</td>
                   <td>
                     <div class="btn-group btn-group-xs">
-                      <?php if (hasAccess('student profile/edit', $currentUser)): ?>
-                        <a href="#/student-profile/edit/{{ data.id }}" class="btn btn-primary" ng-disabled = "data.status != 0" title="EDIT"><i class="fa fa-edit"></i></a> 
+                      <?php if (hasAccess('student details management/edit', $currentUser)): ?>
+                        <a href="#/student-details/edit/{{ data.student_id }}" class="btn btn-primary" ng-disabled = "data.status != 0" title="EDIT"><i class="fa fa-edit"></i></a> 
                       <?php endif ?>
                       <?php if (hasAccess('student profile/view', $currentUser)): ?>
                         <a href="#/student-profile/view/{{ data.id }}" class="btn btn-success" title="VIEW"><i class="fa fa-eye"></i></a> 

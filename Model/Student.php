@@ -111,6 +111,12 @@ class Student extends AppModel {
 
     $degree_id = @$conditions['degree_id'];
 
+    $academic_term_id = @$conditions['academic_term_id'];
+
+    $program_id = @$conditions['program_id'];
+
+    $year_level = @$conditions['year_level'];
+
     if(@$conditions['view_by_student']){
 
       $order = "ORDER BY Student.last_name ASC,Student.first_name ASC,Student.middle_name ASC";
@@ -227,7 +233,7 @@ class Student extends AppModel {
 
       WHERE
 
-        Student.visible = true $date $college_id $degree_id AND
+        Student.visible = true $date $college_id $academic_term_id $year_level $program_id $degree_id AND
 
         (
 

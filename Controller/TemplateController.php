@@ -101,6 +101,16 @@ class TemplateController extends AppController {
 
   public function student_profiles__view() {}
 
+  public function student_standing__index() {}
+
+  public function student_standing__add() {}
+
+  public function student_standing__edit() {}
+
+  public function student_standing__view() {}
+
+  public function student_no_enrollment__index() {}
+
   //COLLEGE
 
   public function campus__index() {}
