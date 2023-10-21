@@ -172,7 +172,7 @@
                 </li>
               <?php endif ?>
               <li class="nav-link-side nav-schedule-courses-new">
-                <a href="#/schedule-courses-new" onclick="change('schedule-courses-new')">Schedule of Courses Management - New</a>
+                <a href="#/schedule-course-new/view-by-class" onclick="change('schedule-courses-new')">Schedule of Courses Management - New</a>
             </ul>
           </li>
 
