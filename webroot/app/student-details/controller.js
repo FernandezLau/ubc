@@ -493,6 +493,12 @@ app.controller('StudentDetailAddController', function($scope, Student, Select) {
 
   });
 
+  Select.get({ code: 'student-academic-term-list'}, function (e){
+
+    $scope.terms = e.data;
+
+  });
+
   Select.get({ code: 'student-curriculum-list'}, function (e){
 
     $scope.curriculums = e.data;
@@ -702,6 +708,12 @@ app.controller('StudentDetailEditController', function($scope, $routeParams, Stu
   Select.get({ code: 'student-curriculum-list'}, function (e){
 
     $scope.curriculums = e.data;
+
+  });
+
+  Select.get({ code: 'student-academic-term-list'}, function (e){
+
+    $scope.terms = e.data;
 
   });
 
