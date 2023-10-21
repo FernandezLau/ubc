@@ -213,6 +213,12 @@ class TemplateController extends AppController {
 
   public function schedule_courses__by_student_schedule() {}
 
+  public function schedule_course_new__by_class() {}
+
+  public function schedule_course_new__by_class_programs() {}
+
+  public function schedule_course_new__by_class_curriculums() {}
+
   public function course_schedule__index() {}
 
   public function course_schedule__add_faculty() {}
