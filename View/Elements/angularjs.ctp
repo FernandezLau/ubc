@@ -41,6 +41,10 @@
 
     'student-profiles',
 
+    'student-standing',
+
+    'student-no-enrollment',
+
     //COLLEGES
 
     'campus',

@@ -167,6 +167,10 @@
     'students',
 
     'student_profiles',
+
+    'student_standings',
+
+    'student_no_enrollments',
     
     //COLLEGE
 
