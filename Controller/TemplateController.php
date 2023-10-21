@@ -93,6 +93,8 @@ class TemplateController extends AppController {
 
   public function student_details__view() {}
 
+  public function student_details__add_shifter_transferee() {}
+
   public function student_profiles__index() {}
 
   public function student_profiles__add() {}
@@ -100,6 +102,12 @@ class TemplateController extends AppController {
   public function student_profiles__edit() {}
 
   public function student_profiles__view() {}
+
+  public function shifter_transferee__index() {}
+
+  public function shifter_transferee__view() {}
+
+  public function shifter_transferee__edit() {}
 
   //COLLEGE
 

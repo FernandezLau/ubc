@@ -41,6 +41,8 @@
 
     'student-profiles',
 
+    'shifter-transferee',
+
     //COLLEGES
 
     'campus',
