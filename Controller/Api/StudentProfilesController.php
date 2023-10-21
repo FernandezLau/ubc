@@ -123,6 +123,8 @@ class StudentProfilesController extends AppController {
 
          'id'           => $datas['StudentProfile']['id'],
 
+         'student_id'   => $datas['Student']['id'],
+
          'student_no'   => $datas['Student']['student_no'],
 
          'full_name'   => $datas[0]['full_name']

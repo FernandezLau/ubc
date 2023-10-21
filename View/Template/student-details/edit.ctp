@@ -204,6 +204,14 @@
                   <div class="clearfix"></div><hr>
                   <div class="col-md-12">
                     <div class="form-group">
+                      <label> ACADEMIC TERM <i class="required">*</i></label>
+                      <select class="form-control" ng-model="data.Student.academic_term_id" ng-options="opt.id as opt.value for opt in terms"  data-validation-engine="validate[required]">
+                        <option value=""></option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-12">
+                    <div class="form-group">
                       <label> DEGREE <i class="required">*</i></label>
                       <select class="form-control" ng-model="data.Student.degree_id" ng-options="opt.id as opt.value for opt in degrees"  data-validation-engine="validate[required]">
                         <option value=""></option>
