@@ -32,6 +32,14 @@ app.config(function($routeProvider) {
 
     controller: 'StudentDetailViewController',
 
+  })
+
+ .when('/student-details/add-shifter-transferee/:id', {
+
+    templateUrl: tmp + 'student_details__add_shifter_transferee',
+
+    controller: 'StudentDetailAddShifterTransfereeController',
+
   });
 
 });

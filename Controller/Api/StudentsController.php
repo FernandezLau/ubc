@@ -24,6 +24,13 @@ class StudentsController extends AppController {
 
     'Degree',
 
+<<<<<<< HEAD
+    'Student',
+
+    'ShifterTransferee',
+
+=======
+>>>>>>> 846e2499cf875fee557851c5d622982a1f42ba52
     'StudentProfile',
 
     'ClassSchedule',
@@ -1233,6 +1240,47 @@ class StudentsController extends AppController {
 
   }
 
+<<<<<<< HEAD
+  public function api_shifter_transferees($id = null){
+
+    $main = $this->request->data['ShifterTransferee'];
+
+    if($this->ShifterTransferee->save($main)) {
+
+      $response = array(
+
+        'ok'  =>true,
+
+        'msg' =>'Student Shifter/Transferee has been successfully saved.',
+
+        'data'=>$this->request->data
+
+      );
+
+      $this->loadModel('UserLog');
+
+      $this->UserLog->addLogs('Student Shifter/Transferee', 'Add',$main['student_no']); 
+      
+    } else {
+
+      $response = array(
+
+        'ok'  =>true,
+
+        'data'=>$this->request->data,
+
+        'msg' =>'Student Shifter/Transferee cannot saved this time.',
+
+      );
+
+    }
+      
+    $this->set(array(
+
+      'response'   => $response,
+
+      '_serialize' => 'response'
+=======
   public function api_bulk_regular(){
 
     $request = $this->request->data;
@@ -1366,6 +1414,7 @@ class StudentsController extends AppController {
       'response'=>$response,
 
       '_serialize'=>'response'
+>>>>>>> 846e2499cf875fee557851c5d622982a1f42ba52
 
     ));
 

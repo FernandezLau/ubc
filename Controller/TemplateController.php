@@ -93,6 +93,8 @@ class TemplateController extends AppController {
 
   public function student_details__view() {}
 
+  public function student_details__add_shifter_transferee() {}
+
   public function student_profiles__index() {}
 
   public function student_profiles__add() {}
@@ -101,6 +103,13 @@ class TemplateController extends AppController {
 
   public function student_profiles__view() {}
 
+<<<<<<< HEAD
+  public function shifter_transferee__index() {}
+
+  public function shifter_transferee__view() {}
+
+  public function shifter_transferee__edit() {}
+=======
   public function student_standing__index() {}
 
   public function student_standing__add() {}
@@ -110,6 +119,7 @@ class TemplateController extends AppController {
   public function student_standing__view() {}
 
   public function student_no_enrollment__index() {}
+>>>>>>> 846e2499cf875fee557851c5d622982a1f42ba52
 
   //COLLEGE
 
