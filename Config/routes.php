@@ -167,6 +167,8 @@
     'students',
 
     'student_profiles',
+
+    'shifter_transferees',
     
     //COLLEGE
 
