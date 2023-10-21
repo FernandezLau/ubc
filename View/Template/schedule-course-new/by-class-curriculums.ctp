@@ -1,23 +1,26 @@
-<?php if (hasAccess('referral slip management/index', $currentUser)): ?>
+<?php if (hasAccess('schedule of courses management/view by class (view curriculums)', $currentUser)): ?>
 <div class="row">
   <div class="col-lg-12 mt-3">
-    <div class="card">
+    <div class="card" style="margin-bottom: 20px;">
       <div class="card-body">
-        <h4 class="header-title">REFERRAL SLIP MANAGEMENT</h4>
+        <h4 class="header-title">SCHEDULE COURSE (NEW) - VIEW BY CLASSES</h4>
         <div class="clearfix"></div><hr>
         <div class="col-md-12">
           <div class="row">
             <div class="col-md-8 col-xs-12" style="margin-bottom: 2px;padding-left: 0px">
-              <?php if (hasAccess('referral slip management/add', $currentUser)): ?>
-                <a href="#/referral-slip/add" class="btn btn-primary btn-sm btn-min"><i class="fa fa-plus"></i> ADD RECORD </a>
-              <?php endif ?> 
+              <?php if (hasAccess('schedule of courses management/view by class (print)', $currentUser)): ?>
+                <a ng-click="print()" class="btn btn-danger btn-sm btn-min"><i class="fa fa-print"></i> PRINT </a>
+              <?php endif ?>
+              <button type="button" class="btn btn-warning btn-min" ng-click="reload()"><i class="fa fa-refresh"></i> RELOAD </button>
             </div>
             <div class="col-md-4 col-xs-12 pull-right">
               <div class="input-group-prepend">
                 <span class="input-group-text"><i class="fa fa-search"></i></span>
-                <input type="text" class="form-control search" ng-enter="searchy(searchTxt)" placeholder="SEARCH HERE" ng-model="searchTxt">
+                <select class="form-control input-sm uppercase" ng-model="search.semester" ng-change="searchFilter(search)" data-validation-engine="validate[required]" ng-options="opt.id as opt.value for opt in year_level_term" placeholder="FILTER BY SEMESTER">
+                  <option value=""></option>
+                </select>
               </div>
-              <sup style="font-color:gray">Press Enter to search</sup> 
+              <sup style="font-color:gray">Press Enter to search</sup>
             </div>
           </div>
         </div>
@@ -28,12 +31,8 @@
               <thead>
                 <tr class="bg-info">
                   <th class="w10px" style="width: 50px">#</th>
-                  <th>CONTROL NO.</th>
-                  <th>STUDENT NAME</th>
-                  <th>COURSE</th>
-                  <th>YEAR</th>
-                  <th>REASON</th>
-                  
+                  <th>CURRICULUM CODE</th>
+                  <th>CURRICULUM DESCRIPTION</th>                
                   <th class="w90px"></th>
                 </tr>
               </thead>
@@ -41,27 +40,17 @@
                 <tr ng-repeat="data in datas">
                   <td class="text-center">{{ (paginator.page - 1 ) * paginator.limit + $index + 1 }}</td>
                   <td class="text-center">{{ data.code }}</td>
-                  <td class="text-center">{{ data.full_name }}</td>
-                  <td class="text-center">{{ data.course }}</td>
-                  <td class="text-center">{{ data.year }}</td>
-                  <td class="text-center">{{ data.reason }}</td>
-                  
+                  <td class="text-left">{{ data.description }}</td>
                   <td>
                     <div class="btn-group btn-group-xs">
-                      <?php if (hasAccess('referral slip management/view', $currentUser)): ?>
-                      	<a href="#/referral-slip/view/{{ data.id }}" class="btn btn-success" title="VIEW"><i class="fa fa-eye"></i></a>
-                      <?php endif ?> 
-                      <?php if (hasAccess('referral slip management/edit', $currentUser)): ?>
-                      	<a href="#/referral-slip/edit/{{ data.id }}" class="btn btn-primary" title="EDIT"><i class="fa fa-edit"></i></a>
-                      <?php endif ?> 
-                      <?php if (hasAccess('referral slip management/delete', $currentUser)): ?>
-                      <a href="javascript:void(0)" ng-click="remove(data)" class="btn btn-danger" title="DELETE"><i class="fa fa-trash"></i></a>
+                      <?php if (hasAccess('schedule of courses management/view by class (view schedule)', $currentUser)): ?>
+                      	<a href="#/course-schedule/{{ id }}/{{ data.id }}" class="btn btn-success" title="VIEW SCHEDULE"><i class="fa fa-eye"></i></a>
                       <?php endif ?> 
                     </div>
                   </td> 
                 </tr>
                 <tr ng-show="datas == null || datas == ''">
-                  <td colspan="12">No available data</td>
+                  <td colspan="4">No available data</td>
                 </tr>
               </tbody>
             </table>
