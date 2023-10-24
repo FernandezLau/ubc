@@ -165,6 +165,14 @@
     'import_uploads',
 
     'students',
+
+    'student_profiles',
+
+    'shifter_transferees',
+
+    'student_standings',
+
+    'student_no_enrollments',
     
     //COLLEGE
 
@@ -197,6 +205,8 @@
     'schedule_course_by_rooms',
 
     'schedule_course_by_students',
+
+    'schedule_course_news',
 
     'course_schedules',
 
@@ -321,6 +331,8 @@
     'referral_slips',
 
     'counseling_intakes',
+
+
 
 
   );

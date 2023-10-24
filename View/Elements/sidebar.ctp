@@ -37,17 +37,11 @@
 
           <li class="nav-link-side nav-dashboard"><a href="#/dashboard" onclick="change('dashboard')"><i class="fa fa-dashboard"></i> Dashboard </a></li>
           <?php if (hasAccess('curriculum/menu', $currentUser)): ?>
-            <li class="nav-link-side nav-curriculum nav-year-level-term nav-academic-term nav-degree nav-counseling-intake"><a><i class="ti ti-agenda"></i> Curriculum </a>
-              <ul class="nav child_menu collapse collapse-curriculum collapse-year-level-term collapse-academic-term collapse-degree collapse-counseling-intake">
+            <li class="nav-link-side nav-curriculum nav-year-level-term nav-academic-term nav-degree"><a><i class="ti ti-agenda"></i> Curriculum </a>
+              <ul class="nav child_menu collapse collapse-curriculum collapse-year-level-term collapse-academic-term collapse-degree">
                 <?php if (hasAccess('curriculum management/index', $currentUser)): ?>
                   <li class="nav-link-side nav-curriculum">
                     <a href="#/curriculum" onclick="change('curriculum')">Curriculum Management</a>
-                  </li>
-                <?php endif ?>
-
-                <?php if (hasAccess('counseling intake management/index', $currentUser)): ?>
-                  <li class="nav-link-side nav-counseling">
-                    <a href="#/counseling-intake" onclick="change('counseling-intake')">Counseling Intake Management</a>
                   </li>
                 <?php endif ?>
 
@@ -178,7 +172,7 @@
                 </li>
               <?php endif ?>
               <li class="nav-link-side nav-schedule-courses-new">
-                <a href="#/schedule-courses-new" onclick="change('schedule-courses-new')">Schedule of Courses Management - New</a>
+                <a href="#/schedule-course-new/view-by-class" onclick="change('schedule-courses-new')">Schedule of Courses Management - New</a>
             </ul>
           </li>
 
@@ -459,22 +453,7 @@
               </ul>
             </li>
           <?php endif ?>
-
-          <?php if (hasAccess('health and medical service/menu', $currentUser)): ?>
-            <li class="nav-link-side nav-student-log "><a><i class="fa fa-medkit"></i> Health and Medical Service </a>
-              <ul class="nav child_menu collapse collapse-student-log">
-            <?php if (hasAccess('student log management/index', $currentUser)): ?>
-              <li class="nav-link-side nav-student-log">
-                <a href="#/student-log" onclick="change('student-log')">Student Log</a>
-              </li>
-            <?php endif ?>
-
-            
-              </ul>
-            </li>
-          <?php endif ?>
               
-
           <li class="nav-link-side nav-permissions nav-roles nav-users nav-user-logs nav-backup"><a><i class="fa fa-cog"></i> Settings </a>
             <ul class="nav child_menu_bot collapse collapse-permissions collapse-roles collapse-users collapse-user-logs collapse-backup">
               <?php if (hasAccess('organization information/index', $currentUser)): ?>

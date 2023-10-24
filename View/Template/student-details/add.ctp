@@ -96,6 +96,43 @@
                       <input type="text" class="form-control" autocomplete="off" ng-model="data.StudentProfile.contact_no" data-validation-engine="validate[required]">
                     </div>
                   </div>
+                  <div class="clearfix"></div><hr>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label> FATHER'S NAME <i class="required">*</i></label>
+                      <input type="text" class="form-control" autocomplete="off" ng-model="data.StudentProfile.father_name" data-validation-engine="validate[required]">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label> MOTHER'S NAME <i class="required">*</i></label>
+                      <input type="text" class="form-control" autocomplete="off" ng-model="data.StudentProfile.mother_name" data-validation-engine="validate[required]">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label> FATHER'S OCCUPATION <i class="required">*</i></label>
+                      <input type="text" class="form-control" autocomplete="off" ng-model="data.StudentProfile.father_occupation" data-validation-engine="validate[required]">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label> MOTHER'S OCCUPATION <i class="required">*</i></label>
+                      <input type="text" class="form-control" autocomplete="off" ng-model="data.StudentProfile.mother_occupation" data-validation-engine="validate[required]">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label> FATHER'S MOBILE # <i class="required">*</i></label>
+                      <input type="text" class="form-control" autocomplete="off" ng-model="data.StudentProfile.father_no" data-validation-engine="validate[required]">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label> MOTHER'S MOBILE # <i class="required">*</i></label>
+                      <input type="text" class="form-control" autocomplete="off" ng-model="data.StudentProfile.mother_no" data-validation-engine="validate[required]">
+                    </div>
+                  </div>
                 </div>
                 <div class="tab-pane fade show" id="address">
                   <div class="clearfix"></div><hr>
@@ -167,6 +204,14 @@
                   <div class="clearfix"></div><hr>
                   <div class="col-md-12">
                     <div class="form-group">
+                      <label> ACADEMIC TERM <i class="required">*</i></label>
+                      <select class="form-control" ng-model="data.Student.academic_term_id" ng-options="opt.id as opt.value for opt in terms"  data-validation-engine="validate[required]">
+                        <option value=""></option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-12">
+                    <div class="form-group">
                       <label> DEGREE <i class="required">*</i></label>
                       <select class="form-control" ng-model="data.Student.degree_id" ng-options="opt.id as opt.value for opt in degrees"  data-validation-engine="validate[required]">
                         <option value=""></option>
@@ -176,7 +221,7 @@
                   <div class="col-md-12" >
                     <div class="form-group">
                       <label> YEAR LEVEL <i class="required">*</i></label>
-                      <select class="form-control" ng-model="data.Student.year_level" data-validation-engine="validate[required]">
+                      <select class="form-control" ng-model="data.Student.year_level" data-validation-engine="validate[required]" ng-change = "getData()">
                         <option value=""></option>
                         <option value="1">First Year</option>
                         <option value="2">Second Year</option>

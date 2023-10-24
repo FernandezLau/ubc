@@ -26,11 +26,18 @@ class Student extends AppModel {
 
     ),
 
+    'Department' => array(
+
+      'foreignKey' => 'department_id'
+
+    ),
+
     'StudentMonthlyFamilyIncome' => array(
 
       'foreignKey' => 'income_id'
 
     ),
+
 
     'Degree' => array(
 
@@ -103,6 +110,12 @@ class Student extends AppModel {
     $college_id = @$conditions['college_id'];
 
     $degree_id = @$conditions['degree_id'];
+
+    $academic_term_id = @$conditions['academic_term_id'];
+
+    $program_id = @$conditions['program_id'];
+
+    $year_level = @$conditions['year_level'];
 
     if(@$conditions['view_by_student']){
 
@@ -220,7 +233,7 @@ class Student extends AppModel {
 
       WHERE
 
-        Student.visible = true $date $college_id $degree_id AND
+        Student.visible = true $date $college_id $academic_term_id $year_level $program_id $degree_id AND
 
         (
 
