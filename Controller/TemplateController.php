@@ -361,6 +361,24 @@ class TemplateController extends AppController {
 
   public function table_of_fees__view() {}
 
+  public function student_billing__index() {}
+
+  public function student_billing__add() {}
+
+  public function student_billing__edit() {}
+
+  public function student_billing__view() {}
+
+  public function validation__index() {}
+
+  public function debit_credit__index() {}
+
+  public function debit_credit__add() {}
+
+  public function debit_credit__edit() {}
+
+  public function debit_credit__view() {}  
+
   //FACULTY
 
   public function faculty__index() {}

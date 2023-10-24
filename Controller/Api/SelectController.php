@@ -101,7 +101,9 @@ class SelectController extends AppController {
 
     'ScholarshipSub',
 
-    'ReferralSlip'
+    'ReferralSlip',
+
+    'Account'
 
   );
 	
@@ -1468,7 +1470,7 @@ class SelectController extends AppController {
 
       }
 
-    } else if ($code == 'account-list') {
+    } else if ($code == 'account-list') { 
 
       $tmp = $this->ChartOfAccount->find('all', array(
 
@@ -1495,6 +1497,40 @@ class SelectController extends AppController {
             'id'    => $data['ChartOfAccount']['id'],
 
             'value' => $data['ChartOfAccount']['name'],
+
+          );
+
+        }
+
+      }
+
+    } else if ($code == 'account-list-billing') { 
+
+      $tmp = $this->Account->find('all', array(
+
+        'conditions' => array(
+
+          'Account.visible' => true,
+
+        ),
+
+        'order' => array(
+
+          'Account.id' => 'ASC',
+
+        )
+
+      ));
+
+      if(!empty($tmp)){
+
+        foreach ($tmp as $k => $data) {
+
+          $datas[] = array(
+
+            'id'    => $data['Account']['id'],
+
+            'value' => $data['Account']['code']. ' - ' .$data['Account']['name'],
 
           );
 
