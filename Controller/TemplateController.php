@@ -93,6 +93,32 @@ class TemplateController extends AppController {
 
   public function student_details__view() {}
 
+  public function student_details__add_shifter_transferee() {}
+
+  public function student_profiles__index() {}
+
+  public function student_profiles__add() {}
+
+  public function student_profiles__edit() {}
+
+  public function student_profiles__view() {}
+
+  public function shifter_transferee__index() {}
+
+  public function shifter_transferee__view() {}
+
+  public function shifter_transferee__edit() {}
+
+  public function student_standing__index() {}
+
+  public function student_standing__add() {}
+
+  public function student_standing__edit() {}
+
+  public function student_standing__view() {}
+
+  public function student_no_enrollment__index() {}
+
   //COLLEGE
 
   public function campus__index() {}
@@ -204,6 +230,12 @@ class TemplateController extends AppController {
   public function schedule_courses__by_student() {}
 
   public function schedule_courses__by_student_schedule() {}
+
+  public function schedule_course_new__by_class() {}
+
+  public function schedule_course_new__by_class_programs() {}
+
+  public function schedule_course_new__by_class_curriculums() {}
 
   public function course_schedule__index() {}
 
@@ -474,6 +506,22 @@ class TemplateController extends AppController {
   public function category__edit() {}
 
   public function category__view() {}
+
+  public function credit_scholarship__index() {}
+
+  //CASHIER
+
+  public function payment__index() {}
+
+  public function daily_collection__index() {}  
+
+  public function report__index() {}
+
+  public function receipt__index() {}
+
+  public function open_payment__index() {}
+
+  public function other_payment__index() {}
 
   public function scholarship__index() {}
 

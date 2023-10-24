@@ -39,6 +39,16 @@
 
     'student-details',
 
+    'student-profiles',
+
+    'shifter-transferee',
+
+    'student-standing',
+
+    'student-no-enrollment',
+
+    'student',
+
     //COLLEGES
 
     'campus',
@@ -64,6 +74,8 @@
     'room-type',
 
     'schedule-courses',
+
+    'schedule-course-new',
 
     'course-schedule',
 
@@ -160,6 +172,20 @@
     'student-registration',
 
     'student-subject-list',
+
+    //CASHIER
+
+    'payment',
+
+    'daily-collection',
+
+    'report',
+
+    'receipt',
+
+    'open-payment',
+
+    'other-payment',
     
     //SCHOLARSHIP
 
@@ -168,6 +194,8 @@
     'category',
 
     'scholarship',
+
+    'credit-scholarship',
 
     'bulk-scholarship-tagging',
 

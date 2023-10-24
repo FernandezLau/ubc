@@ -24,8 +24,13 @@ class StudentsController extends AppController {
 
     'Degree',
 
+<<<<<<< HEAD
     'Student',
 
+    'ShifterTransferee',
+
+=======
+>>>>>>> 846e2499cf875fee557851c5d622982a1f42ba52
     'StudentProfile',
 
     'ClassSchedule',
@@ -142,6 +147,41 @@ class StudentsController extends AppController {
 
     }
 
+    $conditions['academic_term_id'] = '';
+
+    if (isset($this->request->query['academic_term_id'])) {
+
+      $academic_term_id = $this->request->query['academic_term_id'];
+
+      $conditions['academic_term_id'] = "AND Student.academic_term_id = $academic_term_id";
+
+      $conditionsPrint .= '&academic_term_id='.$academic_term_id;
+
+    }
+
+    $conditions['program_id'] = '';
+
+    if (isset($this->request->query['program_id'])) {
+
+      $program_id = $this->request->query['program_id'];
+
+      $conditions['program_id'] = "AND Student.program_id = $program_id";
+
+      $conditionsPrint .= '&program_id='.$program_id;
+
+    }
+    $conditions['year_level'] = '';
+
+    if (isset($this->request->query['year_level'])) {
+
+      $year_level = $this->request->query['year_level'];
+
+      $conditions['year_level'] = "AND Student.year_level = $year_level";
+
+      $conditionsPrint .= '&year_level='.$year_level;
+
+    }
+
     $this->paginate = array('Student'=>array(
 
       'conditions' => $conditions,
@@ -161,6 +201,75 @@ class StudentsController extends AppController {
     if(!empty($tmpData)){
 
       foreach ($tmpData as $datas) {
+
+        $id = $datas['Student']['id'];
+
+        $acad_term = $datas['Student']['academic_term_id'];
+
+        $subjects = $this->SubjectList->find("all",array(
+
+          'conditions' => array(
+
+            'SubjectList.visible' => true,
+
+            'SubjectList.student_id'      => $id,
+
+            'SubjectList.academic_term_id' => $acad_term
+
+          )
+
+        ));
+
+        $gwa=0;
+
+        $sum = 0;
+
+        if(!empty($subjects)){
+
+          foreach ($subjects as $sub) {
+
+            $sum += $sub['SubjectList']['final_grade'];
+
+          }
+
+        }
+
+        if($sum!=0 && $gwa !=0){
+          $gwa = $sum/count($subjects);
+        }
+
+        $year_level = '';
+
+        if($datas['Student']['year_level']==1){
+
+          $year_level = 'First Year';
+
+        }else if($datas['Student']['year_level']==2){
+
+          $year_level = 'Second Year';
+
+        }else if($datas['Student']['year_level']==3){
+
+          $year_level = 'Third Year';
+
+        }else if($datas['Student']['year_level']==4){
+
+          $year_level = 'Fourth Year';
+
+        }else if($datas['Student']['year_level']==5){
+
+          $year_level = 'Fifth Year';
+
+        }else if($datas['Student']['year_level']==6){
+
+          $year_level = 'Sixth Year';
+
+        }else if($datas['Student']['year_level']==7){
+
+          $year_level = 'Seventh Year';
+
+        }
+
 
         $types[] = array(
 
@@ -182,11 +291,15 @@ class StudentsController extends AppController {
 
          'year_level'   => $datas['Student']['year_level'],
 
+         'year'         => $year_level,
+
          'no_registration' => $datas['Student']['no_registration'],
 
          'regular'      => $datas['Student']['regular_yes'] ? 'True' : 'False',
 
-         'active'       => $datas['Student']['active'] ? 'True' : 'False'
+         'active'       => $datas['Student']['active'] ? 'True' : 'False',
+
+         'gwa'          => round($gwa,2)
 
        );
 
@@ -1122,6 +1235,186 @@ class StudentsController extends AppController {
       'response'   => $response,
 
       '_serialize' => 'response',
+
+    ));
+
+  }
+
+<<<<<<< HEAD
+  public function api_shifter_transferees($id = null){
+
+    $main = $this->request->data['ShifterTransferee'];
+
+    if($this->ShifterTransferee->save($main)) {
+
+      $response = array(
+
+        'ok'  =>true,
+
+        'msg' =>'Student Shifter/Transferee has been successfully saved.',
+
+        'data'=>$this->request->data
+
+      );
+
+      $this->loadModel('UserLog');
+
+      $this->UserLog->addLogs('Student Shifter/Transferee', 'Add',$main['student_no']); 
+      
+    } else {
+
+      $response = array(
+
+        'ok'  =>true,
+
+        'data'=>$this->request->data,
+
+        'msg' =>'Student Shifter/Transferee cannot saved this time.',
+
+      );
+
+    }
+      
+    $this->set(array(
+
+      'response'   => $response,
+
+      '_serialize' => 'response'
+=======
+  public function api_bulk_regular(){
+
+    $request = $this->request->data;
+
+    if(!empty($request)){
+
+      foreach ($request as $key => $value) {
+
+          $this->Student->create();
+
+          $this->Student->save(array(
+
+            'id' => $value['student_id'],
+
+            'regular_yes' => $value['regular_yes']
+
+          ));
+
+      }
+
+    }
+
+
+    $response = array(
+
+      'ok'   => true,   
+
+      'msg'  => 'Student status updated successfully.'
+
+    );
+
+    $this->loadModel('UserLog');
+
+    $this->UserLog->addLogs('Student Standing', 'Bulk Regular/irregular Student',''); 
+
+    $this->set(array(
+
+      'response'=>$response,
+
+      '_serialize'=>'response'
+
+    ));
+
+  }
+
+  public function api_bulk_promote(){
+
+    $request = $this->request->data;
+
+    if(!empty($request)){
+
+      foreach ($request as $key => $value) {
+
+          $this->Student->create();
+
+          $this->Student->save(array(
+
+            'id' => $value['student_id'],
+
+            'year_level' => $value['promote']
+
+          ));
+
+      }
+
+    }
+
+
+    $response = array(
+
+      'ok'   => true,   
+
+      'msg'  => 'Students promoted successfully.'
+
+    );
+
+    $this->loadModel('UserLog');
+
+    $this->UserLog->addLogs('Student Standing', 'Bulk Promote Student',''); 
+
+    $this->set(array(
+
+      'response'=>$response,
+
+      '_serialize'=>'response'
+
+    ));
+
+  }
+
+  public function api_single_regular(){
+
+    $request = $this->request->data;
+
+    $this->Student->create();
+
+    if($this->Student->save($request)){
+
+      //EMAIL VERIFICATION
+
+      $response = array(
+
+        'ok'   => true,
+
+        'data' => $request,       
+
+        'msg'  => 'Student status updated successfully.'
+
+      );
+
+      $this->loadModel('UserLog');
+
+      $this->UserLog->addLogs('Student Standing', 'Single Regular/irregular Student',''); 
+
+    } else {
+
+      $response = array(
+
+        'ok'   => false,
+
+        'data' => $request,
+
+        'msg'  =>'Student status cannot be updated successfully.'
+
+      );
+
+    }
+
+    $this->set(array(
+
+      'response'=>$response,
+
+      '_serialize'=>'response'
+>>>>>>> 846e2499cf875fee557851c5d622982a1f42ba52
 
     ));
 
