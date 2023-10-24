@@ -240,6 +240,12 @@
 
     'table_of_fees',
 
+    'student_billings',
+
+    'validations',
+
+    'debit_credits',
+
     //REGISTRATION
 
     'student_advisings',

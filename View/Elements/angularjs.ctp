@@ -106,6 +106,12 @@
     'account-fees',
 
     'table-of-fees',
+
+    'student-billing',
+
+    'validation',
+
+    'debit-credit',
     
     //FACULTY
 

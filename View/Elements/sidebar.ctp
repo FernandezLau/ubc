@@ -1,6 +1,6 @@
-<div class="col-md-3 left_col menu_fixed">
-  <div class="left_col scroll-view">
-    <div class="navbar nav_title" style="border: 0;">
+<div class="col-md-3 left_col menu_fixed font-change" id="sidebar">
+  <div class="left_col scroll-view" id="sidebarLeft">
+    <div class="navbar nav_title" style="border: 0;" id="sidebarName">
       <a href="#/dashboard" class="site_title">&nbsp;<img width="45" height="45" src="<?php echo $this->base ?>/assets/img/bu-logo.png"> <span>Bicol University</span></a>
     </div>
 
@@ -31,7 +31,7 @@
     <br />
 
     <!-- sidebar menu -->
-    <div id="sidebar-menu" class="main_menu_side hidden-print main_menu">
+    <div id="sidebar-menu" class="main_menu_side hidden-print main_menu bg-change">
       <div class="menu_section">  
         <ul class="nav side-menu">
 
@@ -274,7 +274,7 @@
                   <a href="#/student-ledger" onclick="change('student-ledger')">Student Ledger</a>
                 </li>
                 <li class="nav-link-side nav-assessment-billing">
-                  <a href="#/assessment-billing" onclick="change('assessment-billing')">Assessment/Billing</a>
+                  <a href="#/student-billing" onclick="change('assessment-billing')">Assessment/Billing</a>
                 </li>
                 <li class="nav-link-side nav-validation">
                   <a href="#/validation" onclick="change('validation')">Validation</a>
@@ -476,7 +476,7 @@
               
 
           <li class="nav-link-side nav-permissions nav-roles nav-users nav-user-logs nav-backup"><a><i class="fa fa-cog"></i> Settings </a>
-            <ul class="nav child_menu collapse collapse-permissions collapse-roles collapse-users collapse-user-logs collapse-backup">
+            <ul class="nav child_menu_bot collapse collapse-permissions collapse-roles collapse-users collapse-user-logs collapse-backup">
               <?php if (hasAccess('organization information/index', $currentUser)): ?>
                 <li class="nav-link-side nav-settings">
                   <a href="#/settings" onclick="change('settings')"> Organization Information </a>
