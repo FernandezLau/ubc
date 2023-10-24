@@ -12,11 +12,7 @@ app.factory("Student", function($resource) {
 
 });
 
-<<<<<<< HEAD
-app.factory("StudentRegistration", function($resource) {
-=======
- app.factory("StudentBulkRegular", function($resource) {
->>>>>>> 846e2499cf875fee557851c5d622982a1f42ba52
+app.factory("StudentBulkRegular", function($resource) {
 
   return $resource( api + "students/bulk_regular/:id", { id: '@id', search: '@search' }, {
 
