@@ -41,13 +41,13 @@
 
     'student-profiles',
 
-<<<<<<< HEAD
     'shifter-transferee',
-=======
+
     'student-standing',
 
     'student-no-enrollment',
->>>>>>> 846e2499cf875fee557851c5d622982a1f42ba52
+
+    'student',
 
     //COLLEGES
 
@@ -166,6 +166,20 @@
     'student-registration',
 
     'student-subject-list',
+
+    //CASHIER
+
+    'payment',
+
+    'daily-collection',
+
+    'report',
+
+    'receipt',
+
+    'open-payment',
+
+    'other-payment',
     
     //SCHOLARSHIP
 
@@ -174,6 +188,8 @@
     'category',
 
     'scholarship',
+
+    'credit-scholarship',
 
     'bulk-scholarship-tagging',
 
