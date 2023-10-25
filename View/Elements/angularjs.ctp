@@ -41,13 +41,11 @@
 
     'student-profiles',
 
-<<<<<<< HEAD
     'shifter-transferee',
-=======
+
     'student-standing',
 
     'student-no-enrollment',
->>>>>>> 846e2499cf875fee557851c5d622982a1f42ba52
 
     //COLLEGES
 
