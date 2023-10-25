@@ -46,6 +46,11 @@
     'student-standing',
 
     'student-no-enrollment',
+<<<<<<< HEAD
+=======
+
+    'student',
+>>>>>>> 9dfc838b30557c119b6886c677cd4a57a4127e7e
 
     //COLLEGES
 
@@ -116,6 +121,12 @@
     'account-fees',
 
     'table-of-fees',
+
+    'student-billing',
+
+    'validation',
+
+    'debit-credit',
     
     //FACULTY
 
@@ -164,6 +175,20 @@
     'student-registration',
 
     'student-subject-list',
+
+    //CASHIER
+
+    'payment',
+
+    'daily-collection',
+
+    'report',
+
+    'receipt',
+
+    'open-payment',
+
+    'other-payment',
     
     //SCHOLARSHIP
 
@@ -172,6 +197,8 @@
     'category',
 
     'scholarship',
+
+    'credit-scholarship',
 
     'bulk-scholarship-tagging',
 
