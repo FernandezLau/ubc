@@ -928,6 +928,86 @@ class PrintController extends AppController {
   
   }
 
+  public function permanent_record_individual(){
+
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,5,5);
+    $pdf->SetFooter(true);
+    $pdf->footerSystem = true;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "Legal", 0);
+    $pdf->Image($this->serverUrl() .'/assets/img/bu-logo.png',20,5,20,20);
+    $pdf->Rect(325,$pdf->getY()+1,25,25);
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
+    $pdf->Ln(4);
+    $pdf->SetFont("Arial", 'B', 12);
+    $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
+    $pdf->Ln(4);
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", '', 12);
+    $pdf->Cell(0,5,'POLANGUI CAMPUS',0,0,'C');
+    $pdf->Ln(5);
+    $pdf->SetFont("Arial", 'B', 12);
+    $pdf->Cell(0,5,"COLLEGIATE STUDENT'S PERMANENT RECORD",0,0,'C');
+    $pdf->Ln(5);
+    $pdf->SetFont("Arial", '', 10);
+    $pdf->Cell(15,5,"Name: ",0,0,'L');
+    $pdf->Cell(230,5,"",0,0,'L');
+    $pdf->Line(20,$pdf->getY()+5,250,$pdf->getY()+5);
+    $pdf->Cell(25,5,"Date of Birth: ",0,0,'L');
+    $pdf->Line(275,$pdf->getY()+5,350,$pdf->getY()+5);
+    $pdf->Cell(50,5,"",0,0,'L');
+    $pdf->Ln(6);
+    $pdf->Cell(15,5,"ID No.: ",0,0,'L');
+    $pdf->Cell(100,5,"",0,0,'L');
+    $pdf->Line(20,$pdf->getY()+4,120,$pdf->getY()+4);
+    $pdf->Cell(15,5,"LRN: ",0,0,'L');
+    $pdf->Cell(115,5,"",0,0,'L');
+    $pdf->Line(130,$pdf->getY()+4,250,$pdf->getY()+4);
+    $pdf->Cell(25,5,"Place of Birth: ",0,0,'L');
+    $pdf->Line(275,$pdf->getY()+4,350,$pdf->getY()+4);
+    $pdf->Cell(50,5,"",0,0,'L');
+    $pdf->Ln(5);
+    $pdf->Cell(45,5,"Complete Mailing Address: ",0,0,'L');
+    $pdf->Cell(220,5,"",0,0,'L');
+    $pdf->Line(50,$pdf->getY()+5,270,$pdf->getY()+5);
+    $pdf->Cell(15,5,"Zipcode: ",0,0,'L');
+    $pdf->Line(285,$pdf->getY()+5,350,$pdf->getY()+5);
+    $pdf->Cell(50,5,"",0,0,'L');
+    $pdf->Ln(5);
+    $pdf->Cell(35,5,"Degree/Title Course: ",0,0,'L');
+    $pdf->Cell(130,5,"",0,0,'L');
+    $pdf->Line(40,$pdf->getY()+5,170,$pdf->getY()+5);
+    $pdf->Cell(35,5,"Major/Specialization: ",0,0,'L');
+    $pdf->Line(205,$pdf->getY()+5,350,$pdf->getY()+5);
+    $pdf->Cell(50,5,"",0,0,'L');
+    $pdf->Ln(5);
+    $pdf->Cell(50,5,"Date Graduated/Last Attended: ",0,0,'L');
+    $pdf->Cell(115,5,"",0,0,'L');
+    $pdf->Line(55,$pdf->getY()+5,170,$pdf->getY()+5);
+    $pdf->Cell(35,5,"High School/College: ",0,0,'L');
+    $pdf->Line(205,$pdf->getY()+5,350,$pdf->getY()+5);
+    $pdf->Cell(50,5,"",0,0,'L');
+    $pdf->Ln(5);
+    $pdf->Cell(17,5,"Category: ",0,0,'L');
+    $pdf->Cell(130,5,"",0,0,'L');
+    $pdf->Line(22,$pdf->getY()+5,150,$pdf->getY()+5);
+    $pdf->Cell(42,5,"Date/Semester Admitted: ",0,0,'L');
+    $pdf->Line(193,$pdf->getY()+5,350,$pdf->getY()+5);
+    $pdf->Cell(50,5,"",0,0,'L');
+
+   
+
+    $pdf->output();
+    exit();
+  
+  }
+
   public function college_department(){
 
     $conditions = array();
