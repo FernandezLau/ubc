@@ -270,6 +270,8 @@
 
     'admin_student_registrations',
 
+    'registers',
+
     //FACULTY
 
     'employees',
