@@ -103,6 +103,10 @@ class TemplateController extends AppController {
 
   public function student_profiles__view() {}
 
+<<<<<<< HEAD
+
+=======
+>>>>>>> 9dfc838b30557c119b6886c677cd4a57a4127e7e
   public function shifter_transferee__index() {}
 
   public function shifter_transferee__view() {}

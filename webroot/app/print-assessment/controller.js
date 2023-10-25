@@ -12,4 +12,16 @@ app.controller('PrintAssessmentController', function($scope) {
   
   });
 
+  $scope.load = function(options) {
+
+    options = typeof options !== 'undefined' ?  options : {};
+
+  }
+
+  $scope.printAssessment = function(id){
+
+    printTable(base + 'print/assessment_form?print=1' + id);
+
+  }
+
 });
