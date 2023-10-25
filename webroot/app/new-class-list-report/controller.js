@@ -18,4 +18,10 @@ app.controller('NewClassListReportController', function($scope) {
 
   }
 
+  $scope.printClassSchedule = function(id){
+
+    printTable(base + 'print/class_schedule?print=1' + id);
+
+  }
+
 });
