@@ -9,7 +9,7 @@ class PrintController extends AppController {
     'Campus',
 
     'College',
-
+    
     'Department',
 
     'CollegeDepartment',
