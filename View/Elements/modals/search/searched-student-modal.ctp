@@ -23,7 +23,7 @@
                   <td class="uppercase text-center">{{ student.code }}</td>
                   <td class="uppercase text-center">{{ student.name }}</td>
                   <td>
-                    <input icheck type="radio" ng-init="student.selected = false" ng-model="student.selected" name="iCheck" ng-selected="student.selected = true" ng-change="selected(student)">
+                    <input icheck type="radio" ng-init="student.selected = false" ng-model="student.selected" name="iCheck" ng-selected="student.selected = true" ng-change="selectedStudent(student)">
                   </td>
                 </tr>
               </tbody>
