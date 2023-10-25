@@ -66,6 +66,9 @@
                       <?php if (hasAccess('student permanent record/print', $currentUser)): ?>
                         <a ng-click="printPermanent()" class="btn btn-danger"><i class="fa fa-print"></i> </a>
                       <?php endif ?> 
+                      <?php if (hasAccess('student permanent record/print', $currentUser)): ?>
+                        <a ng-click="printEvaluation()" class="btn btn-info"><i class="fa fa-print"></i> </a>
+                      <?php endif ?> 
                     </div>
                   </td> 
                 </tr>
