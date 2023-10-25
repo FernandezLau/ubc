@@ -8,6 +8,14 @@ app.config(function($routeProvider) {
 
     controller: 'RegisterController',
 
+  })
+
+  .when('/register/add', {
+
+    templateUrl: tmp + 'register__add',
+
+    controller: 'RegisterAddController',
+
   });
 
 });
