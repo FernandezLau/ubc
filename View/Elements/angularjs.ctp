@@ -46,11 +46,8 @@
     'student-standing',
 
     'student-no-enrollment',
-<<<<<<< HEAD
-=======
 
     'student',
->>>>>>> 9dfc838b30557c119b6886c677cd4a57a4127e7e
 
     //COLLEGES
 
