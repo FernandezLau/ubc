@@ -168,6 +168,8 @@
 
     'student_profiles',
 
+    'shifter_transferees',
+
     'student_standings',
 
     'student_no_enrollments',
@@ -247,6 +249,12 @@
     'account_fees',
 
     'table_of_fees',
+
+    'student_billings',
+
+    'validations',
+
+    'debit_credits',
 
     //REGISTRATION
 

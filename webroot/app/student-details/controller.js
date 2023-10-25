@@ -848,3 +848,109 @@ app.controller('StudentDetailEditController', function($scope, $routeParams, Stu
   }
 
 });
+
+app.controller('StudentDetailAddShifterTransfereeController', function($scope, $routeParams, Student, StudentShifterTransferee, Select) {
+  
+  $scope.id = $routeParams.id;
+
+  $("#form").validationEngine('attach');
+
+  $('.datepicker').datepicker({
+
+    format:    'mm/dd/yyyy',
+
+    autoclose: true,
+
+    todayHighlight: true,
+
+  });
+
+  $scope.data = {
+
+    ShifterTransferee : {}
+
+  };
+
+  Select.get({ code: 'student-program-list'}, function (e){
+
+    $scope.programs = e.data;
+
+  });
+
+  Select.get({ code: 'academic-term-list'}, function (e){
+
+    $scope.academic_terms = e.data;
+
+  });
+
+  Select.get({ code: 'student-curriculum-list'}, function (e){
+
+    $scope.curriculums = e.data;
+
+  });
+
+  Student.get({ id: $scope.id }, function(e) {
+
+    $scope.data.ShifterTransferee.student_id = e.data.Student.id;
+
+    $scope.data.ShifterTransferee.student_no = e.data.Student.student_no;
+
+    $scope.data.ShifterTransferee.curriculum_id = e.data.Student.curriculum_id
+
+    $scope.data.ShifterTransferee.program_id = e.data.Student.program_id;
+
+  });
+
+  $scope.cancel = function(){ 
+
+    bootbox.confirm('Are you sure you want to cancel this transaction ?', function(b){
+
+      if(b) {
+        
+        window.location = '#/student-details'; 
+
+      }
+
+    });
+
+  }
+
+  $scope.save = function() {
+
+    valid = $("#form").validationEngine('validate');
+
+    if (valid) {
+
+      StudentShifterTransferee.update({id:$scope.id}, $scope.data, function(e) {
+
+        if (e.ok) {
+
+          $.gritter.add({
+
+            title: 'Successful!',
+
+            text:  e.msg,
+
+          });
+
+          window.location = '#/student-details';
+
+        } else {
+
+          $.gritter.add({
+
+            title: 'Warning!',
+
+            text:  e.msg,
+            
+          });
+
+        }
+        
+      }); 
+
+    }
+
+  }
+
+});

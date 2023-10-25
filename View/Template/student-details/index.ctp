@@ -66,6 +66,9 @@
                       <?php if (hasAccess('student details management/view', $currentUser)): ?>
                       	<a href="#/student-details/view/{{ data.id }}" class="btn btn-success" title="VIEW"><i class="fa fa-eye"></i></a>
                       <?php endif ?> 
+                      <?php if (hasAccess('student details management/add shifter transferee', $currentUser)): ?>
+                        <a href="#/student-details/add-shifter-transferee/{{ data.id }}" class="btn btn-warning" title="SHIFT/TRANSFER UPDATE"><i class="fa fa-exchange"></i></a>
+                      <?php endif ?> 
                       <?php if (hasAccess('student details management/edit', $currentUser)): ?>
                       	<a href="#/student-details/edit/{{ data.id }}" class="btn btn-primary" title="EDIT"><i class="fa fa-edit"></i></a>
                       <?php endif ?> 

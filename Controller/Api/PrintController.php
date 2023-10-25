@@ -9,7 +9,7 @@ class PrintController extends AppController {
     'Campus',
 
     'College',
-
+    
     'Department',
 
     'CollegeDepartment',
@@ -5410,6 +5410,265 @@ class PrintController extends AppController {
       }
 
     }
+
+    $pdf->output();
+    exit();
+  
+  }
+
+  public function assessment_form($id = null){
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,5,5);
+    $pdf->SetFooter(true);
+    // $pdf->footerSystem = true;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "Legal", 0);
+    $pdf->SetFont("Arial",'',9);
+    $pdf->Cell(0,4,'Republic of the Philippines',0,0,'L');
+    $pdf->Ln(4);
+    $pdf->SetFont("Arial",'B',9);
+    $pdf->Cell(0,4,'Bicol University',0,0,'L');
+    $pdf->Ln(4);
+    $pdf->SetFont("Arial", '', 9);
+    $pdf->Cell(0,4,'Legazpi City',0,0,'L');
+    $pdf->Ln(8);
+    $pdf->SetFont("Arial", 'B', 9);
+    $pdf->Cell(0,5,utf8_decode('S T U D E N T  A S S E S S M E N T'),0,0,'L');
+    $pdf->Ln(8);
+    $pdf->SetFont("Arial", '', 9);
+    $pdf->Cell(0,4,'Registration No. : ',0,0,'L');
+    $pdf->Ln(4);
+    $pdf->Rect(6,$pdf->getY() + 2,343,30);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->SetFillColor(255,255,255);
+    $pdf->Cell(56,5,'STUDENT GENERAL INFORMATION',0,0,'L',1);
+    $pdf->Ln(6);
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->Cell(100,5,'Student No. :',0,0,'L');
+    $pdf->Cell(100,5,'College :',0,0,'L');
+    $pdf->Cell(100,5,'School Year :',0,0,'L');
+    $pdf->Ln(6);
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->Cell(100,5,'Name :',0,0,'L');
+    $pdf->Cell(100,5,'Program :',0,0,'L');
+    $pdf->Cell(100,5,'Curriculum :',0,0,'L');
+    $pdf->Ln(6);
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->Cell(100,5,'Gender :',0,0,'L');
+    $pdf->Cell(100,5,'Major :',0,0,'L');
+    $pdf->Cell(100,5,'Scholarship :',0,0,'L');
+    $pdf->Ln(6);
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->Cell(100,5,'Age :',0,0,'L');
+    $pdf->Cell(100,5,'Year Level :',0,0,'L');
+
+
+
+    $pdf->Ln(10);
+    $pdf->Rect(6,$pdf->getY() + 2,343,30); // change value of 30, must base on count of subjects
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->SetFillColor(255,255,255);
+    $pdf->Cell(21,5,'SUBJECT(S)',0,0,'L',1);
+    $pdf->Ln(10);
+    $pdf->SetFont("Times", 'B', 10);
+    $pdf->Cell(30,5,'',0,0,'C');
+    $pdf->Cell(40,5,'Course Code',0,0,'C');
+    $pdf->Cell(55,5,'Course Title ',0,0,'C');
+    $pdf->Cell(25,5,'Credits Units ',0,0,'C');
+    $pdf->Cell(25,5,'Lec Units ',0,0,'C');
+    $pdf->Cell(25,5,'Lab Units ',0,0,'C');
+    $pdf->Cell(60,5,'Schedule ',0,0,'C');
+    $pdf->Cell(60,5,'Faculty ',0,0,'C');
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetWidths(array(30,40,55,25,25,25,60,60,));
+    $pdf->SetAligns(array('C','C','C','C','C','C','C','C'));
+    $pdf->Ln(10);
+    $pdf->SetFont("Times", 'B', 10);
+    $pdf->Cell(30,5,'',0,0,'L');
+    $pdf->Cell(40,5,'TOTALS :',0,0,'C');
+    $pdf->Ln(15);
+
+    $pdf->Rect(6,$pdf->getY() + 2,343,90); // change value of 90, must base on count of assessed fees
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->SetFillColor(255,255,255);
+    $pdf->Cell(56,5,'REGISTRATION ASSESSED FEES',0,0,'L',1);
+    $pdf->Ln(10);
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->SetFont("Times", 'B', 10);
+    $pdf->Cell(72,5,'Assessed Fee',0,0,'L');
+    $pdf->Ln();
+    $pdf->Ln(10);
+    $pdf->SetFont("Times", 'B', 10);
+    $pdf->Cell(43,5,'',0,0,'L');
+    $pdf->Cell(130,5,'Account Code ',0,0,'C');
+    $pdf->Cell(130,5,'Amount',0,0,'C');
+    $pdf->SetWidths(array(43,130,130));
+    $pdf->SetAligns(array('C','C','C'));
+    $pdf->Ln(10);
+    $pdf->SetFont("Times", 'B', 10);
+    $pdf->Ln();
+    $pdf->Cell(43,5,'',0,0,'L');
+    $pdf->Cell(130,5,'Total :',0,0,'L');
+    $pdf->Ln();
+    $pdf->Cell(43,5,'',0,0,'L');
+    $pdf->Cell(130,5,'Total Payment :',0,0,'L');
+    $pdf->Ln();
+    $pdf->Cell(43,5,'',0,0,'L');
+    $pdf->Cell(130,5,'Outstanding Balance :',0,0,'L');
+    $pdf->Ln(10);
+
+    $pdf->Cell(5,5,'',0,0,'L');
+
+    $pdf->SetFont("Times", 'B', 10);
+    $pdf->Cell(334.5,5,'Partial Payment Breakdown',1,0,'C');
+    $pdf->Ln();
+
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(111.5,5,'First Payment :',1,0,'L');
+    $pdf->Cell(111.5,5,'Second Payment :',1,0,'L');
+    $pdf->Cell(111.5,5,'Third Payment :',1,0,'L');
+
+    $pdf->Ln();
+
+   
+
+    $pdf->output();
+    exit();
+  
+  }
+
+  public function report_of_grade($id = null){
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,5,5);
+    $pdf->SetFooter(true);
+    // $pdf->footerSystem = true;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "Legal", 0);
+    $pdf->SetFont("Arial",'',9);
+    $pdf->Cell(0,4,'Republic of the Philippines',0,0,'C');
+    $pdf->Ln(4);
+    $pdf->SetFont("Arial",'B',9);
+    $pdf->Cell(0,4,'Bicol University',0,0,'C');
+    $pdf->Ln(4);
+    $pdf->SetFont("Arial", '', 9);
+    $pdf->Cell(0,4,'Legazpi City',0,0,'C');
+    $pdf->Ln(8);
+    $pdf->SetFont("Arial", 'BU', 9);
+    $pdf->Cell(0,5,'REPORT OF GRADES',0,0,'C');
+    $pdf->Ln(8);
+
+    $pdf->Ln(6);
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->Cell(50,5,'Name',0,0,'L');
+    $pdf->Cell(150,5,':',0,0,'L');
+    $pdf->Cell(50,5,'Student No.',0,0,'L');
+    $pdf->Cell(150,5,':',0,0,'L');
+    $pdf->Ln(6);
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->Cell(50,5,'Gender',0,0,'L');
+    $pdf->Cell(150,5,':',0,0,'L');
+    $pdf->Cell(50,5,'School Year',0,0,'L');
+    $pdf->Cell(150,5,':',0,0,'L');
+    $pdf->Ln(6);
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->Cell(50,5,'College',0,0,'L');
+    $pdf->Cell(150,5,':',0,0,'L');
+    $pdf->Cell(50,5,'Year Level',0,0,'L');
+    $pdf->Cell(150,5,':',0,0,'L');
+    $pdf->Ln(6);
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->Cell(50,5,'Name',0,0,'L');
+    $pdf->Cell(150,5,':',0,0,'L');
+    $pdf->Cell(50,5,'Student No.',0,0,'L');
+    $pdf->Cell(150,5,':',0,0,'L');
+
+
+
+    $pdf->Ln(10);
+    $pdf->Rect(6,$pdf->getY() + 2,343,30); // change value of 30, must base on count of subjects
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->SetFillColor(255,255,255);
+    $pdf->Cell(21,5,'SUBJECT(S)',0,0,'L',1);
+    $pdf->Ln(10);
+    $pdf->SetFont("Times", 'B', 10);
+    $pdf->Cell(30,5,'',0,0,'C');
+    $pdf->Cell(40,5,'Course Code',0,0,'C');
+    $pdf->Cell(55,5,'Course Title ',0,0,'C');
+    $pdf->Cell(25,5,'Credits Units ',0,0,'C');
+    $pdf->Cell(25,5,'Lec Units ',0,0,'C');
+    $pdf->Cell(25,5,'Lab Units ',0,0,'C');
+    $pdf->Cell(60,5,'Schedule ',0,0,'C');
+    $pdf->Cell(60,5,'Faculty ',0,0,'C');
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetWidths(array(30,40,55,25,25,25,60,60,));
+    $pdf->SetAligns(array('C','C','C','C','C','C','C','C'));
+    $pdf->Ln(10);
+    $pdf->SetFont("Times", 'B', 10);
+    $pdf->Cell(30,5,'',0,0,'L');
+    $pdf->Cell(40,5,'TOTALS :',0,0,'C');
+    $pdf->Ln(15);
+
+    $pdf->Rect(6,$pdf->getY() + 2,343,90); // change value of 90, must base on count of assessed fees
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->SetFillColor(255,255,255);
+    $pdf->Cell(56,5,'REGISTRATION ASSESSED FEES',0,0,'L',1);
+    $pdf->Ln(10);
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->SetFont("Times", 'B', 10);
+    $pdf->Cell(72,5,'Assessed Fee',0,0,'L');
+    $pdf->Ln();
+    $pdf->Ln(10);
+    $pdf->SetFont("Times", 'B', 10);
+    $pdf->Cell(43,5,'',0,0,'L');
+    $pdf->Cell(130,5,'Account Code ',0,0,'C');
+    $pdf->Cell(130,5,'Amount',0,0,'C');
+    $pdf->SetWidths(array(43,130,130));
+    $pdf->SetAligns(array('C','C','C'));
+    $pdf->Ln(10);
+    $pdf->SetFont("Times", 'B', 10);
+    $pdf->Ln();
+    $pdf->Cell(43,5,'',0,0,'L');
+    $pdf->Cell(130,5,'Total :',0,0,'L');
+    $pdf->Ln();
+    $pdf->Cell(43,5,'',0,0,'L');
+    $pdf->Cell(130,5,'Total Payment :',0,0,'L');
+    $pdf->Ln();
+    $pdf->Cell(43,5,'',0,0,'L');
+    $pdf->Cell(130,5,'Outstanding Balance :',0,0,'L');
+    $pdf->Ln(10);
+
+    $pdf->Cell(5,5,'',0,0,'L');
+
+    $pdf->SetFont("Times", 'B', 10);
+    $pdf->Cell(334.5,5,'Partial Payment Breakdown',1,0,'C');
+    $pdf->Ln();
+
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(111.5,5,'First Payment :',1,0,'L');
+    $pdf->Cell(111.5,5,'Second Payment :',1,0,'L');
+    $pdf->Cell(111.5,5,'Third Payment :',1,0,'L');
+
+    $pdf->Ln();
+
+   
 
     $pdf->output();
     exit();

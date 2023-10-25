@@ -41,9 +41,13 @@
 
     'student-profiles',
 
+    'shifter-transferee',
+
     'student-standing',
 
     'student-no-enrollment',
+
+    'student',
 
     //COLLEGES
 
@@ -114,6 +118,12 @@
     'account-fees',
 
     'table-of-fees',
+
+    'student-billing',
+
+    'validation',
+
+    'debit-credit',
     
     //FACULTY
 
@@ -162,6 +172,20 @@
     'student-registration',
 
     'student-subject-list',
+
+    //CASHIER
+
+    'payment',
+
+    'daily-collection',
+
+    'report',
+
+    'receipt',
+
+    'open-payment',
+
+    'other-payment',
     
     //SCHOLARSHIP
 
@@ -170,6 +194,8 @@
     'category',
 
     'scholarship',
+
+    'credit-scholarship',
 
     'bulk-scholarship-tagging',
 
