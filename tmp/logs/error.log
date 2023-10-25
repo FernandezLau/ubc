@@ -163874,3 +163874,138 @@ Stack Trace:
 =======
 >>>>>>> 9dfc838b30557c119b6886c677cd4a57a4127e7e
 >>>>>>> ef6c9988f839feb1d97e9b7b180447fe7ab83b2e
+2023-10-25 09:31:41 Error: [ParseError] syntax error, unexpected '<<' (T_SL), expecting ')'
+Request URL: /bicolU/
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\View\View.php(933): View->_evaluate('C:\\xampp\\htdocs...', Array)
+#1 C:\xampp\htdocs\bicolU\lib\Cake\View\View.php(1224): View->_render('C:\\xampp\\htdocs...', Array)
+#2 C:\xampp\htdocs\bicolU\lib\Cake\View\View.php(418): View->_renderElement('C:\\xampp\\htdocs...', Array, Array)
+#3 C:\xampp\htdocs\bicolU\View\Main\index.ctp(45): View->element('angularjs')
+#4 C:\xampp\htdocs\bicolU\lib\Cake\View\View.php(971): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\bicolU\lib\Cake\View\View.php(933): View->_evaluate('C:\\xampp\\htdocs...', Array)
+#6 C:\xampp\htdocs\bicolU\lib\Cake\View\View.php(473): View->_render('C:\\xampp\\htdocs...')
+#7 C:\xampp\htdocs\bicolU\lib\Cake\Controller\Controller.php(968): View->render(NULL, NULL)
+#8 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(200): Controller->render()
+#9 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(MainController), Object(CakeRequest))
+#10 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#11 {main}
+2023-10-25 09:31:41 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/css/cake.generic.css
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-25 09:31:41 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-25 09:31:41 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/css/cake.generic.css
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-25 09:31:45 Error: [ParseError] syntax error, unexpected '<<' (T_SL), expecting ')'
+Request URL: /bicolU/
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\View\View.php(933): View->_evaluate('C:\\xampp\\htdocs...', Array)
+#1 C:\xampp\htdocs\bicolU\lib\Cake\View\View.php(1224): View->_render('C:\\xampp\\htdocs...', Array)
+#2 C:\xampp\htdocs\bicolU\lib\Cake\View\View.php(418): View->_renderElement('C:\\xampp\\htdocs...', Array, Array)
+#3 C:\xampp\htdocs\bicolU\View\Main\index.ctp(45): View->element('angularjs')
+#4 C:\xampp\htdocs\bicolU\lib\Cake\View\View.php(971): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\bicolU\lib\Cake\View\View.php(933): View->_evaluate('C:\\xampp\\htdocs...', Array)
+#6 C:\xampp\htdocs\bicolU\lib\Cake\View\View.php(473): View->_render('C:\\xampp\\htdocs...')
+#7 C:\xampp\htdocs\bicolU\lib\Cake\Controller\Controller.php(968): View->render(NULL, NULL)
+#8 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(200): Controller->render()
+#9 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(MainController), Object(CakeRequest))
+#10 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#11 {main}
+2023-10-25 09:31:45 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/css/cake.generic.css
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-25 09:31:45 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-25 09:31:45 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/css/cake.generic.css
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-25 09:31:51 Error: [ParseError] syntax error, unexpected '<<' (T_SL), expecting ')'
+Request URL: /bicolU/
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\lib\Cake\View\View.php(933): View->_evaluate('C:\\xampp\\htdocs...', Array)
+#1 C:\xampp\htdocs\bicolU\lib\Cake\View\View.php(1224): View->_render('C:\\xampp\\htdocs...', Array)
+#2 C:\xampp\htdocs\bicolU\lib\Cake\View\View.php(418): View->_renderElement('C:\\xampp\\htdocs...', Array, Array)
+#3 C:\xampp\htdocs\bicolU\View\Main\index.ctp(45): View->element('angularjs')
+#4 C:\xampp\htdocs\bicolU\lib\Cake\View\View.php(971): include('C:\\xampp\\htdocs...')
+#5 C:\xampp\htdocs\bicolU\lib\Cake\View\View.php(933): View->_evaluate('C:\\xampp\\htdocs...', Array)
+#6 C:\xampp\htdocs\bicolU\lib\Cake\View\View.php(473): View->_render('C:\\xampp\\htdocs...')
+#7 C:\xampp\htdocs\bicolU\lib\Cake\Controller\Controller.php(968): View->render(NULL, NULL)
+#8 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(200): Controller->render()
+#9 C:\xampp\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(167): Dispatcher->_invoke(Object(MainController), Object(CakeRequest))
+#10 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#11 {main}
+2023-10-25 09:31:51 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/css/cake.generic.css
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-25 09:31:51 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-25 09:31:52 Error: [MissingControllerException] Controller class ImagesController could not be found.
+Exception Attributes: array (
+  'class' => 'ImagesController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/images/img.jpg
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
+2023-10-25 09:31:52 Error: [MissingControllerException] Controller class CssController could not be found.
+Exception Attributes: array (
+  'class' => 'CssController',
+  'plugin' => NULL,
+)
+Request URL: /bicolU/css/cake.generic.css
+Stack Trace:
+#0 C:\xampp\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#1 {main}
