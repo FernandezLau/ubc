@@ -12,7 +12,26 @@ app.factory("Student", function($resource) {
 
 });
 
+<<<<<<< HEAD
+app.factory("StudentRegistration", function($resource) {
+
+  return $resource( api + "student_registrations/:id", { id: '@id', search: '@search' }, {
+
+    query: { method: 'GET', isArray: false },
+
+    update: { method: 'PUT' },
+
+    search: { method: 'GET' },
+
+  });
+
+});
+
 app.factory("StudentBulkRegular", function($resource) {
+
+=======
+app.factory("StudentBulkRegular", function($resource) {
+>>>>>>> 9dfc838b30557c119b6886c677cd4a57a4127e7e
 
   return $resource( api + "students/bulk_regular/:id", { id: '@id', search: '@search' }, {
 
