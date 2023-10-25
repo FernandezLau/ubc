@@ -9,7 +9,7 @@ class PrintController extends AppController {
     'Campus',
 
     'College',
-
+    
     'Department',
 
     'CollegeDepartment',
@@ -922,6 +922,86 @@ class PrintController extends AppController {
       $pdf->Cell(345,5,'No data available.',1,1,'C');
 
     }
+
+    $pdf->output();
+    exit();
+  
+  }
+
+  public function permanent_record_individual(){
+
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,5,5);
+    $pdf->SetFooter(true);
+    $pdf->footerSystem = true;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "Legal", 0);
+    $pdf->Image($this->serverUrl() .'/assets/img/bu-logo.png',20,5,20,20);
+    $pdf->Rect(325,$pdf->getY()+1,25,25);
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
+    $pdf->Ln(4);
+    $pdf->SetFont("Arial", 'B', 12);
+    $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
+    $pdf->Ln(4);
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", '', 12);
+    $pdf->Cell(0,5,'POLANGUI CAMPUS',0,0,'C');
+    $pdf->Ln(5);
+    $pdf->SetFont("Arial", 'B', 12);
+    $pdf->Cell(0,5,"COLLEGIATE STUDENT'S PERMANENT RECORD",0,0,'C');
+    $pdf->Ln(5);
+    $pdf->SetFont("Arial", '', 10);
+    $pdf->Cell(15,5,"Name: ",0,0,'L');
+    $pdf->Cell(230,5,"",0,0,'L');
+    $pdf->Line(20,$pdf->getY()+5,250,$pdf->getY()+5);
+    $pdf->Cell(25,5,"Date of Birth: ",0,0,'L');
+    $pdf->Line(275,$pdf->getY()+5,350,$pdf->getY()+5);
+    $pdf->Cell(50,5,"",0,0,'L');
+    $pdf->Ln(6);
+    $pdf->Cell(15,5,"ID No.: ",0,0,'L');
+    $pdf->Cell(100,5,"",0,0,'L');
+    $pdf->Line(20,$pdf->getY()+4,120,$pdf->getY()+4);
+    $pdf->Cell(15,5,"LRN: ",0,0,'L');
+    $pdf->Cell(115,5,"",0,0,'L');
+    $pdf->Line(130,$pdf->getY()+4,250,$pdf->getY()+4);
+    $pdf->Cell(25,5,"Place of Birth: ",0,0,'L');
+    $pdf->Line(275,$pdf->getY()+4,350,$pdf->getY()+4);
+    $pdf->Cell(50,5,"",0,0,'L');
+    $pdf->Ln(5);
+    $pdf->Cell(45,5,"Complete Mailing Address: ",0,0,'L');
+    $pdf->Cell(220,5,"",0,0,'L');
+    $pdf->Line(50,$pdf->getY()+5,270,$pdf->getY()+5);
+    $pdf->Cell(15,5,"Zipcode: ",0,0,'L');
+    $pdf->Line(285,$pdf->getY()+5,350,$pdf->getY()+5);
+    $pdf->Cell(50,5,"",0,0,'L');
+    $pdf->Ln(5);
+    $pdf->Cell(35,5,"Degree/Title Course: ",0,0,'L');
+    $pdf->Cell(130,5,"",0,0,'L');
+    $pdf->Line(40,$pdf->getY()+5,170,$pdf->getY()+5);
+    $pdf->Cell(35,5,"Major/Specialization: ",0,0,'L');
+    $pdf->Line(205,$pdf->getY()+5,350,$pdf->getY()+5);
+    $pdf->Cell(50,5,"",0,0,'L');
+    $pdf->Ln(5);
+    $pdf->Cell(50,5,"Date Graduated/Last Attended: ",0,0,'L');
+    $pdf->Cell(115,5,"",0,0,'L');
+    $pdf->Line(55,$pdf->getY()+5,170,$pdf->getY()+5);
+    $pdf->Cell(35,5,"High School/College: ",0,0,'L');
+    $pdf->Line(205,$pdf->getY()+5,350,$pdf->getY()+5);
+    $pdf->Cell(50,5,"",0,0,'L');
+    $pdf->Ln(5);
+    $pdf->Cell(17,5,"Category: ",0,0,'L');
+    $pdf->Cell(130,5,"",0,0,'L');
+    $pdf->Line(22,$pdf->getY()+5,150,$pdf->getY()+5);
+    $pdf->Cell(42,5,"Date/Semester Admitted: ",0,0,'L');
+    $pdf->Line(193,$pdf->getY()+5,350,$pdf->getY()+5);
+    $pdf->Cell(50,5,"",0,0,'L');
+
+   
 
     $pdf->output();
     exit();
@@ -5410,6 +5490,382 @@ class PrintController extends AppController {
       }
 
     }
+
+    $pdf->output();
+    exit();
+  
+  }
+
+  public function assessment_form($id = null){
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,5,5);
+    $pdf->SetFooter(true);
+    // $pdf->footerSystem = true;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "Legal", 0);
+    $pdf->SetFont("Arial",'',9);
+    $pdf->Cell(0,4,'Republic of the Philippines',0,0,'L');
+    $pdf->Ln(4);
+    $pdf->SetFont("Arial",'B',9);
+    $pdf->Cell(0,4,'Bicol University',0,0,'L');
+    $pdf->Ln(4);
+    $pdf->SetFont("Arial", '', 9);
+    $pdf->Cell(0,4,'Legazpi City',0,0,'L');
+    $pdf->Ln(8);
+    $pdf->SetFont("Arial", 'B', 9);
+    $pdf->Cell(0,5,utf8_decode('S T U D E N T  A S S E S S M E N T'),0,0,'L');
+    $pdf->Ln(8);
+    $pdf->SetFont("Arial", '', 9);
+    $pdf->Cell(0,4,'Registration No. : ',0,0,'L');
+    $pdf->Ln(4);
+    $pdf->Rect(6,$pdf->getY() + 2,343,30);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->SetFillColor(255,255,255);
+    $pdf->Cell(56,5,'STUDENT GENERAL INFORMATION',0,0,'L',1);
+    $pdf->Ln(6);
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->Cell(100,5,'Student No. :',0,0,'L');
+    $pdf->Cell(100,5,'College :',0,0,'L');
+    $pdf->Cell(100,5,'School Year :',0,0,'L');
+    $pdf->Ln(6);
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->Cell(100,5,'Name :',0,0,'L');
+    $pdf->Cell(100,5,'Program :',0,0,'L');
+    $pdf->Cell(100,5,'Curriculum :',0,0,'L');
+    $pdf->Ln(6);
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->Cell(100,5,'Gender :',0,0,'L');
+    $pdf->Cell(100,5,'Major :',0,0,'L');
+    $pdf->Cell(100,5,'Scholarship :',0,0,'L');
+    $pdf->Ln(6);
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->Cell(100,5,'Age :',0,0,'L');
+    $pdf->Cell(100,5,'Year Level :',0,0,'L');
+
+
+
+    $pdf->Ln(10);
+    $pdf->Rect(6,$pdf->getY() + 2,343,30); // change value of 30, must base on count of subjects
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->SetFillColor(255,255,255);
+    $pdf->Cell(21,5,'SUBJECT(S)',0,0,'L',1);
+    $pdf->Ln(10);
+    $pdf->SetFont("Times", 'B', 10);
+    $pdf->Cell(30,5,'',0,0,'C');
+    $pdf->Cell(40,5,'Course Code',0,0,'C');
+    $pdf->Cell(55,5,'Course Title ',0,0,'C');
+    $pdf->Cell(25,5,'Credits Units ',0,0,'C');
+    $pdf->Cell(25,5,'Lec Units ',0,0,'C');
+    $pdf->Cell(25,5,'Lab Units ',0,0,'C');
+    $pdf->Cell(60,5,'Schedule ',0,0,'C');
+    $pdf->Cell(60,5,'Faculty ',0,0,'C');
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetWidths(array(30,40,55,25,25,25,60,60,));
+    $pdf->SetAligns(array('C','C','C','C','C','C','C','C'));
+    $pdf->Ln(10);
+    $pdf->SetFont("Times", 'B', 10);
+    $pdf->Cell(30,5,'',0,0,'L');
+    $pdf->Cell(40,5,'TOTALS :',0,0,'C');
+    $pdf->Ln(15);
+
+    $pdf->Rect(6,$pdf->getY() + 2,343,90); // change value of 90, must base on count of assessed fees
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->SetFillColor(255,255,255);
+    $pdf->Cell(56,5,'REGISTRATION ASSESSED FEES',0,0,'L',1);
+    $pdf->Ln(10);
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->SetFont("Times", 'B', 10);
+    $pdf->Cell(72,5,'Assessed Fee',0,0,'L');
+    $pdf->Ln();
+    $pdf->Ln(10);
+    $pdf->SetFont("Times", 'B', 10);
+    $pdf->Cell(43,5,'',0,0,'L');
+    $pdf->Cell(130,5,'Account Code ',0,0,'C');
+    $pdf->Cell(130,5,'Amount',0,0,'C');
+    $pdf->SetWidths(array(43,130,130));
+    $pdf->SetAligns(array('C','C','C'));
+    $pdf->Ln(10);
+    $pdf->SetFont("Times", 'B', 10);
+    $pdf->Ln();
+    $pdf->Cell(43,5,'',0,0,'L');
+    $pdf->Cell(130,5,'Total :',0,0,'L');
+    $pdf->Ln();
+    $pdf->Cell(43,5,'',0,0,'L');
+    $pdf->Cell(130,5,'Total Payment :',0,0,'L');
+    $pdf->Ln();
+    $pdf->Cell(43,5,'',0,0,'L');
+    $pdf->Cell(130,5,'Outstanding Balance :',0,0,'L');
+    $pdf->Ln(10);
+
+    $pdf->Cell(5,5,'',0,0,'L');
+
+    $pdf->SetFont("Times", 'B', 10);
+    $pdf->Cell(334.5,5,'Partial Payment Breakdown',1,0,'C');
+    $pdf->Ln();
+
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(111.5,5,'First Payment :',1,0,'L');
+    $pdf->Cell(111.5,5,'Second Payment :',1,0,'L');
+    $pdf->Cell(111.5,5,'Third Payment :',1,0,'L');
+
+    $pdf->Ln();
+
+   
+
+    $pdf->output();
+    exit();
+  
+  }
+
+  public function report_of_grade($id = null){
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,5,5);
+    $pdf->SetFooter(true);
+    // $pdf->footerSystem = true;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "Legal", 0);
+    $pdf->SetFont("Arial",'',9);
+    $pdf->Cell(0,4,'Republic of the Philippines',0,0,'C');
+    $pdf->Ln(4);
+    $pdf->SetFont("Arial",'B',9);
+    $pdf->Cell(0,4,'Bicol University',0,0,'C');
+    $pdf->Ln(4);
+    $pdf->SetFont("Arial", '', 9);
+    $pdf->Cell(0,4,'Legazpi City',0,0,'C');
+    $pdf->Ln(8);
+    $pdf->SetFont("Arial", 'BU', 9);
+    $pdf->Cell(0,5,'REPORT OF GRADES',0,0,'C');
+    $pdf->Ln(8);
+
+    $pdf->Ln(6);
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->Cell(50,5,'Name',0,0,'L');
+    $pdf->Cell(150,5,':',0,0,'L');
+    $pdf->Cell(50,5,'Student No.',0,0,'L');
+    $pdf->Cell(150,5,':',0,0,'L');
+
+    $pdf->Ln(5);
+
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->Cell(50,5,'Gender',0,0,'L');
+    $pdf->Cell(150,5,':',0,0,'L');
+    $pdf->Cell(50,5,'School Year',0,0,'L');
+    $pdf->Cell(150,5,':',0,0,'L');
+
+    $pdf->Ln(5);
+
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->Cell(50,5,'College',0,0,'L');
+    $pdf->Cell(150,5,':',0,0,'L');
+    $pdf->Cell(50,5,'Year Level',0,0,'L');
+    $pdf->Cell(150,5,':',0,0,'L');
+
+    $pdf->Ln(5);
+    $pdf->SetFont("Times", '', 10);
+    $pdf->Cell(5,5,'',0,0,'L');
+    $pdf->Cell(50,5,'Program',0,0,'L');
+    $pdf->Cell(150,5,':',0,0,'L');
+    $pdf->Cell(200,5,'',0,0,'L');
+
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->SetFillColor(217,237,247);
+    $pdf->Cell(40,10,'CODE',1,0,'C');
+    $pdf->Cell(130,10,'SUBJECT TITLE',1,0,'C');
+    $pdf->Cell(90,5,"GRADES",1,0,'C');
+    $pdf->Cell(30,10,"CREDIT UNITS",1,0,'C');
+    $pdf->Cell(50,10,"REMARKS",1,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(170,5,'',0,0,'C');
+    $pdf->Cell(30,5,'MIDTERM','LBR',0,'C');
+    $pdf->Cell(30,5,'FINAL','LBR',0,'C');
+    $pdf->Cell(30,5,'RE-EX','LBR',0,'C');
+    $pdf->Ln();
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetWidths(array(40,130,30,30,30,30,50));
+    $pdf->SetAligns(array('C','C','L','L','L','L','L'));
+
+    if(!empty($tmpData)){
+
+      foreach ($tmpData as $key => $data){
+
+        $pdf->RowLegal(array(
+
+          '',
+
+          '',
+
+          '',
+
+          '',
+
+          '',
+
+          '',
+
+          '',
+
+        ));
+
+      }
+
+    }else{
+
+      $pdf->Cell(340,5,'No data available.',1,1,'C');
+
+    }
+
+   
+
+    $pdf->output();
+    exit();
+  
+  }
+
+  public function official_enrolled_students($id = null){
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,5,5);
+    $pdf->SetFooter(true);
+    // $pdf->footerSystem = true;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "Legal", 0);
+    $pdf->SetFont("Arial",'',9);
+    $pdf->Cell(0,4,'Republic of the Philippines',0,0,'C');
+    $pdf->Ln(4);
+    $pdf->SetFont("Arial",'B',9);
+    $pdf->Cell(0,4,'Bicol University',0,0,'C');
+    $pdf->Ln(4);
+    $pdf->SetFont("Arial", '', 9);
+    $pdf->Cell(0,4,'Legazpi City',0,0,'C');
+    $pdf->Ln(8);
+    $pdf->SetFont("Arial", 'B', 9);
+    $pdf->Cell(0,5,' OFFICIAL LIST OF ENROLLED STUDENTS',0,0,'C');
+    $pdf->Ln(8);
+
+    $pdf->Ln(6);
+    $pdf->SetFont("Arial", 'B', 10);
+    $pdf->Cell(50,5,'** Replace with actual program',0,0,'L');
+
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Cell(50,5,'Subject Code',1,0,'R');
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->Cell(115,5,'',1,0,'L');
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Cell(50,5,"Subject Title",1,0,'R');
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->Cell(128,5,"",1,0,'L');
+    $pdf->Ln(5);
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Cell(50,5,'Class Section',1,0,'R');
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->Cell(115,5,'',1,0,'L');
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Cell(50,5,"Academic Units",1,0,'R');
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->Cell(45,5,"",1,0,'L');
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Cell(50,5,"Laboratory Units",1,0,'R');
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->Cell(33,5,"",1,0,'L');
+    $pdf->Ln(5);
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->Cell(165,5,'Schedules',1,0,'L');
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Cell(50,5,"Facluty-in-charge",1,0,'R');
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->Cell(45,5,"",1,0,'L');
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Cell(50,5,"Credit Units",1,0,'R');
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->Cell(33,5,"",1,0,'L');
+
+    $pdf->Ln(5);
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Cell(20,5,'Days','LT',0,'L');
+    $pdf->Cell(50,5,'Time','T',0,'C');
+    $pdf->Cell(95,5,'Room','TR',0,'L');
+
+    $pdf->Cell(95,5,'Faculty:','LTR',0,'L');
+    $pdf->Cell(83,5,'','LTR',0,'L');
+
+    $pdf->Ln(5);
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Cell(20,5,'','LB',0,'L');
+    $pdf->Cell(50,5,'','B',0,'C');
+    $pdf->Cell(95,5,'','BR',0,'L');
+    
+    $pdf->Cell(95,5,'','LRB',0,'L');
+    $pdf->Cell(83,5,'','LRB',0,'L');
+
+
+    $pdf->Ln(5);
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->Cell(13,5,'No.',1,0,'C');
+    $pdf->Cell(40,5,'Student No',1,0,'C');
+    $pdf->Cell(95,5,"Full Name",1,0,'C');
+    $pdf->Cell(30,5,"Gender",1,0,'C');
+    $pdf->Cell(95,5,"Program",1,0,'C');
+    $pdf->Cell(30,5,"Officially Enrolled?",1,0,'C');
+    $pdf->Cell(40,5,"Remarks",1,0,'C');
+    $pdf->Ln();
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetWidths(array(13,40,95,30,95,30,40));
+    $pdf->SetAligns(array('C','C','L','L','L','L','L'));
+
+    $total_students = 0;
+
+    if(!empty($tmpData)){
+
+      foreach ($tmpData as $key => $data){
+
+        $total_students += 1;
+
+        $pdf->RowLegal(array(
+
+          '',
+
+          '',
+
+          '',
+
+          '',
+
+          '',
+
+          '',
+
+          '',
+
+        ));
+
+      }
+
+    }else{
+
+      $pdf->Cell(343,5,'No data available.',1,1,'C');
+
+    }
+
+    $pdf->Cell(343,5,'Total number of students : ',0,1,'L');
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->Cell(343,5,fnumber($total_students,0),0,1,'L');
 
     $pdf->output();
     exit();

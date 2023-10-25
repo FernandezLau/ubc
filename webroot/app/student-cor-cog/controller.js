@@ -12,4 +12,16 @@ app.controller('StudentCorCogController', function($scope) {
   
   });
 
+  $scope.load = function(options) {
+
+    options = typeof options !== 'undefined' ?  options : {};
+
+  }
+
+  $scope.printReportOfGrade = function(id){
+
+    printTable(base + 'print/report_of_grade?print=1' + id);
+
+  }
+
 });
