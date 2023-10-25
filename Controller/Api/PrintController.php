@@ -5575,97 +5575,41 @@ class PrintController extends AppController {
     $pdf->Cell(150,5,':',0,0,'L');
     $pdf->Cell(50,5,'Student No.',0,0,'L');
     $pdf->Cell(150,5,':',0,0,'L');
-    $pdf->Ln(6);
+    $pdf->Ln(5);
     $pdf->SetFont("Times", '', 10);
     $pdf->Cell(5,5,'',0,0,'L');
     $pdf->Cell(50,5,'Gender',0,0,'L');
     $pdf->Cell(150,5,':',0,0,'L');
     $pdf->Cell(50,5,'School Year',0,0,'L');
     $pdf->Cell(150,5,':',0,0,'L');
-    $pdf->Ln(6);
+    $pdf->Ln(5);
     $pdf->SetFont("Times", '', 10);
     $pdf->Cell(5,5,'',0,0,'L');
     $pdf->Cell(50,5,'College',0,0,'L');
     $pdf->Cell(150,5,':',0,0,'L');
     $pdf->Cell(50,5,'Year Level',0,0,'L');
     $pdf->Cell(150,5,':',0,0,'L');
-    $pdf->Ln(6);
+    $pdf->Ln(5);
     $pdf->SetFont("Times", '', 10);
     $pdf->Cell(5,5,'',0,0,'L');
-    $pdf->Cell(50,5,'Name',0,0,'L');
+    $pdf->Cell(50,5,'Program',0,0,'L');
     $pdf->Cell(150,5,':',0,0,'L');
-    $pdf->Cell(50,5,'Student No.',0,0,'L');
-    $pdf->Cell(150,5,':',0,0,'L');
-
-
+    $pdf->Cell(200,5,'',0,0,'L');
 
     $pdf->Ln(10);
-    $pdf->Rect(6,$pdf->getY() + 2,343,30); // change value of 30, must base on count of subjects
-    $pdf->Cell(5,5,'',0,0,'L');
-    $pdf->SetFillColor(255,255,255);
-    $pdf->Cell(21,5,'SUBJECT(S)',0,0,'L',1);
-    $pdf->Ln(10);
-    $pdf->SetFont("Times", 'B', 10);
-    $pdf->Cell(30,5,'',0,0,'C');
-    $pdf->Cell(40,5,'Course Code',0,0,'C');
-    $pdf->Cell(55,5,'Course Title ',0,0,'C');
-    $pdf->Cell(25,5,'Credits Units ',0,0,'C');
-    $pdf->Cell(25,5,'Lec Units ',0,0,'C');
-    $pdf->Cell(25,5,'Lab Units ',0,0,'C');
-    $pdf->Cell(60,5,'Schedule ',0,0,'C');
-    $pdf->Cell(60,5,'Faculty ',0,0,'C');
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->SetFillColor(217,237,247);
+    $pdf->Cell(40,5,'CODE',1,0,'C');
+    $pdf->Cell(130,5,'SUBJECT TITLE',1,0,'C');
+    $pdf->Cell(90,5,"GRADES",1,0,'C');
+    $pdf->Cell(30,5,"CREDIT UNITS",1,0,'C');
+    $pdf->Cell(30,5,"REMARKS",1,0,'C');
+    $pdf->Ln();
     $pdf->SetFont("Arial", '', 8);
-    $pdf->SetWidths(array(30,40,55,25,25,25,60,60,));
-    $pdf->SetAligns(array('C','C','C','C','C','C','C','C'));
-    $pdf->Ln(10);
-    $pdf->SetFont("Times", 'B', 10);
-    $pdf->Cell(30,5,'',0,0,'L');
-    $pdf->Cell(40,5,'TOTALS :',0,0,'C');
-    $pdf->Ln(15);
+    $pdf->SetWidths(array(40,130,30,30,30));
+    $pdf->SetAligns(array('C','C','L','L','L','L'));
 
-    $pdf->Rect(6,$pdf->getY() + 2,343,90); // change value of 90, must base on count of assessed fees
-    $pdf->SetFont("Times", '', 10);
-    $pdf->Cell(5,5,'',0,0,'L');
-    $pdf->SetFillColor(255,255,255);
-    $pdf->Cell(56,5,'REGISTRATION ASSESSED FEES',0,0,'L',1);
-    $pdf->Ln(10);
-    $pdf->SetFont("Times", '', 10);
-    $pdf->Cell(5,5,'',0,0,'L');
-    $pdf->SetFont("Times", 'B', 10);
-    $pdf->Cell(72,5,'Assessed Fee',0,0,'L');
-    $pdf->Ln();
-    $pdf->Ln(10);
-    $pdf->SetFont("Times", 'B', 10);
-    $pdf->Cell(43,5,'',0,0,'L');
-    $pdf->Cell(130,5,'Account Code ',0,0,'C');
-    $pdf->Cell(130,5,'Amount',0,0,'C');
-    $pdf->SetWidths(array(43,130,130));
-    $pdf->SetAligns(array('C','C','C'));
-    $pdf->Ln(10);
-    $pdf->SetFont("Times", 'B', 10);
-    $pdf->Ln();
-    $pdf->Cell(43,5,'',0,0,'L');
-    $pdf->Cell(130,5,'Total :',0,0,'L');
-    $pdf->Ln();
-    $pdf->Cell(43,5,'',0,0,'L');
-    $pdf->Cell(130,5,'Total Payment :',0,0,'L');
-    $pdf->Ln();
-    $pdf->Cell(43,5,'',0,0,'L');
-    $pdf->Cell(130,5,'Outstanding Balance :',0,0,'L');
-    $pdf->Ln(10);
-
-    $pdf->Cell(5,5,'',0,0,'L');
-
-    $pdf->SetFont("Times", 'B', 10);
-    $pdf->Cell(334.5,5,'Partial Payment Breakdown',1,0,'C');
-    $pdf->Ln();
-
-    $pdf->Cell(5,5,'',0,0,'L');
-    $pdf->SetFont("Times", '', 10);
-    $pdf->Cell(111.5,5,'First Payment :',1,0,'L');
-    $pdf->Cell(111.5,5,'Second Payment :',1,0,'L');
-    $pdf->Cell(111.5,5,'Third Payment :',1,0,'L');
-
+    
     $pdf->Ln();
 
    
