@@ -479,6 +479,8 @@ class TemplateController extends AppController {
 
   public function register__index() {}
 
+  public function register__add() {}
+
   public function print_assessment__index() {}
 
   public function student_registration__index() {}

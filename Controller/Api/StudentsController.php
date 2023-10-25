@@ -24,13 +24,10 @@ class StudentsController extends AppController {
 
     'Degree',
 
-<<<<<<< HEAD
     'Student',
 
     'ShifterTransferee',
 
-=======
->>>>>>> 846e2499cf875fee557851c5d622982a1f42ba52
     'StudentProfile',
 
     'ClassSchedule',
@@ -204,7 +201,7 @@ class StudentsController extends AppController {
 
         $id = $datas['Student']['id'];
 
-        $acad_term = $datas['Student']['academic_term_id'];
+        //  
 
         $subjects = $this->SubjectList->find("all",array(
 
@@ -214,7 +211,7 @@ class StudentsController extends AppController {
 
             'SubjectList.student_id'      => $id,
 
-            'SubjectList.academic_term_id' => $acad_term
+            // 'SubjectList.academic_term_id' => $acad_term
 
           )
 
@@ -1240,7 +1237,6 @@ class StudentsController extends AppController {
 
   }
 
-<<<<<<< HEAD
   public function api_shifter_transferees($id = null){
 
     $main = $this->request->data['ShifterTransferee'];
@@ -1280,7 +1276,11 @@ class StudentsController extends AppController {
       'response'   => $response,
 
       '_serialize' => 'response'
-=======
+
+    ));
+
+  }
+
   public function api_bulk_regular(){
 
     $request = $this->request->data;
@@ -1414,7 +1414,6 @@ class StudentsController extends AppController {
       'response'=>$response,
 
       '_serialize'=>'response'
->>>>>>> 846e2499cf875fee557851c5d622982a1f42ba52
 
     ));
 
