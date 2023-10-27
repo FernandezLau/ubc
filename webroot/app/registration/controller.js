@@ -268,4 +268,47 @@ app.controller('RegistrationController', function($scope) {
 
   }
 
+  $scope.printFreeTuition = function(){
+
+    if ($scope.conditionsPrint !== '') {
+    
+      printTable(base + 'print/freetuition_report?print=1' + $scope.conditionsPrint);
+
+    }else{
+
+      printTable(base + 'print/freetuition_report?print=1');
+
+    }
+
+  }
+
+  $scope.printTesReport = function(){
+
+    if ($scope.conditionsPrint !== '') {
+    
+      printTable(base + 'print/tes_report?print=1' + $scope.conditionsPrint);
+
+    }else{
+
+      printTable(base + 'print/tes_report?print=1');
+
+    }
+
+  }
+
+  $scope.printStudentList = function(){
+
+    if ($scope.conditionsPrint !== '') {
+    
+      printTable(base + 'print/incoming_student_report?print=1' + $scope.conditionsPrint);
+
+    }else{
+
+      printTable(base + 'print/incoming_student_report?print=1');
+
+    }
+
+  }
+
+
 });
