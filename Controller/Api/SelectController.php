@@ -269,6 +269,122 @@ class SelectController extends AppController {
 
       }
 
+    } else if ($code == 'course-schedule-list') {
+
+        $tmp = $this->CourseSchedule->find('all', array(
+
+          'contain' => array(
+
+            'AcademicTerm' => array(
+
+              'conditions' => array(
+
+                'AcademicTerm.visible' => true
+
+              ),
+
+            ),
+
+            'Employee' => array(
+
+              'conditions' => array(
+
+                'Employee.visible' => true
+
+              ),
+
+            ),
+
+            'Course' => array(
+
+              'conditions' => array(
+
+                'Course.visible' => true
+
+              ),
+
+            ),
+
+          ),
+
+          'conditions' => array(
+
+            'CourseSchedule.visible' => true ,
+
+            // 'CourseSchedule.id'      => $id,
+
+          )
+
+        ));
+
+      if(!empty($tmp)){
+
+        foreach ($tmp as $k => $data) {
+
+          $datas[] = array(
+
+            'id' => $data['CourseSchedule']['id'],
+
+            'class' => $data['CourseSchedule']['class_name'],
+
+            'faculty' => $data['CourseSchedule']['faculty_name'],
+
+            'code' => $data['Course']['code'],
+
+            'course' => $data['Course']['title'],
+
+            'unit' => $data['Course']['credit_unit'],
+
+          );
+
+        }
+
+      }
+
+    } else if ($code == 'class-schedule-list') {
+
+        $tmp = $this->ClassSchedule->find('all', array(
+
+          'contain' => array(
+
+            'CourseSchedule' => array(
+
+              'conditions' => array(
+
+                'CourseSchedule.visible' => true,
+
+              ),
+
+            ),
+
+          ),
+
+          'conditions' => array(
+
+            'ClassSchedule.visible' => true ,
+
+            // 'ClassSchedule.id' => $id,
+
+          )
+
+        ));
+
+      if(!empty($tmp)){
+
+        foreach ($tmp as $k => $data) {
+
+          $datas[] = array(
+
+            'id' => $data['ClassSchedule']['id'],
+
+            'value' => $data['ClassSchedule']['faculty_name'],
+
+          );
+
+        }
+
+      }
+
     }else if ($code == 'college-program-list') {
 
       $id = $this->request->query['college_id'];
@@ -2680,6 +2796,14 @@ class SelectController extends AppController {
             'code' =>  $value['Student']['student_no'],
 
             'name' =>  $value['Student']['full_name'],
+
+            'email' => $value['Student']['email'],
+
+            'college' => $value['Student']['c_name'],
+
+            'program' => $value['Student']['program_name'],
+
+            'year_level'   => $value['Student']['year_level'],
 
             'date_of_birth' =>  $value['Student']['date_of_birth']
 

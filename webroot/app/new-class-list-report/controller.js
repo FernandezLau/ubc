@@ -12,4 +12,16 @@ app.controller('NewClassListReportController', function($scope) {
   
   });
 
+  $scope.printClassList = function(id){
+
+    printTable(base + 'print/official_enrolled_students?print=1' + id);
+
+  }
+
+  $scope.printClassSchedule = function(id){
+
+    printTable(base + 'print/class_schedule?print=1' + id);
+
+  }
+
 });

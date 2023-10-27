@@ -201,7 +201,7 @@ class StudentsController extends AppController {
 
         $id = $datas['Student']['id'];
 
-        $acad_term = $datas['Student']['academic_term_id'];
+        //  
 
         $subjects = $this->SubjectList->find("all",array(
 
@@ -211,7 +211,7 @@ class StudentsController extends AppController {
 
             'SubjectList.student_id'      => $id,
 
-            'SubjectList.academic_term_id' => $acad_term
+            // 'SubjectList.academic_term_id' => $acad_term
 
           )
 
@@ -1278,7 +1278,11 @@ class StudentsController extends AppController {
       '_serialize' => 'response'
 
     ));
+<<<<<<< HEAD
+
+=======
     
+>>>>>>> 23bcc04fe88cd3380c9805a59c862cbbf56c2238
   }
 
   public function api_bulk_regular(){
