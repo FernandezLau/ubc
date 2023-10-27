@@ -32,7 +32,20 @@ class StudentAssessment extends AppModel {
 
     ),
 
+    'AccountFee' => array(
+
+      'foreignKey' => 'account_fees_id'
+
+    )
+
   );
+
+  // public $hasMany = array (
+
+    
+
+
+  // );
 
   public function getAllStudentAssessment($conditions=array()){
 
