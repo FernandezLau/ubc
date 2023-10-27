@@ -75,6 +75,27 @@
           </div>
         </div>
 
+        <div class="col-md-12">
+          <div class="row">
+            <div class="col-md-8 col-xs-12" style="margin-bottom: 2px;padding-left: 0px">
+
+              <?php if (hasAccess('registration reports/print', $currentUser)): ?>
+                <a ng-click="printFreeTuition()" class="btn btn-info btn-sm btn-min text-white"><i class="fa fa-print"></i> Free Tuition Report </a>
+              <?php endif ?>
+
+              <?php if (hasAccess('registration reports/print', $currentUser)): ?>
+                <a ng-click="printTesReport()" class="btn btn-info btn-sm btn-min text-white"><i class="fa fa-print"></i> Print TES Beneficiary Report </a>
+              <?php endif ?>
+
+              <?php if (hasAccess('registration reports/print', $currentUser)): ?>
+                <a ng-click="printStudentList()" class="btn btn-info btn-sm btn-min text-white"><i class="fa fa-print"></i> Print Student List</a>
+              <?php endif ?>
+
+            </div>
+
+          </div>
+        </div>
+
       
 
         <div class="clearfix"></div><hr>
