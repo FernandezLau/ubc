@@ -244,11 +244,11 @@ app.controller('RegistrationController', function($scope) {
     
     if ($scope.conditionsPrint !== '') {
     
-      printTable(base + 'print/free_He?print=1' + $scope.conditionsPrint);
+      printTable(base + 'print/unofficially_enrolled_students?print=1' + $scope.conditionsPrint);
 
     }else{
 
-      printTable(base + 'print/free_He?print=1');
+      printTable(base + 'print/unofficially_enrolled_students?print=1');
 
     }
 
@@ -256,11 +256,11 @@ app.controller('RegistrationController', function($scope) {
     
     if ($scope.conditionsPrint !== '') {
     
-      printTable(base + 'print/free_He?print=1' + $scope.conditionsPrint);
+      printTable(base + 'print/scholars_list?print=1' + $scope.conditionsPrint);
 
     }else{
 
-      printTable(base + 'print/free_He?print=1');
+      printTable(base + 'print/scholars_list?print=1');
 
     }
 

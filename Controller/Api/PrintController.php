@@ -932,7 +932,6 @@ class PrintController extends AppController {
 
   public function permanent_record_individual(){
 
-
     require("wordwrap.php");
     $pdf = new ConductPDF();
     $pdf->SetMargins(5,5,5);
@@ -950,12 +949,14 @@ class PrintController extends AppController {
     $pdf->Ln(4);
     $pdf->SetFont("Arial", '', 8);
     $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
+
     $pdf->Ln(10);
     $pdf->SetFont("Arial", '', 12);
     $pdf->Cell(0,5,'POLANGUI CAMPUS',0,0,'C');
     $pdf->Ln(5);
     $pdf->SetFont("Arial", 'B', 12);
     $pdf->Cell(0,5,"COLLEGIATE STUDENT'S PERMANENT RECORD",0,0,'C');
+
     $pdf->Ln(5);
     $pdf->SetFont("Arial", '', 10);
     $pdf->Cell(15,5,"Name: ",0,0,'L');
@@ -1022,6 +1023,7 @@ class PrintController extends AppController {
     $pdf->Cell(175,5,'',0,0,'C');
     $pdf->Cell(30,5,'MIDTERM','LBR',0,'C');
     $pdf->Cell(30,5,'FINAL','LBR',0,'C');
+
     $pdf->Ln();
     $pdf->SetFont("Arial", '', 8);
     $pdf->SetWidths(array(45,130,30,30,30,30,50));
@@ -1857,7 +1859,6 @@ class PrintController extends AppController {
     $pdf->Cell(333,18,'',0,0,'C');
     $pdf->MultiCell(12,3,"Total Tuition and Other School Fees (TOSF)",1,'C',0);
 
-
     $pdf->SetFont("Arial", '', 8);
     $pdf->SetWidths(array(12,15,18,20,15,11,8,8,25,15,15,12,12,12,17,10,12,10,12,16,12,16,10,10,10,12));
     $pdf->SetAligns(array('C','C','L','L','L','L','L','L','C','C','L','L','L','L','L','L','L','L','L','L','L','L','L','L','L','L'));
@@ -1935,7 +1936,6 @@ class PrintController extends AppController {
 
   public function enrollment_report(){
 
-
     require("wordwrap.php");
     $pdf = new ConductPDF();
     $pdf->SetMargins(5,5,5);
@@ -2011,8 +2011,6 @@ class PrintController extends AppController {
     $pdf->Cell(12.58,5,'M',1,0,'C');
     $pdf->Cell(12.58,5,'F',1,0,'C');
     $pdf->Cell(12.58,5,'T',1,0,'C');
-
-    
 
     $pdf->Ln();
     $pdf->SetFont("Arial", '', 8);
@@ -2201,8 +2199,6 @@ class PrintController extends AppController {
     $pdf->Cell(40,5,"No. of Units",1,0,'C');
     $pdf->Cell(40,5,"Year Level",1,0,'C');
 
-    
-
     $pdf->Ln();
     $pdf->SetFont("Arial", '', 8);
     $pdf->SetWidths(array(15,40,70,70,70,40,40));
@@ -2282,8 +2278,6 @@ class PrintController extends AppController {
     $pdf->Cell(10,5,"Age",1,0,'C');
     $pdf->Cell(20,5,"No. of Units",1,0,'C');
     $pdf->Cell(30,5,"Year Level",1,0,'C');
-
-    
 
     $pdf->Ln();
     $pdf->SetFont("Arial", '', 8);
@@ -2405,8 +2399,6 @@ class PrintController extends AppController {
     $pdf->Cell(12.58,5,'M',1,0,'C');
     $pdf->Cell(12.58,5,'F',1,0,'C');
     $pdf->Cell(12.58,5,'T',1,0,'C');
-
-    
 
     $pdf->Ln();
     $pdf->SetFont("Arial", '', 8);
@@ -2628,8 +2620,6 @@ class PrintController extends AppController {
     $pdf->Cell(12.58,5,'F',1,0,'C');
     $pdf->Cell(12.58,5,'T',1,0,'C');
 
-    
-
     $pdf->Ln();
     $pdf->SetFont("Arial", '', 8);
     $pdf->SetWidths(array(13,30,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58));
@@ -2826,9 +2816,6 @@ class PrintController extends AppController {
     $pdf->Cell(37.75,5,'(ACTUAL)',1,0,'C');
     $pdf->Cell(37.75,5,'(ACTUAL)',1,0,'C');
     $pdf->Cell(37.75,5,'(ACTUAL)',1,0,'C');
-
-
-    
 
     $pdf->Ln();
     $pdf->SetFont("Arial", '', 8);
@@ -3050,8 +3037,6 @@ class PrintController extends AppController {
     $pdf->Cell(12.58,5,'F',1,0,'C');
     $pdf->Cell(12.58,5,'T',1,0,'C');
 
-    
-
     $pdf->Ln();
     $pdf->SetFont("Arial", '', 8);
     $pdf->SetWidths(array(43,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58,12.58));
@@ -3272,6 +3257,7 @@ class PrintController extends AppController {
     $pdf->Ln(4);
     $pdf->SetFont("Arial", '', 12);
     $pdf->Cell(0,5,'School Year : Mid Year 2022 Summer',0,0,'C');
+
     $pdf->Ln(5);
     $pdf->SetFont("Arial", 'B', 7);
     $pdf->SetFillColor(217,237,247);
@@ -3317,6 +3303,7 @@ class PrintController extends AppController {
     $pdf->Cell(30,5,'BRGY/STREET','LBR',0,'C');
     $pdf->Cell(25,5,'TOWN/CITY','LBR',0,'C');
     $pdf->Cell(25,5,'PROVINCE','LBR',0,'C');
+
     $pdf->Ln();
     $pdf->SetFont("Arial", '', 8);
     $pdf->SetWidths(array(10,30,20,30,20,10,15,10,30,25,25,18,10,12,12,13,13,14,14,16));
@@ -3510,8 +3497,6 @@ class PrintController extends AppController {
     $pdf->Cell(40,5,"Subject",0,0,'C');
     $pdf->Cell(40,5,"Program",0,0,'C');
 
-    
-
     $pdf->Ln();
     $pdf->SetFont("Arial", '', 8);
     $pdf->SetWidths(array(15,40,70,70,70,40,40));
@@ -3579,6 +3564,7 @@ class PrintController extends AppController {
     $pdf->Ln(3);
     $pdf->SetFont("Arial", '', 6);
     $pdf->Cell(0,5,'School Year : Mid Year 2022 Summer',0,0,'C');
+
     $pdf->Ln(5);
     $pdf->SetFont("Arial", 'B', 8);
     $pdf->SetFillColor(217,237,247);
@@ -3589,8 +3575,6 @@ class PrintController extends AppController {
     $pdf->Cell(70,5,"Middlename",0,0,'C');
     $pdf->Cell(40,5,"Subject",0,0,'C');
     $pdf->Cell(40,5,"Program",0,0,'C');
-
-    
 
     $pdf->Ln();
     $pdf->SetFont("Arial", '', 8);
@@ -3659,6 +3643,7 @@ class PrintController extends AppController {
     $pdf->Ln(3);
     $pdf->SetFont("Arial", '', 6);
     $pdf->Cell(0,5,'School Year : Mid Year 2022 Summer',0,0,'C');
+
     $pdf->Ln(5);
     $pdf->SetFont("Arial", 'B', 8);
     $pdf->SetFillColor(217,237,247);
@@ -3669,8 +3654,6 @@ class PrintController extends AppController {
     $pdf->Cell(70,5,"Middlename",0,0,'C');
     $pdf->Cell(40,5,"Subject",0,0,'C');
     $pdf->Cell(40,5,"Program",0,0,'C');
-
-    
 
     $pdf->Ln();
     $pdf->SetFont("Arial", '', 8);
@@ -3738,6 +3721,7 @@ class PrintController extends AppController {
     $pdf->Ln(3);
     $pdf->SetFont("Arial", '', 8);
     $pdf->Cell(0,5,'School Year : Mid Year 2022 Summer',0,0,'C');
+
     $pdf->Ln(5);
     $pdf->SetFont("Arial", 'B', 8);
     $pdf->SetFillColor(217,237,247);
@@ -3803,8 +3787,166 @@ class PrintController extends AppController {
   
   }
 
+  public function unofficially_enrolled_students(){
 
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,5,5);
+    $pdf->SetFooter(false);
+    $pdf->footerSystem = false;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "Legal", 0);
+    $pdf->SetFont("Arial", '',8);
+    $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
+    $pdf->Ln(4);
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
+    $pdf->Ln(4);
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->SetFont("Arial", 'B', 10);
+    $pdf->Cell(0,5,"LIST OF UNOFFICIALLY ENROLLED STUDENTS",0,0,'C');
 
+    $pdf->Ln(7);
+    $pdf->SetFont("Arial", '', 6);
+    $pdf->Cell(0,5,'College of Law',0,0,'C');
+    $pdf->Ln(3);
+    $pdf->SetFont("Arial", '', 6);
+    $pdf->Cell(0,5,'School Year : Mid Year 2022 Summer',0,0,'C');
+    $pdf->Ln(5);
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->SetFillColor(217,237,247);
+    $pdf->Cell(15,5,'No.',0,0,'C');
+    $pdf->Cell(40,5,'Student No.',0,0,'C');
+    $pdf->Cell(70,5,"Lastname",0,0,'C');
+    $pdf->Cell(70,5,"FIrstname",0,0,'C');
+    $pdf->Cell(70,5,"Middlename",0,0,'C');
+    $pdf->Cell(40,5,"No. of Units",0,0,'C');
+    $pdf->Cell(40,5,"Year Level",0,0,'C');
+
+    $pdf->Ln();
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetWidths(array(15,40,70,70,70,40,40));
+    $pdf->SetAligns(array('C','C','C','C','C','C','C'));
+
+    if(!empty($tmpData)){
+      foreach ($tmpData as $key => $data){
+
+        $pdf->RowLegal(array(
+
+          '',
+
+          '',
+
+          '',
+
+          '',
+
+          '',
+
+          '',
+
+          ''
+
+        ));
+
+      }
+
+    }else{
+
+      $pdf->Cell(345,10,'No data available.',0,1,'C');
+
+    }
+
+    $pdf->output();
+    exit();
+  
+  }
+
+  public function scholars_list(){
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,5,5);
+    $pdf->SetFooter(false);
+    $pdf->footerSystem = false;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "Legal", 0);
+    $pdf->SetFont("Arial", '',6);
+    $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
+    $pdf->Ln(4);
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
+    $pdf->Ln(4);
+    $pdf->SetFont("Arial", '', 6);
+    $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
+    $pdf->Ln(7);
+    $pdf->SetFont("Arial", 'B', 10);
+    $pdf->Cell(0,5,"{NAME OF SCHOLARSHIP}",0,0,'C');
+
+    $pdf->Ln(5);
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Cell(0,5,'School Year : Mid Year 2022 Summer',0,0,'C');
+    $pdf->Ln(3);
+    $pdf->SetFont("Arial", '', 6);
+    $pdf->Cell(0,5,'{College name} {College Code}',0,0,'L');
+
+    $pdf->Ln(5);
+    $pdf->SetFont("Arial", 'B', 10);
+    $pdf->SetFillColor(217,237,247);
+    $pdf->Cell(15,7,'No.',1,0,'C');
+    $pdf->Cell(30,7,'Student No.',1,0,'C');
+    $pdf->Cell(55,7,"Lastname",1,0,'C');
+    $pdf->Cell(55,7,"FIrstname",1,0,'C');
+    $pdf->Cell(55,7,"Middlename",1,0,'C');
+    $pdf->Cell(30,7,"Gender",1,0,'C');
+    $pdf->Cell(35,7,"Program",1,0,'C');
+    $pdf->Cell(30,7,"Year Level",1,0,'C');
+    $pdf->Cell(40,7,"Total Assessment",1,0,'C');
+
+    $pdf->Ln();
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetWidths(array(15,30,55,55,55,30,35,30,40));
+    $pdf->SetAligns(array('C','C','C','C','C','C','C','C','C'));
+
+    if(!empty($tmpData)){
+      foreach ($tmpData as $key => $data){
+
+        $pdf->RowLegal(array(
+
+          '',
+
+          '',
+
+          '',
+
+          '',
+
+          '',
+
+          '',
+
+          '',
+
+          '',
+
+          ''
+
+        ));
+
+      }
+
+    }else{
+
+      $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+    }
+
+    $pdf->output();
+    exit();
+  
+  }
 
 
 
