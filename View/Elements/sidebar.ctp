@@ -46,11 +46,11 @@
                 <?php endif ?>
 
 
-                <?php if (hasAccess('referral slip management/index', $currentUser)): ?>
+                <!-- <?php if (hasAccess('referral slip management/index', $currentUser)): ?>
                   <li class="nav-link-side nav-referral-slip">
                     <a href="#/referral-slip" onclick="change('referral-slip')">Referral Slip Management</a>
                   </li>
-                <?php endif ?>
+                <?php endif ?> -->
 
 
 

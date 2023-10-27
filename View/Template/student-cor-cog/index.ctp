@@ -64,7 +64,17 @@
                   <td>
                     <div class="btn-group btn-group-xs">
                       <?php if (hasAccess('student cor cog/print form', $currentUser)): ?>
-                        <button ng-click="printReportOfGrade(data.id)" class="btn btn-danger" title="PRINT REPORT OF GRADE"><i class="fa fa-print"></i></button>
+                        <button ng-click="printReportOfGrade(data.id)" class="btn btn-orange" title="PRINT REPORT OF GRADE"><i class="fa fa-print"></i> GRADES</button>
+                      <?php endif ?> 
+                    </div>
+                    <div class="btn-group btn-group-xs">
+                      <?php if (hasAccess('student cor cog/print form', $currentUser)): ?>
+                        <button ng-click="printActualLoad(data.id)" class="btn btn-blue" title="STUDENT ACTUAL LOAD"><i class="fa fa-print"></i></button>
+                      <?php endif ?> 
+                    </div>
+                    <div class="btn-group btn-group-xs">
+                      <?php if (hasAccess('student cor cog/print form', $currentUser)): ?>
+                        <button ng-click="printChedActualLoad(data.id)" class="btn btn-danger" title="CHED billing actual load (if credited)"><i class="fa fa-print"></i></button>
                       <?php endif ?> 
                     </div>
                   </td> 
@@ -104,3 +114,19 @@
   </div>
 </div>
 <?php endif ?>
+
+<style type="text/css">
+  
+  .btn-orange {
+    background-color: orange;
+    color: white;
+
+  }
+
+  .btn-blue {
+    background-color: blue;
+    color: white;
+
+  }
+
+</style>

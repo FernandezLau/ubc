@@ -109,11 +109,11 @@ app.controller('CurriculumController', function($scope, Curriculum) {
     if ($scope.conditionsPrint !== '') {
     
 
-      printTable(base + 'print/Curriculum?print=1' + $scope.conditionsPrint);
+      printTable(base + 'print/curriculum?print=1' + $scope.conditionsPrint);
 
     }else{
 
-      printTable(base + 'print/Curriculum?print=1');
+      printTable(base + 'print/curriculum?print=1');
 
     }
 

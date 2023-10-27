@@ -237,11 +237,11 @@ app.controller('DegreeController', function($scope, Degree,Select) {
     if ($scope.conditionsPrint !== '') {
     
 
-      printTable(base + 'print/college_blocks?print=1' + $scope.conditionsPrint);
+      printTable(base + 'print/degree_management?print=1' + $scope.conditionsPrint);
 
     }else{
 
-      printTable(base + 'print/college_blocks?print=1');
+      printTable(base + 'print/degree_management?print=1');
 
     }
 
