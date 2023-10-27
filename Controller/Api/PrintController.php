@@ -2,7 +2,7 @@
 
 class PrintController extends AppController {
 
-  public $uses = array(
+   public $uses = array(
 
     'Course',
 
@@ -60,9 +60,1092 @@ class PrintController extends AppController {
 
     'StudentLog',
 
-    'CounselingIntake'
+    'CounselingIntake',
+
+    'CollegeDepartmentProgram',
+
+    'AccountClassification',
+
+    'AccountCategory',
+
+    'AccountSet'
 
   );
+
+  //gerang's print
+
+  public function curriculum(){
+
+    $conditions = array();
+
+    $conditions['search'] = '';
+
+    if(isset($this->request->query['search'])){
+
+      $search = $this->request->query['search'];
+
+      $search = strtolower($search);
+
+      $conditions['search'] = $search;
+
+    }
+
+    $tmpData = $this->Curriculum->query($this->Curriculum->getAllCurriculum($conditions));
+
+    $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,10,5);
+    $pdf->SetFooter(true);
+    $pdf->footerSystem = true;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "legal", 0);
+    $pdf->Image($this->serverUrl() .'/assets/img/bu-logo.png',85,10,25,25);
+    $pdf->SetFont("Times", 'B', 12);
+    $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->SetFont("Times", '', 12);
+    $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('telephone'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('website').' Email: '.$this->Global->Settings('email'),0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 12);
+    $pdf->Cell(0,5,'Curriculum Management',0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->SetFillColor(217,237,247);
+    $pdf->Cell(15,5,'No.',1,0,'C',1);
+    $pdf->Cell(50,5,'Code',1,0,'C',1);
+    $pdf->Cell(150,5,'Description',1,0,'C',1);
+    $pdf->Cell(65,5,'Locked ?',1,0,'C',1);
+    $pdf->Cell(65,5,'Active?',1,0,'C',1);
+    $pdf->Ln();
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetWidths(array(15,50,150,65,65));
+    $pdf->SetAligns(array('C','C','C','C','C'));
+
+    if(!empty($tmpData)){
+
+      foreach ($tmpData as $key => $data){
+
+        $tmp = $data['Curriculum'];
+
+        if($tmp['active']){
+
+          $status  = 'True';
+
+        }else{
+
+          $status  = 'False';
+
+        }
+
+        if($tmp['locked']){
+
+          $locked  = 'True';
+
+        }else{
+
+          $locked  = 'False';
+
+        }
+
+        $pdf->RowLegal(array(
+
+          $key + 1,
+
+          $tmp['code'],
+
+          $tmp['description'],
+
+          $locked,
+
+          $status,
+
+        ));
+
+      }
+
+    }else{
+
+      $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+    }
+
+    $pdf->output();
+    exit();
+  
+  }
+
+  public function degree_management(){
+
+    $conditions = array();
+
+    $conditions['search'] = '';
+
+    if(isset($this->request->query['search'])){
+
+      $search = $this->request->query['search'];
+
+      $search = strtolower($search);
+
+      $conditions['search'] = $search;
+
+    }
+
+    $tmpData = $this->Degree->query($this->Degree->getAllDegree($conditions));
+
+    $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,10,5);
+    $pdf->SetFooter(true);
+    $pdf->footerSystem = true;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "legal", 0);
+    $pdf->Image($this->serverUrl() .'/assets/img/bu-logo.png',85,10,25,25);
+    $pdf->SetFont("Times", 'B', 12);
+    $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->SetFont("Times", '', 12);
+    $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('telephone'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('website').' Email: '.$this->Global->Settings('email'),0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 12);
+    $pdf->Cell(0,5,'Degree Management',0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->SetFillColor(217,237,247);
+    $pdf->Cell(15,5,'No.',1,0,'C',1);
+    $pdf->Cell(50,5,'Code',1,0,'C',1);
+    $pdf->Cell(130,5,'Name',1,0,'C',1);
+    $pdf->Cell(100,5,'Short Name',1,0,'C',1);
+    $pdf->Cell(50,5,'Active?',1,0,'C',1);
+    $pdf->Ln();
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetWidths(array(15,50,130,100,50));
+    $pdf->SetAligns(array('C','C','C','C','C'));
+
+    if(!empty($tmpData)){
+
+      foreach ($tmpData as $key => $data){
+
+        $tmp = $data['Degree'];
+
+        if($tmp['active']){
+
+          $status  = 'True';
+
+        }else{
+
+          $status  = 'False';
+
+        }
+
+        $pdf->RowLegal(array(
+
+          $key + 1,
+
+          $tmp['code'],
+
+          $tmp['name'],
+
+          $tmp['short_name'],
+
+          $status,
+
+        ));
+
+      }
+
+    }else{
+
+      $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+    }
+
+    $pdf->output();
+    exit();
+  
+  }
+
+  public function college_department_program(){
+
+    $conditions = array();
+
+    $conditions['search'] = '';
+
+    if(isset($this->request->query['search'])){
+
+      $search = $this->request->query['search'];
+
+      $search = strtolower($search);
+
+      $conditions['search'] = $search;
+
+    }
+
+    $tmpData = $this->CollegeDepartmentProgram->query($this->CollegeDepartmentProgram->getAllCollegeDepartmentProgram($conditions));
+
+    $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,10,5);
+    $pdf->SetFooter(true);
+    $pdf->footerSystem = true;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "legal", 0);
+    $pdf->Image($this->serverUrl() .'/assets/img/bu-logo.png',85,10,25,25);
+    $pdf->SetFont("Times", 'B', 12);
+    $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->SetFont("Times", '', 12);
+    $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('telephone'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('website').' Email: '.$this->Global->Settings('email'),0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 12);
+    $pdf->Cell(0,5,'College Department Program Management',0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->SetFillColor(217,237,247);
+    $pdf->Cell(15,5,'No.',1,0,'C',1);
+    $pdf->Cell(110,5,'Department',1,0,'C',1);
+    $pdf->Cell(110,5,'Curriculum',1,0,'C',1);
+    $pdf->Cell(110,5,'Program',1,0,'C',1);
+    $pdf->Ln();
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetWidths(array(15,110,110,110));
+    $pdf->SetAligns(array('C','C','C','C'));
+
+    if(!empty($tmpData)){
+
+      foreach ($tmpData as $key => $data){
+
+        $tmp = $data['CollegeDepartmentProgram'];
+
+        $pdf->RowLegal(array(
+
+          $key + 1,
+
+          $data['CollegeDepartment']['department'],
+
+          $data['Curriculum']['curriculum'],
+
+          $data['CollegeProgram']['program']
+
+        ));
+
+      }
+
+    }else{
+
+      $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+    }
+
+    $pdf->output();
+    exit();
+  
+  }
+
+  public function by_classes_college(){
+
+    $conditions = array();
+
+    $conditions['search'] = '';
+
+    if(isset($this->request->query['search'])){
+
+      $search = $this->request->query['search'];
+
+      $search = strtolower($search);
+
+      $conditions['search'] = $search;
+
+    }
+
+    $tmpData = $this->College->query($this->College->getAllCollege($conditions));
+
+    $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,10,5);
+    $pdf->SetFooter(true);
+    $pdf->footerSystem = true;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "legal", 0);
+    $pdf->Image($this->serverUrl() .'/assets/img/bu-logo.png',65,10,25,25);
+    $pdf->SetFont("Times", 'B', 12);
+    $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->SetFont("Times", '', 12);
+    $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('telephone'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('website').' Email: '.$this->Global->Settings('email'),0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 12);
+    $pdf->Cell(0,5,'SCHEDULING - VIEW BY CLASSES',0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->SetFillColor(217,237,247);
+    $pdf->Cell(15,5,'No.',1,0,'C',1);
+    $pdf->Cell(75,5,'College Code',1,0,'C',1);
+    $pdf->Cell(250,5,'College Name',1,0,'C',1);
+    $pdf->Ln();
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetWidths(array(15,75,250));
+    $pdf->SetAligns(array('C','C','C'));
+
+    if(!empty($tmpData)){
+
+      foreach ($tmpData as $key => $data){
+
+        $tmp = $data['College'];
+
+        $pdf->RowLegal(array(
+
+          $key + 1,
+
+          $tmp['code'],
+
+          strtoupper($tmp['name']),
+
+        ));
+
+      }
+
+    }else{
+
+      $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+    }
+
+    $pdf->output();
+    exit();
+  
+  }
+
+  public function by_faculty(){
+
+    $conditions = array();
+
+    $conditions['search'] = '';
+
+    if(isset($this->request->query['search'])){
+
+      $search = $this->request->query['search'];
+
+      $search = strtolower($search);
+
+      $conditions['search'] = $search;
+
+    }
+
+    $tmpData = $this->Employee->query($this->Employee->getAllEmployee($conditions));
+
+    $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,10,5);
+    $pdf->SetFooter(true);
+    $pdf->footerSystem = true;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "legal", 0);
+    $pdf->Image($this->serverUrl() .'/assets/img/bu-logo.png',65,10,25,25);
+    $pdf->SetFont("Times", 'B', 12);
+    $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->SetFont("Times", '', 12);
+    $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('telephone'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('website').' Email: '.$this->Global->Settings('email'),0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 12);
+    $pdf->Cell(0,5,'SCHEDULING - VIEW BY FACULTY',0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->SetFillColor(217,237,247);
+    $pdf->Cell(15,5,'No.',1,0,'C',1);
+    $pdf->Cell(75,5,'Faculty No.',1,0,'C',1);
+    $pdf->Cell(250,5,'Faculty Name',1,0,'C',1);
+    $pdf->Ln();
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetWidths(array(15,75,250));
+    $pdf->SetAligns(array('C','C','C'));
+
+    if(!empty($tmpData)){
+
+      foreach ($tmpData as $key => $data){
+
+        $tmp = $data['Employee'];
+
+        $pdf->RowLegal(array(
+
+          $key + 1,
+
+          $tmp['code'],
+
+          strtoupper($tmp['full_name']),
+
+        ));
+
+      }
+
+    }else{
+
+      $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+    }
+
+    $pdf->output();
+    exit();
+  
+  }
+
+  public function by_room_college(){
+
+    $conditions = array();
+
+    $conditions['search'] = '';
+
+    if(isset($this->request->query['search'])){
+
+      $search = $this->request->query['search'];
+
+      $search = strtolower($search);
+
+      $conditions['search'] = $search;
+
+    }
+
+    $tmpData = $this->College->query($this->College->getAllCollege($conditions));
+
+    $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,10,5);
+    $pdf->SetFooter(true);
+    $pdf->footerSystem = true;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "legal", 0);
+    $pdf->Image($this->serverUrl() .'/assets/img/bu-logo.png',65,10,25,25);
+    $pdf->SetFont("Times", 'B', 12);
+    $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->SetFont("Times", '', 12);
+    $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('telephone'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('website').' Email: '.$this->Global->Settings('email'),0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 12);
+    $pdf->Cell(0,5,'SCHEDULING - VIEW BY ROOM',0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->SetFillColor(217,237,247);
+    $pdf->Cell(15,5,'No.',1,0,'C',1);
+    $pdf->Cell(75,5,'College Code',1,0,'C',1);
+    $pdf->Cell(250,5,'SCHEDULING - VIEW BY ROOM',1,0,'C',1);
+    $pdf->Ln();
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetWidths(array(15,75,250));
+    $pdf->SetAligns(array('C','C','C'));
+
+    if(!empty($tmpData)){
+
+      foreach ($tmpData as $key => $data){
+
+        $tmp = $data['College'];
+
+        $pdf->RowLegal(array(
+
+          $key + 1,
+
+          $tmp['code'],
+
+          strtoupper($tmp['name']),
+
+        ));
+
+      }
+
+    }else{
+
+      $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+    }
+
+    $pdf->output();
+    exit();
+  
+  }
+
+  public function view_by_students(){
+
+    $conditions = array();
+
+    $header = '';
+
+    $conditions['search'] = '';
+
+    $conditions['view_by_student'] = true;
+
+    // search conditions
+
+    if(isset($this->request->query['search'])){
+
+      $search = $this->request->query['search'];
+
+      $conditions['search'] = strtolower($search);
+
+    }
+
+    $conditions['date'] = '';
+
+    if (isset($this->request->query['date'])) {
+
+      $search_date = $this->request->query['date'];
+
+      $conditions['date'] = " AND DATE(Student.created) = '$search_date'"; 
+
+    }  
+
+    //advance search
+
+    if (isset($this->request->query['startDate'])) {
+
+      $start = $this->request->query['startDate']; 
+
+      $end = $this->request->query['endDate'];
+
+      $conditions['date'] = " AND DATE(Student.created) >= '$start' AND DATE(Student.created) <= '$end'";
+
+    }
+
+    $conditions['college_id'] = '';
+
+    if (isset($this->request->query['college_id'])) {
+
+      $college_id = $this->request->query['college_id'];
+
+      $conditions['college_id'] = "AND Student.college_id = $college_id";
+
+      $collegeData = $this->College->findById($college_id);
+
+    }
+
+    $conditions['degree_id'] = '';
+
+    if (isset($this->request->query['degree_id'])) {
+
+      $degree_id = $this->request->query['degree_id'];
+
+      $conditions['degree_id'] = "AND Student.degree_id = $degree_id";
+
+      $degreeData = $this->Degree->findById($degree_id);
+
+    }
+
+    $tmpData = $this->Student->query($this->Student->getAllStudent($conditions));
+
+    $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,10,5);
+    $pdf->SetFooter(true);
+    $pdf->footerSystem = true;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "legal", 0);
+    $pdf->Image($this->serverUrl() .'/assets/img/bu-logo.png',85,10,25,25);
+    $pdf->SetFont("Times", 'B', 12);
+    $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->SetFont("Times", '', 12);
+    $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('telephone'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('website').' Email: '.$this->Global->Settings('email'),0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 12);
+    $pdf->Cell(0,5,'SCHEDULING - VIEW BY STUDENT',0,0,'C');
+    $pdf->Ln(5);
+    $pdf->SetFont("Arial", 'I', 10);
+    $pdf->Cell(0,5,$header,0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->SetFillColor(217,237,247);
+    $pdf->Cell(15,5,'No.',1,0,'C',1);
+    $pdf->Cell(55,5,'Student No.',1,0,'C',1);
+    $pdf->Cell(275,5,"Student's Name",1,0,'C',1);
+    $pdf->Ln();
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetWidths(array(15,55,275));
+    $pdf->SetAligns(array('C','C','L'));
+
+    if(!empty($tmpData)){
+
+      foreach ($tmpData as $key => $data){
+
+        $tmp = $data['Student'];
+
+        $pdf->RowLegal(array(
+
+          $key + 1,
+
+          $tmp['student_no'],
+
+          $data['Student']['full_name'],
+
+        ));
+
+      }
+
+    }else{
+
+      $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+    }
+
+    $pdf->output();
+    exit();
+  
+  }
+
+  public function account_group(){
+
+    $conditions = array();
+
+    $header = '';
+
+    $conditions['search'] = '';
+
+    // search conditions
+
+    if(isset($this->request->query['search'])){
+
+      $search = $this->request->query['search'];
+
+      $conditions['search'] = strtolower($search);
+
+    }
+
+    $this->loadModel('AccountGroup');
+    
+    $tmpData = $this->AccountGroup->query($this->AccountGroup->getAllAccountGroup($conditions));
+
+    $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,10,5);
+    $pdf->SetFooter(true);
+    $pdf->footerSystem = true;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "legal", 0);
+    $pdf->Image($this->serverUrl() .'/assets/img/bu-logo.png',65,10,25,25);
+    $pdf->SetFont("Times", 'B', 12);
+    $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->SetFont("Times", '', 12);
+    $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('telephone'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('website').' Email: '.$this->Global->Settings('email'),0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 12);
+    $pdf->Cell(0,5,'Account Group Management',0,0,'C');
+    $pdf->Ln(5);
+    $pdf->SetFont("Arial", 'I', 10);
+    $pdf->Cell(0,5,$header,0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->SetFillColor(217,237,247);
+    $pdf->Cell(15,5,'No.',1,0,'C',1);
+    $pdf->Cell(75,5,'Code',1,0,'C',1);
+    $pdf->Cell(145,5,"Name",1,0,'C',1);
+    $pdf->Cell(55,5,"Short Name",1,0,'C',1);
+    $pdf->Cell(55,5,"Active ?",1,0,'C',1);
+    $pdf->Ln();
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetWidths(array(15,75,145,55,55,55));
+    $pdf->SetAligns(array('C','C','L','C','C'));
+
+    if(!empty($tmpData)){
+
+      foreach ($tmpData as $key => $data){
+
+        $tmp = $data['AccountGroup'];
+
+        if($tmp['active']){
+
+          $status  = 'True';
+
+        }else{
+
+          $status  = 'False';
+
+        }
+
+        $pdf->RowLegal(array(
+
+          $key + 1,
+
+          $tmp['code'],
+
+          $data['AccountGroup']['name'],
+
+          $data['AccountGroup']['short_name'],
+
+          $status
+
+        ));
+
+      }
+
+    }else{
+
+      $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+    }
+
+    $pdf->output();
+    exit();
+  
+  }
+
+  public function account_classification(){
+
+    $conditions = array();
+
+    $conditions['search'] = '';
+
+    if(isset($this->request->query['search'])){
+
+      $search = $this->request->query['search'];
+
+      $search = strtolower($search);
+
+      $conditions['search'] = $search;
+
+    }
+
+    $tmpData = $this->AccountClassification->query($this->AccountClassification->getAllAccountClassification($conditions));
+
+    $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,10,5);
+    $pdf->SetFooter(true);
+    $pdf->footerSystem = true;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "legal", 0);
+    $pdf->Image($this->serverUrl() .'/assets/img/bu-logo.png',65,10,25,25);
+    $pdf->SetFont("Times", 'B', 12);
+    $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->SetFont("Times", '', 12);
+    $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('telephone'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('website').' Email: '.$this->Global->Settings('email'),0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 12);
+    $pdf->Cell(0,5,'Account Classification Management',0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->SetFillColor(217,237,247);
+    $pdf->Cell(15,5,'No.',1,0,'C',1);
+    $pdf->Cell(40,5,'Code',1,0,'C',1);
+    $pdf->Cell(135,5,'Name',1,0,'C',1);
+    $pdf->Cell(125,5,'Short Name',1,0,'C',1);
+    $pdf->Cell(30,5,'Active?',1,0,'C',1);
+    $pdf->Ln();
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetWidths(array(15,40,135,125,30));
+    $pdf->SetAligns(array('C','C','L','L','C'));
+
+    if(!empty($tmpData)){
+
+      foreach ($tmpData as $key => $data){
+
+        $tmp = $data['AccountClassification'];
+
+        if($tmp['active']){
+
+          $status  = 'True';
+
+        }else{
+
+          $status  = 'False';
+
+        }
+
+        $pdf->RowLegal(array(
+
+          $key + 1,
+
+          $tmp['code'],
+
+          strtoupper($tmp['name']),
+
+          strtoupper($tmp['short_name']),
+
+          $status,
+
+        ));
+
+      }
+
+    }else{
+
+      $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+    }
+
+    $pdf->output();
+    exit();
+  
+  }
+
+  public function account_category(){
+
+    $conditions = array();
+
+    $conditions['search'] = '';
+
+    if(isset($this->request->query['search'])){
+
+      $search = $this->request->query['search'];
+
+      $search = strtolower($search);
+
+      $conditions['search'] = $search;
+
+    }
+
+    $tmpData = $this->AccountCategory->query($this->AccountCategory->getAllAccountCategory($conditions));
+
+    $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,10,5);
+    $pdf->SetFooter(true);
+    $pdf->footerSystem = true;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "legal", 0);
+    $pdf->Image($this->serverUrl() .'/assets/img/bu-logo.png',65,10,25,25);
+    $pdf->SetFont("Times", 'B', 12);
+    $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->SetFont("Times", '', 12);
+    $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('telephone'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('website').' Email: '.$this->Global->Settings('email'),0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 12);
+    $pdf->Cell(0,5,'Account Category Management',0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->SetFillColor(217,237,247);
+    $pdf->Cell(15,5,'No.',1,0,'C',1);
+    $pdf->Cell(40,5,'Code',1,0,'C',1);
+    $pdf->Cell(135,5,'Name',1,0,'C',1);
+    $pdf->Cell(125,5,'Short Name',1,0,'C',1);
+    $pdf->Cell(30,5,'Active?',1,0,'C',1);
+    $pdf->Ln();
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetWidths(array(15,40,135,125,30));
+    $pdf->SetAligns(array('C','C','C','C','C'));
+
+    if(!empty($tmpData)){
+
+      foreach ($tmpData as $key => $data){
+
+        $tmp = $data['AccountCategory'];
+
+        if($tmp['active']){
+
+          $status  = 'True';
+
+        }else{
+
+          $status  = 'False';
+
+        }
+
+        $pdf->RowLegal(array(
+
+          $key + 1,
+
+          $tmp['code'],
+
+          strtoupper($tmp['name']),
+
+          strtoupper($tmp['short_name']),
+
+          $status,
+
+        ));
+
+      }
+
+    }else{
+
+      $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+    }
+
+    $pdf->output();
+    exit();
+  
+  }
+
+  public function account_set(){
+
+    $conditions = array();
+
+    $conditions['search'] = '';
+
+    if(isset($this->request->query['search'])){
+
+      $search = $this->request->query['search'];
+
+      $search = strtolower($search);
+
+      $conditions['search'] = $search;
+
+    }
+
+    $tmpData = $this->AccountSet->query($this->AccountSet->getAllAccountSet($conditions));
+
+    $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,10,5);
+    $pdf->SetFooter(true);
+    $pdf->footerSystem = true;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "legal", 0);
+    $pdf->Image($this->serverUrl() .'/assets/img/bu-logo.png',65,10,25,25);
+    $pdf->SetFont("Times", 'B', 12);
+    $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->SetFont("Times", '', 12);
+    $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('telephone'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('website').' Email: '.$this->Global->Settings('email'),0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 12);
+    $pdf->Cell(0,5,'Account Set Management',0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->SetFillColor(217,237,247);
+    $pdf->Cell(15,5,'No.',1,0,'C',1);
+    $pdf->Cell(40,5,'Code',1,0,'C',1);
+    $pdf->Cell(135,5,'Name',1,0,'C',1);
+    $pdf->Cell(125,5,'Short Name',1,0,'C',1);
+    $pdf->Cell(30,5,'Active?',1,0,'C',1);
+    $pdf->Ln();
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetWidths(array(15,40,135,125,30));
+    $pdf->SetAligns(array('C','C','C','C','C'));
+
+    if(!empty($tmpData)){
+
+      foreach ($tmpData as $key => $data){
+
+        $tmp = $data['AccountSet'];
+
+        if($tmp['active']){
+
+          $status  = 'True';
+
+        }else{
+
+          $status  = 'False';
+
+        }
+
+        $pdf->RowLegal(array(
+
+          $key + 1,
+
+          $tmp['code'],
+
+          strtoupper($tmp['name']),
+
+          strtoupper($tmp['short_name']),
+
+          $status,
+
+        ));
+
+      }
+
+    }else{
+
+      $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+    }
+
+    $pdf->output();
+    exit();
+  
+  }
+
+  //end gerang's print
 
   public function course(){
 
@@ -4247,6 +5330,272 @@ class PrintController extends AppController {
     }
 
   // End Registration Reports
+
+
+  // Accounting
+
+     public function assessment_billings(){
+
+      require("wordwrap.php");
+      $pdf = new ConductPDF();
+      $pdf->SetMargins(5,5,5);
+      $pdf->SetFooter(false);
+      $pdf->footerSystem = false;
+      $pdf->AliasNbPages();
+      $pdf->AddPage("L", "Legal", 0);
+      $pdf->Image($this->serverUrl() .'/assets/img/bu-logo.png',20,5,20,20);
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
+      $pdf->Ln(4);
+      $pdf->SetFont("Arial", 'B', 12);
+      $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
+      $pdf->Ln(4);
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
+
+      $pdf->Ln(7);
+      $pdf->SetFont("Arial", 'B', 12);
+      $pdf->Cell(0,5,'STATEMENT OF ACCOUNT',0,0,'C');
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", '', 10);
+      $pdf->Cell(0,5,"As of October 27, 2023",0,0,'C');
+
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", 'B', 10);
+      $pdf->Cell(15,5,"Reg.#: 20221207328 ",0,0,'L');
+      $pdf->Cell(230,5,"",0,0,'L');
+
+      $pdf->Ln(15);
+      $pdf->SetFillColor(217,237,247);
+      $pdf->Cell(50,5,'Student No.','TB',0,'C');
+      $pdf->Cell(145,5,"Student Name",'TB',0,'C');
+      $pdf->Cell(50,5,"Program",'TB',0,'C');
+      $pdf->Cell(50,5,"Year Level",'TB',0,'C');
+      $pdf->Cell(50,5,"Academic Yr. & Term",'TB',0,'C');
+
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", '', 10);
+      $pdf->Cell(50,5,'{ Student No. }','TB',0,'C');
+      $pdf->Cell(145,5,"{ Student Name }",'TB',0,'C');
+      $pdf->Cell(50,5,"{ Program }",'TB',0,'C');
+      $pdf->Cell(50,5,"{ Year Level }",'TB',0,'C');
+      $pdf->Cell(50,5,"{ Academic Yr. & Term }",'TB',0,'C');
+
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", 'B', 12);
+      $pdf->Cell(145.5,15,'ENROLLED COURSES',0,0,'C');
+      $pdf->Cell(200,15,"ASSESSMENT",0,0,'C');
+
+      $pdf->Ln(15);
+      $pdf->SetFont("Arial", 'B', 7);
+      $pdf->SetFillColor(217,237,247);
+      $pdf->Cell(15,10,'CODE',1,0,'C');
+      $pdf->Cell(90,10,'DESCRIPTIVE TITLE',1,0,'C');
+      $pdf->Cell(40,5,"UNIT",1,0,'C');
+      $pdf->Cell(5,10,"",0,0,'C');
+
+      $pdf->Cell(85,10,'',1,0,'C');
+      $pdf->Cell(20,10,'ASSESSED',1,0,'C');
+      $pdf->Cell(25,10,'FINANCIAL AID',1,0,'C');
+      $pdf->Cell(25,10,'NET ASSESSED',1,0,'C');
+      $pdf->Cell(20,10,'PAYMENT',1,0,'C');
+      $pdf->Cell(20,10,'BALANCE',1,0,'C');
+
+      $pdf->Ln(5);
+      $pdf->Cell(105,5,'',0,0,'C');
+      $pdf->Cell(20,5,'LAB','LBR',0,'C');
+      $pdf->Cell(20,5,'LEC','LBR',0,'C');
+
+      $pdf->Ln();
+      $pdf->SetFont("Arial", '', 8);
+      $y = $pdf->getY();
+      $pdf->SetWidths(array(15,90,20,20));
+      $pdf->SetAligns(array('C','L','L','L'));
+
+      if(!empty($tmpData)){
+
+        foreach ($tmpData as $key => $data){
+
+          $pdf->RowLegalNoBorder(array(
+
+            '',
+
+            '',
+
+            '',
+
+            ''
+
+          ));
+
+        }
+
+      }else{
+
+        $pdf->Cell(145,5,'No data available.','LBR',1,'C');
+
+      }
+
+      $pdf->setY($y);
+      $pdf->Cell(150,5,'',0,0,'C');
+      $pdf->SetWidths(array(85,20,25,25,20,20));
+      $pdf->SetAligns(array('C','L','L','L','L','L'));
+
+      if(!empty($tmpData)){
+
+        foreach ($tmpData as $key => $data){
+
+          $pdf->RowLegalNoBorder(array(
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            ''
+
+          ));
+
+        }
+
+        $pdf->Cell(215,5,'',0,0,'C');
+        $pdf->SetFont("Arial", 'BI', 8);
+        $pdf->Cell(20,5,'SUB TOTAL: ',0,0,'C');
+        $pdf->Cell(20,5,'','TB',0,'C');
+        $pdf->Cell(25,5,'','TB',0,'C');
+        $pdf->Cell(25,5,'','TB',0,'C');
+        $pdf->Cell(20,5,'','TB',0,'C');
+        $pdf->Cell(20,5,'','TB',0,'C');
+        $pdf->Ln(5);
+        $pdf->Cell(215,5,'',0,0,'C');
+        $pdf->SetFont("Arial", 'BI', 8);
+        $pdf->Cell(20,5,'TOTAL: ',0,0,'C');
+        $pdf->Cell(20,5,'','TB',0,'C');
+        $pdf->Cell(25,5,'','TB',0,'C');
+        $pdf->Cell(25,5,'','TB',0,'C');
+        $pdf->Cell(20,5,'','TB',0,'C');
+        $pdf->Cell(20,5,'','TB',0,'C');
+
+        $pdf->Ln(10);
+        $pdf->Cell(255,5,'',0,0,'C');
+        $pdf->SetFont("Arial", 'B', 8);
+        $pdf->Cell(20,5,'SCHOLARSHIP: { NAME OF SCHOLARSHIP }',0,0,'C');
+
+      }else{
+
+        $pdf->Cell(195,5,'No data available.','LBR',1,'C');
+        
+      }
+
+      $pdf->Ln(10);
+      $pdf->SetFont("Arial", 'B', 10);
+      $pdf->Cell(0,5,"PAYMENTS INFORMATION",0,0,'C');
+
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", '', 10);
+      $pdf->Cell(65,5,'OR No.','TB',0,'C');
+      $pdf->Cell(55,5,"Date of Payment",'TB',0,'C');
+      $pdf->Cell(55,5,"Amount",'TB',0,'C');
+      $pdf->Cell(55,5,"Mode",'TB',0,'C');
+      $pdf->Cell(55,5,"Check #",'TB',0,'C');
+      $pdf->Cell(60,5,"Bank Branch",'TB',0,'C');
+
+      $pdf->Ln();
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->SetWidths(array(65,55,55,55,55,60));
+      $pdf->SetAligns(array('C','C','C','C','C','C'));
+
+      if(!empty($tmpData)){
+
+        foreach ($tmpData as $key => $data){
+
+          $pdf->RowLegalNoBorder(array(
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            ''
+
+          ));
+
+        }
+
+      }else{
+
+        $pdf->Cell(345,5,'No data available.','TB',1,'C');
+
+      }
+
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->Cell(86.25,5,'Total Assessment : ',0,0,'R');
+      $pdf->Cell(86.25,5,"",0,0,'L');
+      $pdf->Cell(86.25,5,"Total Payment : ",0,0,'R');
+      $pdf->Cell(86.25,5,"",0,0,'L');
+
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->Cell(86.25,5,'Total Scholarship Provider : ',0,0,'R');
+      $pdf->Cell(86.25,5,"",0,0,'L');
+      $pdf->Line(95,$pdf->getY()+4,120,$pdf->getY()+4);
+      $pdf->Cell(86.25,5,"Total Discount : ",0,0,'R');
+      $pdf->Cell(86.25,5,"",0,0,'L');
+
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->Cell(86.25,5,'Net Assessed : ',0,0,'R');
+      $pdf->Cell(86.25,5,"",0,0,'L');
+      $pdf->Line(95,$pdf->getY()+4,120,$pdf->getY()+4);
+      $pdf->Line(95,$pdf->getY()+5,120,$pdf->getY()+5);
+      $pdf->Cell(86.25,5,"Total Non-Ledger Account : ",0,0,'R');
+      $pdf->Cell(86.25,5,"",0,0,'L');
+      $pdf->Line(265,$pdf->getY()+4,290,$pdf->getY()+4);
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->Cell(172.5,5,"",0,0,'L');
+      $pdf->Cell(86.25,5,'Outstanding Balance : ',0,0,'R');
+      $pdf->Cell(86.25,5,"",0,0,'L');
+      $pdf->Line(265,$pdf->getY()+4,290,$pdf->getY()+4);
+      $pdf->Line(265,$pdf->getY()+5,290,$pdf->getY()+5);
+
+      $pdf->Line(5,$pdf->getY()+5,350,$pdf->getY()+5);
+      $pdf->Line(5,$pdf->getY()+6,350,$pdf->getY()+6);
+
+      $pdf->Ln(10);
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->Cell(50,5,'',0,0,'C');
+      $pdf->Cell(25,5,"Prepared By : ",0,0,'L');
+      $pdf->Cell(95,5,"",0,0,'L');
+      $pdf->Line(70,$pdf->getY()+20,120,$pdf->getY()+20);
+      $pdf->Cell(30,5,"",0,0,'L');
+      $pdf->Cell(25,5,"Certified True and Correct : ",0,0,'L');
+      $pdf->Line(240,$pdf->getY()+20,300,$pdf->getY()+20);
+      $pdf->Cell(50,5,"",0,0,'L');
+
+      $pdf->Ln(25);
+      $date = date("F j, Y");
+      $time = date("h:i A");
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->Cell(30,5,$date . " ". $time,0,0,'L');
+
+      $pdf->output();
+      exit();
+    
+    }
+
+  // End Accounting
 
   public function college_department(){
 
