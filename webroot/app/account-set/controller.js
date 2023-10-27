@@ -109,11 +109,11 @@ app.controller('AccountSetController', function($scope, AccountSet) {
     if ($scope.conditionsPrint !== '') {
     
 
-      printTable(base + 'print/AccountSet?print=1' + $scope.conditionsPrint);
+      printTable(base + 'print/account_set?print=1' + $scope.conditionsPrint);
 
     }else{
 
-      printTable(base + 'print/AccountSet?print=1');
+      printTable(base + 'print/account_set?print=1');
 
     }
 

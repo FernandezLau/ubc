@@ -14,9 +14,6 @@
               <?php if (hasAccess('department management/print', $currentUser)): ?>
                 <a ng-click="print()" class="btn btn-danger btn-sm btn-min"><i class="fa fa-print"></i> PRINT </a>
               <?php endif ?>
-              <?php if (hasAccess('department management/print', $currentUser)): ?>
-                <a ng-click="printSummaryOfAssessment()" class="btn btn-danger btn-sm btn-min"><i class="fa fa-print"></i> SUMMARY OF ASSESSMENT </a>
-              <?php endif ?>
               <button type="button" class="btn btn-warning btn-min" ng-click="reload()"><i class="fa fa-refresh"></i> RELOAD </button>
             </div>
             <div class="col-md-4 col-xs-12 pull-right">

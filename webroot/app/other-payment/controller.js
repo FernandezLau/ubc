@@ -11,22 +11,5 @@ app.controller('OtherPaymentController', function($scope) {
     todayHighlight: true
   
   });
-
-  $scope.printSummaryOfAssessment = function(){
-
-    date = "";
-    
-    if ($scope.conditionsPrint !== '') {
-    
-
-      printTable(base + 'print/summary_of_assessment?print=1' + $scope.conditionsPrint);
-
-    }else{
-
-      printTable(base + 'print/summary_of_assessment?print=1');
-
-    }
-
-  }
-
+  
 });
