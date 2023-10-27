@@ -94,6 +94,23 @@ app.controller('CollegeDepartmentProgramController', function($scope, CollegeDep
 
   }
 
+  $scope.print = function(){
+
+    date = "";
+    
+    if ($scope.conditionsPrint !== '') {
+    
+
+      printTable(base + 'print/college_department_program?print=1' + $scope.conditionsPrint);
+
+    }else{
+
+      printTable(base + 'print/college_department_program?print=1');
+
+    }
+
+  }
+
 });
 
 app.controller('CollegeDepartmentProgramAddController', function($scope, CollegeDepartmentProgram, Select) {

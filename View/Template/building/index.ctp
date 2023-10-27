@@ -11,6 +11,9 @@
               <?php if (hasAccess('building management/add', $currentUser)): ?>
                 <a href="#/building/add" class="btn btn-primary btn-sm btn-min"><i class="fa fa-plus"></i> ADD RECORD </a>
               <?php endif ?> 
+              <?php if (hasAccess('building management/print', $currentUser)): ?>
+                <a ng-click="print()" class="btn btn-danger btn-sm btn-min"><i class="fa fa-print"></i> PRINT </a>
+              <?php endif ?>
               <button type="button" class="btn btn-warning btn-min" ng-click="reload()"><i class="fa fa-refresh"></i> RELOAD </button>
             </div>
             <div class="col-md-4 col-xs-12 pull-right">

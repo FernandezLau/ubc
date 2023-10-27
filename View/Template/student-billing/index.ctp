@@ -40,7 +40,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr ng-repeat="data in datas">
+                <tr>
                   <td class="text-center">{{ (paginator.page - 1 ) * paginator.limit + $index + 1 }}</td>
                   <td class="text-center">{{ data.code }}</td>
                   <td class="text-center">{{ data.student_no }}</td>
@@ -57,6 +57,9 @@
                       <?php if (hasAccess('assessment billing/delete', $currentUser)): ?>
                       <a href="javascript:void(0)" ng-click="remove(data)" class="btn btn-danger" title="DELETE"><i class="fa fa-trash"></i></a>
                       <?php endif ?> 
+                      <?php if (hasAccess('assessment billing/print', $currentUser)): ?>
+                        <a ng-click="printBilling()" class="btn btn-info"><i class="fa fa-print"></i></a>
+                      <?php endif ?>
                     </div>
                   </td> 
                 </tr>

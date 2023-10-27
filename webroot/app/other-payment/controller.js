@@ -11,5 +11,5 @@ app.controller('OtherPaymentController', function($scope) {
     todayHighlight: true
   
   });
-
+  
 });

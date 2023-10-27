@@ -109,11 +109,11 @@ app.controller('AccountClassificationController', function($scope, AccountClassi
     if ($scope.conditionsPrint !== '') {
     
 
-      printTable(base + 'print/AccountClassification?print=1' + $scope.conditionsPrint);
+      printTable(base + 'print/account_classification?print=1' + $scope.conditionsPrint);
 
     }else{
 
-      printTable(base + 'print/AccountClassification?print=1');
+      printTable(base + 'print/account_classification?print=1');
 
     }
 
