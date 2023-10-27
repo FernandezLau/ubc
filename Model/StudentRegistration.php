@@ -32,6 +32,22 @@ class StudentRegistration extends AppModel {
 
     ),
 
+    'TransactionType' => array(
+
+      'foreignKey' => 'transaction_type_id'
+
+    ),
+
+  );
+
+  public $hasMany = array(
+
+    'StudentAssessment' => array(
+
+      'foreignKey' => 'student_registration_id'
+
+    )
+
   );
 
 }

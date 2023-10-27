@@ -214,6 +214,13 @@
 
     'rooms',
 
+
+    //CASHIERING
+
+    'payments',
+
+    'receipts',
+
     //PROGRAM
 
     'college_programs',

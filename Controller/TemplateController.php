@@ -515,6 +515,8 @@ class TemplateController extends AppController {
 
   public function payment__index() {}
 
+  public function payment__view() {}
+
   public function daily_collection__index() {}  
 
   public function report__index() {}
