@@ -5329,6 +5329,74 @@ class PrintController extends AppController {
     
     }
 
+    public function gwa_ranking(){
+
+      require("wordwrap.php");
+      $pdf = new ConductPDF();
+      $pdf->SetMargins(5,5,5);
+      $pdf->SetFooter(false);
+      $pdf->footerSystem = false;
+      $pdf->AliasNbPages();
+      $pdf->AddPage("L", "Legal", 0);
+
+      $pdf->SetFont("Arial", 'B', 15);
+      $pdf->Cell(0,5,'{Course code} :: {Course name}',0,0,'L');
+
+      $pdf->Ln(15);
+      $pdf->SetFont("Arial", 'B', 10);
+      $pdf->SetFillColor(217,237,247);
+      $pdf->Cell(45,20,'Student No.',1,0,'C');
+      $y = $pdf->getY();
+      $pdf->Cell(55,20,"Fullname",1,0,'C');
+      $pdf->MultiCell(50,6.65,"Field Study 1 - Observation of Teaching Learning in Actual School  Environment",'LTR','C',0);
+      $pdf->setY($y);
+      $pdf->Cell(150,20,'',1,0,'C');
+      $pdf->MultiCell(50,6.65,"Field Study 2 - Observation of Teaching Learning in Actual School  Environment",'LTR','C',0);
+      $pdf->setY($y);
+      $pdf->Cell(200,20,'',0,0,'C');
+      $pdf->Cell(50,20,'Foreign Language',1,0,'C');
+      $pdf->Cell(50,20,'Learning Integration',1,0,'C');
+      $pdf->Cell(45,20,'GWA',1,0,'C');
+      $pdf->Ln();
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->SetWidths(array(45,55,50,50,50,50,45));
+      $pdf->SetAligns(array('C','C','C','C','C','C','C'));
+
+      if(!empty($tmpData)){
+
+        foreach ($tmpData as $key => $data){
+
+          $pdf->RowLegal(array(
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            ''
+
+          ));
+
+        }
+
+      }else{
+
+        $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+      }
+
+      $pdf->output();
+      exit();
+    
+    }
+
   // End Registration Reports
 
 
@@ -5594,6 +5662,8 @@ class PrintController extends AppController {
       exit();
     
     }
+
+
 
   // End Accounting
 
@@ -8023,140 +8093,6 @@ class PrintController extends AppController {
   
   }
 
-  public function view_by_students(){
-
-    $conditions = array();
-
-    $header = '';
-
-    $conditions['search'] = '';
-
-    $conditions['view_by_student'] = true;
-
-    // search conditions
-
-    if(isset($this->request->query['search'])){
-
-      $search = $this->request->query['search'];
-
-      $conditions['search'] = strtolower($search);
-
-    }
-
-    $conditions['date'] = '';
-
-    if (isset($this->request->query['date'])) {
-
-      $search_date = $this->request->query['date'];
-
-      $conditions['date'] = " AND DATE(Student.created) = '$search_date'"; 
-
-    }  
-
-    //advance search
-
-    if (isset($this->request->query['startDate'])) {
-
-      $start = $this->request->query['startDate']; 
-
-      $end = $this->request->query['endDate'];
-
-      $conditions['date'] = " AND DATE(Student.created) >= '$start' AND DATE(Student.created) <= '$end'";
-
-    }
-
-    $conditions['college_id'] = '';
-
-    if (isset($this->request->query['college_id'])) {
-
-      $college_id = $this->request->query['college_id'];
-
-      $conditions['college_id'] = "AND Student.college_id = $college_id";
-
-      $collegeData = $this->College->findById($college_id);
-
-    }
-
-    $conditions['degree_id'] = '';
-
-    if (isset($this->request->query['degree_id'])) {
-
-      $degree_id = $this->request->query['degree_id'];
-
-      $conditions['degree_id'] = "AND Student.degree_id = $degree_id";
-
-      $degreeData = $this->Degree->findById($degree_id);
-
-    }
-
-    $tmpData = $this->Student->query($this->Student->getAllStudent($conditions));
-
-    $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
-
-    require("wordwrap.php");
-    $pdf = new ConductPDF();
-    $pdf->SetMargins(5,10,5);
-    $pdf->SetFooter(true);
-    $pdf->footerSystem = true;
-    $pdf->AliasNbPages();
-    $pdf->AddPage("L", "legal", 0);
-    $pdf->Image($this->serverUrl() .'/assets/img/bu-logo.png',85,10,25,25);
-    $pdf->SetFont("Times", 'B', 12);
-    $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
-    $pdf->Ln(5);
-    $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
-    $pdf->Ln(5);
-    $pdf->SetFont("Times", '', 12);
-    $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
-    $pdf->Ln(5);
-    $pdf->Cell(0,5,$this->Global->Settings('telephone'),0,0,'C');
-    $pdf->Ln(5);
-    $pdf->Cell(0,5,$this->Global->Settings('website').' Email: '.$this->Global->Settings('email'),0,0,'C');
-    $pdf->Ln(10);
-    $pdf->SetFont("Arial", 'B', 12);
-    $pdf->Cell(0,5,'Student Management',0,0,'C');
-    $pdf->Ln(5);
-    $pdf->SetFont("Arial", 'I', 10);
-    $pdf->Cell(0,5,$header,0,0,'C');
-    $pdf->Ln(10);
-    $pdf->SetFont("Arial", 'B', 8);
-    $pdf->SetFillColor(217,237,247);
-    $pdf->Cell(15,5,'No.',1,0,'C',1);
-    $pdf->Cell(55,5,'Student No.',1,0,'C',1);
-    $pdf->Cell(275,5,"Student's Name",1,0,'C',1);
-    $pdf->Ln();
-    $pdf->SetFont("Arial", '', 8);
-    $pdf->SetWidths(array(15,55,275));
-    $pdf->SetAligns(array('C','C','L'));
-
-    if(!empty($tmpData)){
-
-      foreach ($tmpData as $key => $data){
-
-        $tmp = $data['Student'];
-
-        $pdf->RowLegal(array(
-
-          $key + 1,
-
-          $tmp['student_no'],
-
-          $data['Student']['full_name'],
-
-        ));
-
-      }
-
-    }else{
-
-      $pdf->Cell(345,5,'No data available.',1,1,'C');
-
-    }
-
-    $pdf->output();
-    exit();
-  
-  }
 
   public function qce_student(){
 
