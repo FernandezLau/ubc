@@ -24,4 +24,16 @@ app.controller('StudentCorCogController', function($scope) {
 
   }
 
+  $scope.printActualLoad = function(id){
+
+    printTable(base + 'print/actual_load?print=1' + id);
+
+  }
+
+  $scope.printChedActualLoad = function(id){
+
+    printTable(base + 'print/ched_actual_load?print=1' + id);
+
+  }
+
 });

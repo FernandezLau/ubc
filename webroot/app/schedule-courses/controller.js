@@ -75,6 +75,23 @@ app.controller('ScheduleCourseByClassController', function($scope,ScheduleCourse
 
   }
 
+  $scope.printByClasses = function(){
+
+    date = "";
+    
+    if ($scope.conditionsPrint !== '') {
+    
+
+      printTable(base + 'print/by_classes_college?print=1' + $scope.conditionsPrint);
+
+    }else{
+
+      printTable(base + 'print/by_classes_college?print=1');
+
+    }
+
+  }
+
 });
 
 app.controller('ScheduleCourseByClassProgramController', function($scope,$routeParams,ScheduleCourseByClassProgram,Select) {
@@ -305,6 +322,23 @@ app.controller('ScheduleCourseByFacultyController', function($scope,ScheduleCour
     }else{
 
       printTable(base + 'print/faculty?print=1');
+
+    }
+
+  }
+
+  $scope.printByFaculty = function(){
+
+    date = "";
+    
+    if ($scope.conditionsPrint !== '') {
+    
+
+      printTable(base + 'print/by_faculty?print=1' + $scope.conditionsPrint);
+
+    }else{
+
+      printTable(base + 'print/by_faculty?print=1');
 
     }
 
@@ -615,6 +649,23 @@ app.controller('ScheduleCourseByRoomController', function($scope,ScheduleCourseB
     }else{
 
       printTable(base + 'print/college?print=1');
+
+    }
+
+  }
+
+  $scope.printByRoom = function(){
+
+    date = "";
+    
+    if ($scope.conditionsPrint !== '') {
+    
+
+      printTable(base + 'print/by_room_college?print=1' + $scope.conditionsPrint);
+
+    }else{
+
+      printTable(base + 'print/by_room_college?print=1');
 
     }
 

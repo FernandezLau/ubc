@@ -100,6 +100,23 @@ app.controller('BuildingController', function($scope, Building) {
 
   }
 
+  $scope.print = function(){
+
+    date = "";
+    
+    if ($scope.conditionsPrint !== '') {
+    
+
+      printTable(base + 'print/buildings?print=1' + $scope.conditionsPrint);
+
+    }else{
+
+      printTable(base + 'print/buildings?print=1');
+
+    }
+
+  }
+
 });
 
 app.controller('BuildingAddController', function($scope, Building, Select) {

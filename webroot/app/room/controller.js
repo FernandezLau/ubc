@@ -100,6 +100,23 @@ app.controller('RoomController', function($scope, Room) {
 
   }
 
+  $scope.print = function(){
+
+    date = "";
+    
+    if ($scope.conditionsPrint !== '') {
+    
+
+      printTable(base + 'print/rooms?print=1' + $scope.conditionsPrint);
+
+    }else{
+
+      printTable(base + 'print/rooms?print=1');
+
+    }
+
+  }
+
 });
 
 app.controller('RoomAddController', function($scope, Room, Select) {
