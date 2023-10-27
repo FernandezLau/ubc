@@ -5,7 +5,7 @@
       <div class="card-body">
         <h4 class="header-title">REGISTRATION REPORTS</h4>
         <div class="clearfix"></div><hr>
-                <div class="col-md-12">
+        <div class="col-md-12">
           <div class="row">
             <div class="col-md-8 col-xs-12" style="margin-bottom: 2px;padding-left: 0px">
               <?php if (hasAccess('registration reports/add', $currentUser)): ?>
@@ -38,6 +38,45 @@
             </div>
           </div>
         </div>
+        <div class="col-md-12">
+          <div class="row">
+            <div class="col-md-5">
+              <div class="form-group">
+                <label>REPORT TYPES</label>
+                <div class="row">
+                  <div class="col-md-9">
+                    <select class="form-control" ng-model="report_id" data-validation-engine="validate[required]">
+                      <option value="" disabled>Select Report to print</option>
+                      <option value="0">ENROLLMENT REPORT</option>
+                      <option value="1">LIST OF ENROLLED STUDENTS</option>
+                      <option value="2">ENROLLED STUDENTS REPORT</option>
+                      <option value="3">SUMMARY REPORT OF ENROLLMENT</option>
+                      <option value="4">SUMMARY REPORT OF REGISTRATION (ALL REGISTRATION):: Available only on printing</option>
+                      <option value="5">REPORT ON ENROLLMENT</option>
+                      <option value="6">GEOGRAPHICAL DISTRIBUTION REPORT OF ENROLLMENT</option>
+                      <option value="7">STUDENT DIRECTORY</option>
+                      <option value="8">ADMISSION REPORT</option>
+                      <option value="9">LIST OF OFFICIALLY DROPPED</option>
+                      <option value="10">LIST OF CHANGING TRANSACTION</option>
+                      <option value="11">LIST OF ADDING TRANSACTION</option>
+                      <option value="12">WEIGHTED ENROLLED UNITS</option>
+                      <option value="13">LIST OF UNOFFICIALLY ENROLLED STUDENTS</option>
+                      <option value="14">LIST OF SCHOLARS BY SCHOLARSHIP</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <?php if (hasAccess('registration reports/print', $currentUser)): ?>
+                      <a ng-click="printReports(report_id)" class="btn btn-info btn-sm btn-min text-white"><i class="fa fa-print"></i> PRINT REPORT</a>
+                    <?php endif ?>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      
+
         <div class="clearfix"></div><hr>
         <div class="single-table mb-5">
           <div class="table-responsive">
