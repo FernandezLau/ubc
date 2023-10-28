@@ -5536,6 +5536,74 @@ class PrintController extends AppController {
     
     }
 
+    public function gwa_ranking(){
+
+      require("wordwrap.php");
+      $pdf = new ConductPDF();
+      $pdf->SetMargins(5,5,5);
+      $pdf->SetFooter(false);
+      $pdf->footerSystem = false;
+      $pdf->AliasNbPages();
+      $pdf->AddPage("L", "Legal", 0);
+
+      $pdf->SetFont("Arial", 'B', 15);
+      $pdf->Cell(0,5,'{Course code} :: {Course name}',0,0,'L');
+
+      $pdf->Ln(15);
+      $pdf->SetFont("Arial", 'B', 10);
+      $pdf->SetFillColor(217,237,247);
+      $pdf->Cell(45,20,'Student No.',1,0,'C');
+      $y = $pdf->getY();
+      $pdf->Cell(55,20,"Fullname",1,0,'C');
+      $pdf->MultiCell(50,6.65,"Field Study 1 - Observation of Teaching Learning in Actual School  Environment",'LTR','C',0);
+      $pdf->setY($y);
+      $pdf->Cell(150,20,'',1,0,'C');
+      $pdf->MultiCell(50,6.65,"Field Study 2 - Observation of Teaching Learning in Actual School  Environment",'LTR','C',0);
+      $pdf->setY($y);
+      $pdf->Cell(200,20,'',0,0,'C');
+      $pdf->Cell(50,20,'Foreign Language',1,0,'C');
+      $pdf->Cell(50,20,'Learning Integration',1,0,'C');
+      $pdf->Cell(45,20,'GWA',1,0,'C');
+      $pdf->Ln();
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->SetWidths(array(45,55,50,50,50,50,45));
+      $pdf->SetAligns(array('C','C','C','C','C','C','C'));
+
+      if(!empty($tmpData)){
+
+        foreach ($tmpData as $key => $data){
+
+          $pdf->RowLegal(array(
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            ''
+
+          ));
+
+        }
+
+      }else{
+
+        $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+      }
+
+      $pdf->output();
+      exit();
+    
+    }
+
   // End Registration Reports
 
 
