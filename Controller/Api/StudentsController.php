@@ -1278,11 +1278,7 @@ class StudentsController extends AppController {
       '_serialize' => 'response'
 
     ));
-<<<<<<< HEAD
 
-=======
-    
->>>>>>> 23bcc04fe88cd3380c9805a59c862cbbf56c2238
   }
 
   public function api_bulk_regular(){

@@ -5872,6 +5872,274 @@ class PrintController extends AppController {
 
   // End Accounting
 
+
+  // Cashiering
+
+    public function html_receipt($id = null){
+
+      $tmpData = $this->Student->find('first', array(
+
+        'conditions' => array(
+
+            'Student.id' => $id,
+
+            'Student.visible' => true
+
+        ),
+
+        'contain' => array(
+
+          'Payment' => array(
+
+              'conditions' => array(
+
+                  'Payment.visible' => true,
+
+                  'Payment.active' => true
+
+              ),
+
+              'PaymentDetail' => array(
+
+                'conditions' => array(
+
+                  'PaymentDetail.visible' => true
+
+                ),
+
+                'Account' => array(
+
+                  'conditions' => array(
+
+                    'Account.visible' => true
+
+                  ),
+
+                  'AccountFee' => array(
+
+                    'conditions' =>array(
+
+                      'AccountFee.visible' => true
+
+                    )
+
+                  )
+
+                )
+
+              )
+          ),
+
+        )
+
+      ));
+
+      // debug($tmpData);
+
+      $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+      require("wordwrap.php");
+      $pdf = new ConductPDF();
+      $pdf->SetMargins(25,10,5);
+      $pdf->SetFooter(true);
+      $pdf->footerSystem = true;
+      $pdf->AliasNbPages();
+      $pdf->AddPage("P", "legal", 0);
+      $pdf->SetFont("Arial", '', 10);
+      $pdf->Cell(0,5,$tmpData['Payment'][0]['primary_refno'],0,0,'L');
+      $pdf->Ln(5);
+      $pdf->Cell(110,5,$tmpData['Payment'][0]['transaction_date'],0,0,'R');
+      $pdf->Ln(5);
+      $pdf->Cell(10,5,'',0,0,'C');
+      $pdf->Cell(100,5,'Bicol University',0,0,'L');
+      $pdf->Ln(5);
+      $pdf->Cell(10,5,'',0,0,'C');
+      $pdf->Cell(100,5,$tmpData['Student']['last_name']. ', '.$tmpData['Student']['first_name']. ' '.$tmpData['Student']['middle_name'] .' ( '.$tmpData['Student']['student_no'].' )',0,0,'L');
+      
+      $pdf->Ln(15);
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->SetFillColor(217,237,247);
+      $pdf->Ln();
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->SetWidths(array(40,40,30));
+      $pdf->SetAligns(array('C','C','C'));
+
+      $total = 0.0;
+
+      if(!empty($tmpData['Payment'][0]['PaymentDetail'])){
+
+        foreach ($tmpData['Payment'][0]['PaymentDetail'] as $key => $data){
+
+          $total+=$data['Account']['AccountFee'][0]['amount'];
+
+          $pdf->Ln(-5);
+
+          $pdf->RowLegalNoBorder(array(
+
+            strtoupper($data['Account']['name']),
+
+            strtoupper($data['Account']['code']),
+
+            $data['Account']['AccountFee'][0]['amount']
+
+          ));
+
+        }
+
+      }else{
+
+        $pdf->Cell(110,5,'No data available.',0,1,'C');
+
+      }
+      $pdf->Ln(5);
+      $pdf->Cell(100,5,fnumber($total,2),0,0,'R');
+      $pdf->Ln(5);
+      $text = $total > 0 ? strtoupper(convert_decimal($total)) : 'ZERO PESOS ONLY';
+
+      $pdf->Cell(95,5,$pdf->Write(5,$text),0,0, 'L');
+
+      $pdf->Ln(25);
+      $pdf->Cell(110,5,$full_name,0,0,'C');
+
+      $pdf->output();
+      exit();
+    
+    }
+
+    public function print_payment($id = null){
+
+      $tmpData = $this->Student->find('first', array(
+
+        'conditions' => array(
+
+            'Student.id' => $id,
+
+            'Student.visible' => true
+
+        ),
+
+        'contain' => array(
+
+          'Payment' => array(
+
+              'conditions' => array(
+
+                  'Payment.visible' => true,
+
+                  'Payment.active' => true
+
+              ),
+
+              'PaymentDetail' => array(
+
+                'conditions' => array(
+
+                  'PaymentDetail.visible' => true
+
+                ),
+
+                'Account' => array(
+
+                  'conditions' => array(
+
+                    'Account.visible' => true
+
+                  ),
+
+                  'AccountFee' => array(
+
+                    'conditions' =>array(
+
+                      'AccountFee.visible' => true
+
+                    )
+
+                  )
+
+                )
+
+              )
+          ),
+
+        )
+
+      ));
+
+      // debug($tmpData);
+
+      $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+      require("wordwrap.php");
+      $pdf = new ConductPDF();
+      $pdf->SetMargins(5,10,5);
+      $pdf->SetFooter(true);
+      $pdf->footerSystem = true;
+      $pdf->AliasNbPages();
+      $pdf->AddPage("P",array(110,190), 0);
+      $pdf->SetFont("Arial", '', 10);
+      $pdf->Cell(0,5,$tmpData['Payment'][0]['primary_refno'],0,0,'L');
+      $pdf->Ln(5);
+      $pdf->Cell(100,5,$tmpData['Payment'][0]['transaction_date'],0,0,'R');
+      $pdf->Ln(5);
+      $pdf->Cell(10,5,'',0,0,'C');
+      $pdf->Cell(90,5,'Bicol University',0,0,'L');
+      $pdf->Ln(5);
+      $pdf->Cell(10,5,'',0,0,'C');
+      $pdf->Cell(90,5,$tmpData['Student']['last_name']. ', '.$tmpData['Student']['first_name']. ' '.$tmpData['Student']['middle_name'] .' ( '.$tmpData['Student']['student_no'].' )',0,0,'L');
+      
+      $pdf->Ln(15);
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->SetFillColor(217,237,247);
+      $pdf->Ln();
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->SetWidths(array(40,35,35));
+      $pdf->SetAligns(array('C','C','C'));
+
+      $total = 0.0;
+
+      if(!empty($tmpData['Payment'][0]['PaymentDetail'])){
+
+        foreach ($tmpData['Payment'][0]['PaymentDetail'] as $key => $data){
+
+          $total+=$data['Account']['AccountFee'][0]['amount'];
+
+          $pdf->Ln(-5);
+
+          $pdf->RowLegalNoBorder(array(
+
+            strtoupper($data['Account']['name']),
+
+            strtoupper($data['Account']['code']),
+
+            $data['Account']['AccountFee'][0]['amount']
+
+          ));
+
+        }
+
+      }else{
+
+        $pdf->Cell(100,5,'No data available.',0,1,'C');
+
+      }
+      $pdf->Ln(5);
+      $pdf->Cell(100,5,fnumber($total,2),0,0,'R');
+      $pdf->Ln(5);
+      $text = $total > 0 ? strtoupper(convert_decimal($total)) : 'ZERO PESOS ONLY';
+
+      $pdf->Cell(95,5,$pdf->Write(5,$text),0,0, 'L');
+
+      $pdf->Ln(25);
+      $pdf->Cell(100,5,$full_name,0,0,'C');
+
+      $pdf->output();
+      exit();
+    
+    }
+
+
+  // End Cashiering
+
   public function college_department(){
 
     $conditions = array();

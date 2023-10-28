@@ -20,6 +20,8 @@ class StudentLedgersController extends AppController {
 
     'Student',
 
+    'StudentLedger',
+
     'AcademicTerm',
 
     'SubjectList',
@@ -34,103 +36,179 @@ class StudentLedgersController extends AppController {
   
   public function index(){
 
-    $student_id = $this->Session->read('Auth.User.studentId');
+    // default page 1
 
-    $data = $this->Student->find('first', array(
+    $page = isset($this->request->query['page'])? $this->request->query['page'] : 1;
+    
+    // default conditions
 
-      'contain' => array(
-        
-        'Curriculum' => array(
+    $conditions = array();
 
-          'conditions' => array(
+    $conditionsPrint = '';
 
-            'Curriculum.visible' => true
+    $header = '';
 
-          ),
+    $conditions['search'] = '';
 
-        ),
-        
-        'StudentRegistration' => array(
-        
-          'AcademicTerm' => array(
+    // search conditions
 
-            'conditions' => array(
+    if(isset($this->request->query['search'])){
 
-              'AcademicTerm.visible' => true
+      $search = $this->request->query['search'];
 
-            ),
+      $conditions['search'] = strtolower($search);
 
-          ),
+      $conditionsPrint .= '&search='.$search;
 
-          'conditions' => array(
+      $header .= ' SEARCH : '.$search;
 
-            'StudentRegistration.visible' => true
+    }
 
-          ),
+    $conditions['date'] = '';
 
-          'order' => array(
+    if (isset($this->request->query['date'])) {
 
-            'StudentRegistration.id' => 'ASC'
+      $search_date = $this->request->query['date'];
 
-          ),
+      $conditions['date'] = " AND DATE(Student.created) = '$search_date'"; 
 
-        ),
-        
-        'StudentLedger' => array(
+      $conditionsPrint .= '&date='.$search_date;
 
-          'conditions' => array(
+      $header .= ' DATE : '.fdate($search_date,'F d, Y');
 
-            'StudentLedger.visible' => true,
+    }  
 
-            'StudentLedger.is_active' => true
+    //advance search
 
-          ),
+    if (isset($this->request->query['startDate'])) {
 
-        ),
+      $start = $this->request->query['startDate']; 
 
-      ),
+      $end = $this->request->query['endDate'];
 
-      'conditions' => array(
+      $conditions['date'] = " AND DATE(Student.created) >= '$start' AND DATE(Student.created) <= '$end'";
 
-        'Student.visible' => true,
+      $conditionsPrint .= '&startDate='.$start.'&endDate='.$end;
 
-        'Student.id'      => $student_id,
+      $header .= ' RANGE : '.fdate($start,'F d, Y').' - '.fdate($end,'F d, Y');
 
-      )
+    }
+
+    $conditions['college_id'] = '';
+
+    if (isset($this->request->query['college_id'])) {
+
+      $college_id = $this->request->query['college_id'];
+
+      $conditions['college_id'] = "AND Student.college_id = $college_id";
+
+      $conditionsPrint .= '&college_id='.$college_id;
+
+      $collegeData = $this->College->findById($college_id);
+
+      $header .= ' COLLEGE : '.$collegeData['College']['name'];
+
+    }
+
+    $conditions['degree_id'] = '';
+
+    if (isset($this->request->query['degree_id'])) {
+
+      $degree_id = $this->request->query['degree_id'];
+
+      $conditions['degree_id'] = "AND Student.degree_id = $degree_id";
+
+      $conditionsPrint .= '&degree_id='.$degree_id;
+
+      $degreeData = $this->Degree->findById($degree_id);
+
+      $header .= ' DEGREE : '.$degreeData['Degree']['name'];
+
+    }
+
+    $conditions['academic_term_id'] = '';
+
+    if (isset($this->request->query['academic_term_id'])) {
+
+      $academic_term_id = $this->request->query['academic_term_id'];
+
+      $conditions['academic_term_id'] = "AND Student.academic_term_id = $academic_term_id";
+
+      $conditionsPrint .= '&academic_term_id='.$academic_term_id;
+
+    }
+
+    $conditions['program_id'] = '';
+
+    if (isset($this->request->query['program_id'])) {
+
+      $program_id = $this->request->query['program_id'];
+
+      $conditions['program_id'] = "AND Student.program_id = $program_id";
+
+      $conditionsPrint .= '&program_id='.$program_id;
+
+    }
+    $conditions['year_level'] = '';
+
+    if (isset($this->request->query['year_level'])) {
+
+      $year_level = $this->request->query['year_level'];
+
+      $conditions['year_level'] = "AND Student.year_level = $year_level";
+
+      $conditionsPrint .= '&year_level='.$year_level;
+
+    }
+
+    $this->paginate = array('Student'=>array(
+
+      'conditions' => $conditions,
+
+      'limit' => 25,
+
+      'page'  => $page,
+
+      'extra' => array('conditions'=>$conditions)
 
     ));
 
-    if(!empty($data['StudentRegistration'])){
+    $tmpData = $this->paginate('Student');
 
-      foreach ($data['StudentRegistration'] as $key => $value) {
+    $types = array();
 
-        $data['StudentRegistration'][$key]['title'] = $value['AcademicTerm']['school_year'].' '.$value['AcademicTerm']['semester'];
+    if(!empty($tmpData)){
 
-        if(!empty($data['StudentLedger'])){
+      foreach ($tmpData as $datas) {
 
-          foreach ($data['StudentLedger'] as $keys => $values) {
+        $id = $datas['Student']['id'];
 
-            if($value['academic_term_id'] == $values['term_id']){
+        $ledgers = $this->StudentLedger->find('first', array(
 
-              $values['transaction_date'] = !is_null($values['transaction_date']) ? fdate($values['transaction_date']) : null;
+            'conditions' => array(
 
-              $values['remarks_tmp'] = $values['remarks'].' ('.$values['transaction_code'].')';
+              'StudentLedger.student_id' => $id,
 
-              if($values['balance'] >= 0){
+              'StudentLedger.visible' => true
 
-                $values['balance'] = fnumber($values['balance'],2);
+            ),
 
-              }else{
+          ));
 
-                $values['balance'] = '('.fnumber(($values['balance'] * -1),2).')';
+        
+        if($ledgers!=null){
+          // var_dump($ledgers);
+          $types[] = array(
 
-              }
+            'id'           => $datas['Student']['id'],
 
-              $data['StudentRegistration'][$key]['StudentLedger'][] = $values;
+            'student_no'   => $datas['Student']['student_no'],
 
-            }
+            'full_name'   => $datas['Student']['last_name'] .', '.$datas['Student']['first_name']. ' '.$datas['Student']['middle_name'],
 
-          }
+            'program'   => $datas['Student']['program_name'],
+
+          );
 
         }
 
@@ -142,7 +220,13 @@ class StudentLedgersController extends AppController {
 
       'ok'        => true,  
 
-      'data'      => $data,
+      'data'      => $types,
+
+      'header'    => $header,
+
+      'conditionsPrint' => $conditionsPrint,
+
+      'paginator' => $this->request->params['paging']['Student']
 
     );
 
@@ -151,6 +235,83 @@ class StudentLedgersController extends AppController {
       'response'=>$response,
 
       '_serialize'=>'response'
+
+    ));
+
+  }  
+
+  public function view($id = null){
+
+    $data = $this->StudentLedger->find('all', array(
+
+        'conditions' => array(
+
+          'StudentLedger.student_id' => $id,
+
+          'StudentLedger.visible' => true
+
+        ),
+
+        'contain' => array(
+
+            'Student' => array(
+
+                'conditions' => array(
+
+                    'Student.visible' => true
+
+                ),
+
+                'CollegeProgram' => array(
+
+                    'conditions' => array(
+
+                        'CollegeProgram.visible' => true
+
+                    )
+
+                ),
+
+                'College' => array(
+
+                  'conditions' => array(
+
+                    'College.visible' => true
+
+                  )
+
+                )
+
+            ),
+
+          'AcademicTerm' => array(
+
+            'conditions' => array(
+
+              'AcademicTerm.visible' => true
+
+            )
+
+          ),
+
+        )
+
+      ));
+
+
+    $response = array(
+
+      'ok'   => true,
+
+      'data' => $data,
+
+    );
+      
+    $this->set(array(
+
+      'response'   => $response,
+
+      '_serialize' => 'response'
 
     ));
 

@@ -219,6 +219,8 @@
 
     'payments',
 
+    'open_payments',
+
     'receipts',
 
     //PROGRAM
@@ -266,6 +268,8 @@
     //REGISTRATION
 
     'student_advisings',
+
+    'print_assessments',
 
     'enrollment_schedules',
 

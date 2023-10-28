@@ -20,7 +20,13 @@ app.controller('StudentLedgerController', function($scope, StudentLedger) {
 
       if (e.ok) {
 
-        $scope.data = e.data;
+        $scope.datas = e.data;
+
+        $scope.conditionsPrint = e.conditionsPrint;
+
+        $scope.paginator = e.paginator;
+
+        $scope.pages = paginator($scope.paginator, 5);
 
       }
 
@@ -101,5 +107,53 @@ app.controller('StudentLedgerController', function($scope, StudentLedger) {
     printTable(base + 'print/student_ledgers/' + $scope.data.Student.id);
 
   }
+
+});
+
+app.controller('StudentLedgerViewController', function($scope, $routeParams, StudentLedger, Select) {
+
+  $scope.id = $routeParams.id;
+
+  $('.datepicker').datepicker({
+   
+    format: 'mm/dd/yyyy',
+   
+    autoclose: true,
+   
+    todayHighlight: true
+  
+  });
+
+  $scope.data = {};
+
+  $scope.adata = {};
+
+  // load 
+  $scope.load = function() {
+
+    StudentLedger.get({ id: $scope.id }, function(e) {
+
+      $scope.datas = e.data;
+
+    });
+
+  }
+
+
+  $scope.load();  
+
+  $scope.printOR = function(){
+
+      printTable(base + 'print/html_receipt/' + $scope.data.Student.id);
+
+  }
+
+  $scope.printDot = function(){
+    
+      printTable(base + 'print/print_payment/' + $scope.data.Student.id);
+
+  }
+
+
 
 });
