@@ -33,7 +33,12 @@
                   <div class="col-md-12">
                     <div class="form-group">
                       <label> STUDENT NO. <i class="required">*</i></label>
-                      <input type="text" class="form-control" ng-model="data.Student.student_no" data-validation-engine="validate[required]">
+                      <div class="input-group mb-3" style="align-items: center;">
+                        <input type="text" class="form-control" ng-model="data.Student.student_no" data-validation-engine="validate[required]">
+                        <div class="input-group-append" style="margin-top: 5px;">
+                          <button class="btn btn-success btn-min" ng-click="generateStudentNo()"><i class="fa fa-refresh"></i> Generate </button>
+                        </div>
+                      </div>
                     </div>
                   </div>
                   <div class="col-md-12">

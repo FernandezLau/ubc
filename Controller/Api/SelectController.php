@@ -1477,6 +1477,68 @@ class SelectController extends AppController {
 
       }
 
+    } else if ($code == 'curriculum-course-list') {
+
+      $year_term_id = $this->request->query['year_term_id'];
+
+      $curriculum_id = $this->request->query['curriculum_id'];
+
+      $academic_term_id = $this->request->query['academic_term_id'];
+
+      $tmp = $this->CurriculumCourse->query("
+
+        SELECT 
+
+          CurriculumCourse.*,
+
+          Course.code,
+
+          Course.title,
+
+          CourseSchedule.title,
+
+          CourseSchedule.id
+
+        FROM  
+
+          curriculum_courses as CurriculumCourse LEFT JOIN 
+
+          courses as Course ON Course.id = CurriculumCourse.course_id LEFT JOIN 
+
+          course_schedules as CourseSchedule ON CourseSchedule.course_id = Course.id
+
+        WHERE 
+
+          Course.visible = true AND 
+
+          CurriculumCourse.year_term_id = $year_term_id AND 
+
+          CurriculumCourse.curriculum_id = $curriculum_id AND 
+
+          CourseSchedule.academic_term_id = $academic_term_id
+
+        ORDER BY 
+
+          Course.id ASC
+
+      ");
+
+      if(!empty($tmp)){
+
+        foreach ($tmp as $k => $data) {
+
+          $datas[] = array(
+
+            'id'    => $data['CourseSchedule']['id'],
+
+            'value' => $data['CourseSchedule']['title'].' :: '.$data['Course']['code'].' :: '.$data['Course']['title'],
+
+          );
+
+        }
+
+      }
+
     } else if ($code == 'account-group-list') {
 
       $tmp = $this->AccountGroup->find('all', array(
@@ -2805,7 +2867,9 @@ class SelectController extends AppController {
 
             'year_level'   => $value['Student']['year_level'],
 
-            'date_of_birth' =>  $value['Student']['date_of_birth']
+            'date_of_birth' =>  $value['Student']['date_of_birth'],
+
+            'curriculum_id' =>  $value['Student']['curriculum_id']
 
           );
 
@@ -6018,6 +6082,125 @@ class SelectController extends AppController {
 
       }
 
+    } else if ($code == 'validate-registration-admin') {
+
+      $conditions = array();
+
+      $conditions['StudentRegistration.visible'] = true;
+
+      if(isset($this->request->query['student_id'])){
+
+        $student_id = $this->request->query['student_id'];
+
+        $conditions['StudentRegistration.student_id'] = $student_id;
+
+      }
+      
+      if(isset($this->request->query['academic_term_id'])){
+
+        $academic_term_id = $this->request->query['academic_term_id'];
+
+        $academicData = $this->AcademicTerm->findById($academic_term_id);
+
+        $conditions['StudentRegistration.academic_term_id'] = $academic_term_id;
+
+      }
+
+      $count = $this->StudentRegistration->find('count',array(
+
+        'conditions' => $conditions,
+
+      ));
+
+      $year_term_id = '';
+
+      $student_adivising = "AND StudentAdvising.student_id = $student_id";
+
+      $studentData = $this->Student->find('first', array(
+
+        'contain' => array(
+        
+          'College' => array(
+
+            'conditions' => array(
+
+              'College.visible' => true
+
+            ),
+
+          ),
+
+        
+          'Degree' => array(
+
+            'conditions' => array(
+
+              'Degree.visible' => true
+
+            ),
+
+          ),
+
+        ),
+
+        'conditions' => array(
+
+          'Student.visible' => true,
+
+          'Student.id'      => $student_id,
+
+        )
+
+      ));
+
+      if(!empty($studentData)){
+
+        $stud_yl = $studentData['Student']['year_level'];
+
+        $year_level_term = $this->YearLevelTerm->find('first',array(
+
+          'conditions' => array(
+
+            'YearLevelTerm.year_level' => $stud_yl,
+
+            'YearLevelTerm.semester' => $academicData['AcademicTerm']['semester']
+
+          ),
+
+        ));
+
+        if(!empty($year_level_term)){
+
+          $year_term_id = $year_level_term['YearLevelTerm']['id'];
+
+        }
+
+      }
+
+      if($count > 0){
+
+        $datas = array(
+
+          'ok'       => false,
+
+          'msg'      => 'Already registered! Unable to add another subject.'
+
+        );
+
+      }else{
+
+        $datas = array(
+
+          'ok'       => true,
+
+          'msg'      => 'Subject has been successfully added.',
+
+          'year_term_id' => $year_term_id
+
+        );
+
+      }
+
     } else if ($code == 'validate-prereg-max-unit') {
 
       $conditions = array();
@@ -8124,6 +8307,232 @@ class SelectController extends AppController {
 
       }
 
+    } else if ($code == 'faculty-schedule') {
+
+      $search = '';
+
+      $academic_term_id = 0;
+
+      $course_id = 0;
+
+      if(isset($this->request->query['search'])){
+
+        $search = $this->request->query['search'];
+
+      }
+
+      $conditions['academic_term_id'] = '';
+
+      if(isset($this->request->query['academic_term_id'])){
+
+        $academic_term_id = $this->request->query['academic_term_id'];
+
+      }
+
+      $conditions['course_id'] = '';
+
+      if(isset($this->request->query['course_id'])){
+
+        $course_id = $this->request->query['course_id'];
+
+      }
+
+      $tmp = $this->CourseSchedule->query("
+
+        SELECT 
+
+          CourseSchedule.*
+
+        FROM  
+
+          course_schedules AS CourseSchedule
+
+        WHERE 
+
+          CourseSchedule.visible = true AND 
+
+          CourseSchedule.academic_term_id = $academic_term_id AND 
+
+          CourseSchedule.course_id = $course_id AND 
+
+          (
+
+            CourseSchedule.faculty_name LIKE '%$search%' OR 
+
+            CourseSchedule.title LIKE '%$search%' OR 
+
+            CourseSchedule.class_name LIKE '%$search%'
+
+          )
+
+        GROUP BY 
+
+          CourseSchedule.faculty_id
+
+      ");
+
+      if(!empty($tmp)){
+
+        foreach ($tmp as $key => $value) {
+          
+          $datas[] = array(
+
+            'id' => $value['CourseSchedule']['id'],
+
+            'value' => $value['CourseSchedule']['faculty_name'],
+
+          );
+
+        }
+
+      }
+
+    } else if ($code == 'get-faculty-schedule') {
+
+      $course_schedule_id = $this->request->query['course_schedule_id'];
+
+      $data = $this->CourseSchedule->query("
+
+        SELECT 
+
+          ClassSchedule.*,
+
+          CourseSchedule.class_name
+
+        FROM  
+
+          course_schedules as CourseSchedule LEFT JOIN 
+
+          class_schedules as ClassSchedule ON ClassSchedule.course_schedule_id = CourseSchedule.id
+
+        WHERE
+
+          CourseSchedule.id = $course_schedule_id  AND 
+
+          CourseSchedule.visible = true
+
+      ");
+
+      $tmp = array();
+
+      if(!empty($data)){
+
+        foreach ($data as $key => $value) {
+          
+          $day = '';
+
+          if($value['ClassSchedule']['sunday_yes']){
+
+            $day = 'Sunday';
+
+          }elseif($value['ClassSchedule']['monday_yes']){
+
+            $day = 'Monday';
+
+          }elseif($value['ClassSchedule']['tuesday_yes']){
+
+            $day = 'Tuesday';
+
+          }elseif($value['ClassSchedule']['wednesday_yes']){
+
+            $day = 'Wednesday';
+
+          }elseif($value['ClassSchedule']['thursday_yes']){
+
+            $day = 'Thursday';
+
+          }elseif($value['ClassSchedule']['friday_yes']){
+
+            $day = 'Friday';
+
+          }elseif($value['ClassSchedule']['saturday_yes']){
+
+            $day = 'Saturday';
+
+          }
+
+          $room = $this->Room->findById($value['ClassSchedule']['room_id']);
+          
+          $tmp[] = array(
+
+            'day' => $day,
+
+            'faculty_name' => $value['ClassSchedule']['faculty_name'],
+
+            'time_start' => $value['ClassSchedule']['start_time'],
+
+            'time_end' => $value['ClassSchedule']['end_time'],
+
+            'course' => $value['CourseSchedule']['class_name'],
+
+            'room' => $room['Room']['name'],
+
+          );
+
+        }
+
+      }
+
+      $daysOfWeek = array('Subday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday');
+
+      $datas = [];
+
+      foreach ($daysOfWeek as $key => $value) {
+
+        $colors = array("#FAEDCB","#C9E4DE","#C6DEF1","#DBCDF0","#F2C6DE","#F7D9C4");
+
+        $perDay = [];
+        shuffle($colors);
+
+        foreach ($tmp as $data) {
+
+          if($value==$data['day']){
+
+              $start = date("H:i", strtotime($data['time_start']));
+
+              $end = date("H:i", strtotime($data['time_end']));
+
+              $randomIndex = array_rand($colors);
+
+              // Use the random index to access the randomly selected color
+              $randomColor = $colors[$randomIndex];
+
+              $perDay[] = array(
+
+              // 'id'            => $data['id'],
+
+              // 'code'     => $data['code'],
+
+              'faculty_name'   => $data['faculty_name'],
+
+              'day'   => $data['day'],
+
+              'course'        => $data['course'],
+
+              'room'        => $data['room'],
+
+              'time_start'        => $start,
+
+              'time_end'        => $end,
+
+              'color' => $randomColor
+
+            );
+
+              $indexToRemove = array_search($randomColor, $colors);
+
+              if ($indexToRemove !== false) {
+                  // Unset the element with the found index
+                  unset($colors[$indexToRemove]);
+              }
+          }
+
+        }
+
+        $datas[] = $perDay;
+        
+      }
+
     } else {
 
       $datas = array();
@@ -8135,6 +8544,8 @@ class SelectController extends AppController {
       'ok'          => true,
 
       'data'        => $datas,
+
+      'daysOfWeek'  => @$daysOfWeek,
 
       'employeeId'  => $this->Session->read('Auth.User.employeeId'),
 
