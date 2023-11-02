@@ -15,6 +15,12 @@ class DebitCreditsController extends AppController {
     $this->RequestHandler->ext = 'json';
 
   }
+
+  public $uses = array(
+
+    'StudentRegistration'
+
+  );
   
   public function index(){
 
@@ -44,34 +50,91 @@ class DebitCreditsController extends AppController {
 
     }
 
-    $this->paginate = array('DebitCredit'=>array(
+    $student_id = null;
 
-      'conditions' => $conditions,
+    if(isset($this->request->query['student_id'])){
 
-      'limit' => 25,
+      $student_id = $this->request->query['student_id'];
 
-      'page'  => $page,
+      $conditions['student_id'] = $student_id;
 
-      'extra' => array('conditions'=>$conditions)
+      $conditionsPrint .= '&student_id='.$student_id;
 
-    ));
+    }
 
-    $tmpData = $this->paginate('DebitCredit');
+    $this->Paginator->settings = array(
 
-    $types = array();
+        'StudentRegistration' => array(
 
-    if(!empty($tmpData)){
+            'conditions' => array(
 
-      foreach ($tmpData as $datas) {
+                'StudentRegistration.visible' => true,
 
-        $types[] = array(
+                'StudentRegistration.student_id' => $student_id,
 
-         'id'           => $datas['DebitCredit']['id'],
+                'OR' => array(
 
-         'code'         => $datas['DebitCredit']['code'],
+                    'StudentRegistration.payment_refno LIKE' => '%' . $this->request->query('search') . '%',
 
-         'is_valid'         => ($datas['DebitCredit']['is_validated']) ? 'YES' : 'NO',
+                ),
 
+                // You can add any other conditions here
+
+            ),
+
+            'limit' => 25,
+
+            'page' => $this->request->query('page'),
+
+            'contain' => array(
+
+                'TransactionType', 
+
+                'AcademicTerm', 
+
+                'YearLevelTerm',
+
+                'Payment',
+
+                'User'
+
+            )
+
+        )
+
+    );
+
+    $TmpData = $this->Paginator->paginate('StudentRegistration');
+
+    $datas = array();
+
+    if(!empty($TmpData)){
+
+      foreach ($TmpData as $data) {
+
+        $datas[] = array(
+
+         'id'           => $data['StudentRegistration']['id'],
+
+         'payment_refno' => $data['StudentRegistration']['payment_refno'],
+
+         'is_valid'         => ($data['StudentRegistration']['isvalidated']) ? 'YES' : 'NO',
+
+         'academic_term'         => $data['AcademicTerm']['school_year'].' - '.$data['AcademicTerm']['semester'],
+
+         'transaction'  =>$data['TransactionType']['transaction_type'],
+
+         'assess_fee'  =>$data['StudentRegistration']['assess_fee'],
+
+         'outstanding_balance'  =>$data['StudentRegistration']['outstanding_balance'],
+
+         'payment'  => 'OR :: '.$data['Payment'][0]['primary_refno'],
+
+         'validation'   =>  ($data['StudentRegistration']['validation_type'] == null) ? 'NONE' : $data['StudentRegistration']['validation_type'],
+
+         'validated_by'  => ($data['StudentRegistration']['validated_by'] == null) ? 'NONE' : $data['User']['last_name'].', '.$data['User']['first_name'].' '.$data['User']['middle_name'],
+
+         'payment_id' => $data['Payment'][0]['id'],
 
        );
 
@@ -83,11 +146,11 @@ class DebitCreditsController extends AppController {
 
       'ok'        => true,  
 
-      'data'      => $types,
+      'data'      => $datas,
 
       'conditionsPrint' => $conditionsPrint,
 
-      'paginator' => $this->request->params['paging']['DebitCredit']
+      'paginator' => $this->request->params['paging']['StudentRegistration']
 
     );
 

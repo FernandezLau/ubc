@@ -12,6 +12,8 @@ app.controller('DebitCreditController', function($scope, DebitCredit,Select) {
   
   });
 
+  $scope.Student = {};
+
   $scope.load = function(options) {
 
     options = typeof options !== 'undefined' ?  options : {};
@@ -34,6 +36,65 @@ app.controller('DebitCreditController', function($scope, DebitCredit,Select) {
 
   }
 
+  $scope.searchStudent = function(options) {
+
+    options = typeof options !== 'undefined' ?  options : {};
+
+    options['code'] = 'search-student';
+
+    Select.query(options, function(e) {
+
+      $scope.students = e.data.result;
+    
+      $scope.student = {};
+      
+      // paginator
+
+      $scope.paginator  = e.data.paginator;
+
+      $scope.pages = paginator($scope.paginator, 10);
+   
+      $("#searched-student-modal").modal('show');
+
+    });
+
+  }
+
+  $scope.selectedStudent = function(student) { 
+
+    $scope.student = {
+
+      id   : student.id,
+
+      code : student.code,
+
+      name : student.name,
+
+      program : student.program,
+
+    }; 
+    
+
+  }
+
+  $scope.studentData = function(id) {
+
+    $scope.Student.student_id = $scope.student.id;
+
+    $scope.Student.student_name = $scope.student.name;
+
+    $scope.Student.student_no = $scope.student.code;
+
+    $scope.Student.program = $scope.student.program;
+
+    $scope.load({
+
+      student_id : id
+
+    });
+
+  }
+
   $scope.load();
   
   $scope.reload = function(options) {
@@ -41,6 +102,10 @@ app.controller('DebitCreditController', function($scope, DebitCredit,Select) {
     $scope.search = {};
  
     $scope.searchTxt = '';
+
+    $scope.searchStudentTxt = '';
+
+    $scope.Student = {};
 
     $scope.load();
 
@@ -145,7 +210,11 @@ app.controller('DebitCreditController', function($scope, DebitCredit,Select) {
 
 });
 
-app.controller('DebitCreditAddController', function($scope, Validation, Select) {
+app.controller('DebitCreditPerAccountController', function($scope, $routeParams, Validation, Select) {
+
+  $scope.id = $routeParams.id;
+
+  $scope.payment_id = $routeParams.payment_id;
 
   $('#form').validationEngine('attach');
 
@@ -159,6 +228,7 @@ app.controller('DebitCreditAddController', function($scope, Validation, Select) 
 
   });
 
+
   $('.yearpicker').datepicker({
 
     format: "yyyy",
@@ -171,225 +241,176 @@ app.controller('DebitCreditAddController', function($scope, Validation, Select) 
 
   });
 
-  Select.get({ code: 'account-group-list' },function(e){
+  Select.get({ code: 'payment-details', payment_id : $scope.payment_id },function(e){
 
-    $scope.account_groups = e.data;
-
-  });
-
-  Select.get({ code: 'account-classification-list' },function(e){
-
-    $scope.account_classifications = e.data;
+    $scope.datas = e.data;
 
   });
 
-  Select.get({ code: 'account-category-list' },function(e){
 
-    $scope.account_categories = e.data;
+  $scope.debit = function(data){
 
-  });
+    $("#add-debit").validationEngine("attach");
 
-  Select.get({ code: 'account-set-list' },function(e){
-
-    $scope.account_sets = e.data;
-
-  });
-
-  $scope.save = function() {
-
-    valid = $("#form").validationEngine('validate');
-    
-    if (valid) {
-
-      DebitCredit.save($scope.data, function(e) {
-
-        if (e.ok) {
-
-          $.gritter.add({
-
-            title: 'Successful!',
-
-            text:  e.msg,
-
-          });
-
-          window.location = '#/debit-credit';
-
-        } else {
-
-          $.gritter.add({
-
-            title: 'Warning!',
-
-            text:  e.msg,
-
-          });
-
-        }
-
-      });
-
-    }  
-
-    
+    $("#debit").modal("show");
 
   }
 
 });
 
-app.controller('DebitCreditViewController', function($scope, $routeParams, DeleteSelected, DebitCredit, Select) {
+// app.controller('DebitCreditViewController', function($scope, $routeParams, DeleteSelected, DebitCredit, Select) {
 
-  $scope.id = $routeParams.id;
+//   $scope.id = $routeParams.id;
 
-  $scope.data = {};
+//   $scope.data = {};
 
-  // load 
-  $scope.load = function() {
+//   // load 
+//   $scope.load = function() {
 
-    DebitCredit.get({ id: $scope.id }, function(e) {
+//     DebitCredit.get({ id: $scope.id }, function(e) {
 
-      $scope.data = e.data;
+//       $scope.data = e.data;
 
-    });
+//     });
 
-  }
+//   }
 
-  $scope.load();  
+//   $scope.load();  
 
-  // remove 
-  $scope.remove = function(data) {
+//   // remove 
+//   $scope.remove = function(data) {
 
-    bootbox.confirm('Are you sure you want to remove '+ data.code +' ?', function(c) {
+//     bootbox.confirm('Are you sure you want to remove '+ data.code +' ?', function(c) {
 
-      if (c) {
+//       if (c) {
 
-        DebitCredit.remove({ id: data.id }, function(e) {
+//         DebitCredit.remove({ id: data.id }, function(e) {
 
-          if (e.ok) {
+//           if (e.ok) {
 
-            $.gritter.add({
+//             $.gritter.add({
 
-              title: 'Successful!',
+//               title: 'Successful!',
 
-              text:  e.msg,
+//               text:  e.msg,
 
-            });
+//             });
 
-            window.location = "#/debit-credit";
+//             window.location = "#/debit-credit";
 
-          }
+//           }
 
-        });
+//         });
 
-      }
+//       }
 
-    });
+//     });
 
-  } 
+//   } 
 
-});
+// });
 
-app.controller('DebitCreditEditController', function($scope, $routeParams, DebitCredit, Select) {
+// app.controller('DebitCreditEditController', function($scope, $routeParams, DebitCredit, Select) {
   
-  $scope.id = $routeParams.id;
+//   $scope.id = $routeParams.id;
 
-  $("#form").validationEngine('attach');
+//   $("#form").validationEngine('attach');
 
-  $('.datepicker').datepicker({
+//   $('.datepicker').datepicker({
 
-    format:    'mm/dd/yyyy',
+//     format:    'mm/dd/yyyy',
 
-    autoclose: true,
+//     autoclose: true,
 
-    todayHighlight: true,
+//     todayHighlight: true,
 
-  });
+//   });
 
-  $('.yearpicker').datepicker({
+//   $('.yearpicker').datepicker({
 
-    format: "yyyy",
+//     format: "yyyy",
 
-    autoclose: true,
+//     autoclose: true,
 
-    minViewMode: "years",
+//     minViewMode: "years",
 
-    pickTime: false
+//     pickTime: false
 
-  });
+//   });
 
-  Select.get({ code: 'account-group-list' },function(e){
+//   Select.get({ code: 'account-group-list' },function(e){
 
-    $scope.account_groups = e.data;
+//     $scope.account_groups = e.data;
 
-  });
+//   });
 
-  Select.get({ code: 'account-classification-list' },function(e){
+//   Select.get({ code: 'account-classification-list' },function(e){
 
-    $scope.account_classifications = e.data;
+//     $scope.account_classifications = e.data;
 
-  });
+//   });
 
-  Select.get({ code: 'account-category-list' },function(e){
+//   Select.get({ code: 'account-category-list' },function(e){
 
-    $scope.account_categories = e.data;
+//     $scope.account_categories = e.data;
 
-  });
+//   });
 
-  Select.get({ code: 'account-set-list' },function(e){
+//   Select.get({ code: 'account-set-list' },function(e){
 
-    $scope.account_sets = e.data;
+//     $scope.account_sets = e.data;
 
-  });
+//   });
 
-  // load 
-  $scope.load = function() {
+//   // load 
+//   $scope.load = function() {
 
-    DebitCredit.get({ id: $scope.id }, function(e) {
+//     DebitCredit.get({ id: $scope.id }, function(e) {
 
-      $scope.data = e.data;
+//       $scope.data = e.data;
 
-    });
+//     });
 
-  }
+//   }
 
-  $scope.load();
+//   $scope.load();
 
-  $scope.save = function() {
+//   $scope.save = function() {
 
-    valid = $("#form").validationEngine('validate');
+//     valid = $("#form").validationEngine('validate');
 
-    if (valid) {
+//     if (valid) {
 
-      DebitCredit.update({id:$scope.id}, $scope.data, function(e) {
+//       DebitCredit.update({id:$scope.id}, $scope.data, function(e) {
 
-        if (e.ok) {
+//         if (e.ok) {
 
-          $.gritter.add({
+//           $.gritter.add({
 
-            title: 'Successful!',
+//             title: 'Successful!',
 
-            text:  e.msg,
+//             text:  e.msg,
 
-          });
+//           });
 
-          window.location = '#/debit-credit';
+//           window.location = '#/debit-credit';
 
-        } else {
+//         } else {
 
-          $.gritter.add({
+//           $.gritter.add({
 
-            title: 'Warning!',
+//             title: 'Warning!',
 
-            text:  e.msg,
+//             text:  e.msg,
             
-          });
+//           });
 
-        }
+//         }
         
-      }); 
+//       }); 
 
-    }
+//     }
 
-  }
+//   }
 
-});
+// });
