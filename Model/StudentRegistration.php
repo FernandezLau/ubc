@@ -38,6 +38,12 @@ class StudentRegistration extends AppModel {
 
     ),
 
+    'User' => array(
+
+      'foreignKey' => 'validated_by'
+
+    ),
+
   );
 
   public $hasMany = array(
@@ -46,7 +52,13 @@ class StudentRegistration extends AppModel {
 
       'foreignKey' => 'student_registration_id'
 
-    )
+    ),
+
+    'Payment' => array(
+
+      'foreignKey' => 'enrollment_id'
+
+    ),
 
   );
 

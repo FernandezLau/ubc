@@ -67,7 +67,7 @@
                         <a href="javascript:void(0)" ng-click="editORDetails(data)" class="btn btn-primary" title="EDIT OR DETAILS"><i class="fa fa-edit"></i></a>
                       <?php endif ?> 
                       <?php if (hasAccess('receipt management/delete', $currentUser)): ?>
-                      <a href="javascript:void(0)" ng-click="remove(data)" class="btn btn-danger" title="DELETE"><i class="fa fa-trash"></i></a>
+                      <a href="javascript:void(0)" ng-click="void(data)" class="btn btn-danger" title="VOID"><i class="fa fa-trash"></i></a>
                       <?php endif ?> 
                     </div>
                   </td> 
