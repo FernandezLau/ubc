@@ -43,7 +43,7 @@
                     <td class="text-center">
                       <div class="btn-group btn-group-xs">
                         <?php if (hasAccess('print assessment/print form', $currentUser)): ?>
-                          <button ng-click="print(data.id)" class="btn btn-danger" title="PRINT ASSESSMENT"><i class="fa fa-print"></i></button>
+                          <button ng-click="print(data.Student.id)" class="btn btn-danger" title="PRINT ASSESSMENT"><i class="fa fa-print"></i></button>
                         <?php endif ?> 
                       </div>
                     </td>

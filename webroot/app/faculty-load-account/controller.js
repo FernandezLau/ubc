@@ -58,4 +58,34 @@ app.controller('FacultyLoadAccountController', function($scope,Select) {
 
   }
 
+  $scope.print_by_college = function(){
+
+    printTable(base + 'print/print_by_college?print=1');
+
+  }
+
+  $scope.print_all_facultyload = function(){
+
+    printTable(base + 'print/print_all_facultyload?print=1');
+
+  }
+
+  $scope.print_facultyloading = function(){
+
+    printTable(base + 'print/print_facultyloading?print=1');
+
+  }
+
+  $scope.print_facultyloading_bycollege = function(){
+
+    printTable(base + 'print/print_facultyloading_bycollege?print=1');
+
+  }
+
+  $scope.designation_print = function(){
+
+    printTable(base + 'print/print_facultydesignation_bycollege?print=1');
+
+  }
+
 });

@@ -5611,7 +5611,141 @@ class PrintController extends AppController {
 
   // Accounting
 
-    public function assessment_billings(){
+    public function assessment_billings($id=null){
+
+       $data = $this->StudentRegistration->find('first', array(
+
+        'contain' => array(
+
+          'Student' => array(
+
+            'conditions' => array(
+
+              'Student.visible' => true
+
+            ),
+
+            'CollegeProgram',
+
+            'College',
+
+            'Curriculum'
+
+          ),
+
+          'AcademicTerm',
+
+
+          'YearLevelTerm'
+
+        ),
+
+        'conditions' => array(
+
+          'StudentRegistration.visible' => true,
+
+          'StudentRegistration.student_id'      => $id,
+
+        )
+
+      ));
+
+      $student_id = $data['Student']['id'];
+
+      $acad_id = $data['Student']['academic_term_id'];    
+      
+
+      $subjects = $this->SubjectList->find('all', array(
+
+        'contain' => array(
+
+          'CourseSchedule' => array(
+
+            'conditions' => array(
+
+              'CourseSchedule.visible' => true
+
+            ),
+
+            'Course'
+
+          ),
+
+        ),
+
+        'conditions' => array(
+
+          'SubjectList.visible' => true,
+
+          'SubjectList.student_id'  => $student_id,
+
+          'SubjectList.academic_term_id'  => $acad_id,
+
+        )
+
+      ));
+
+      $assess = $this->StudentAssessment->find('all', array(
+
+        'contain' => array(
+
+          'AccountFee' => array(
+
+            'conditions' => array(
+
+              'AccountFee.visible' => true
+
+            ),
+
+            'Account'
+
+          ),
+
+        ),
+
+        'conditions' => array(
+
+          'StudentAssessment.visible' => true,
+
+          'StudentAssessment.student_id'  => $student_id,
+
+          'StudentAssessment.term_id'  => $acad_id,
+
+        )
+
+      ));
+
+      $payments = $this->Payment->find('all', array(
+
+      'contain' => array(
+
+        'PaymentDetail' => array(
+
+          'conditions' => array(
+
+            'PaymentDetail.visible' => true
+
+          ),
+
+        ),
+
+        'PaymentMode'
+
+      ),
+
+      'conditions' => array(
+
+        'Payment.visible' => true,
+
+        'Payment.student_id'  => $student_id,
+
+        'Payment.term_id'  => $acad_id,
+
+      )
+
+    ));
+
+     $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
 
       require("wordwrap.php");
       $pdf = new ConductPDF();
@@ -5642,7 +5776,7 @@ class PrintController extends AppController {
       $pdf->Cell(15,5,"Reg.#: 20221207328 ",0,0,'L');
       $pdf->Cell(230,5,"",0,0,'L');
 
-      $pdf->Ln(15);
+      $pdf->Ln(10);
       $pdf->SetFillColor(217,237,247);
       $pdf->Cell(50,5,'Student No.','TB',0,'C');
       $pdf->Cell(145,5,"Student Name",'TB',0,'C');
@@ -5652,18 +5786,18 @@ class PrintController extends AppController {
 
       $pdf->Ln(5);
       $pdf->SetFont("Arial", '', 10);
-      $pdf->Cell(50,5,'{ Student No. }','TB',0,'C');
-      $pdf->Cell(145,5,"{ Student Name }",'TB',0,'C');
-      $pdf->Cell(50,5,"{ Program }",'TB',0,'C');
-      $pdf->Cell(50,5,"{ Year Level }",'TB',0,'C');
-      $pdf->Cell(50,5,"{ Academic Yr. & Term }",'TB',0,'C');
+      $pdf->Cell(50,5,$data['Student']['student_no'],'TB',0,'C');
+      $pdf->Cell(145,5,$data['Student']['full_name'],'TB',0,'C');
+      $pdf->Cell(50,5,$data['Student']['CollegeProgram']['name'],'TB',0,'C');
+      $pdf->Cell(50,5,$data['YearLevelTerm']['description'],'TB',0,'C');
+      $pdf->Cell(50,5,$data['AcademicTerm']['school_year']. " - ".$data['AcademicTerm']['semester'],'TB',0,'C');
 
       $pdf->Ln(5);
       $pdf->SetFont("Arial", 'B', 12);
       $pdf->Cell(145.5,15,'ENROLLED COURSES',0,0,'C');
       $pdf->Cell(200,15,"ASSESSMENT",0,0,'C');
 
-      $pdf->Ln(15);
+      $pdf->Ln(10);
       $pdf->SetFont("Arial", 'B', 7);
       $pdf->SetFillColor(217,237,247);
       $pdf->Cell(15,10,'CODE',1,0,'C');
@@ -5689,19 +5823,19 @@ class PrintController extends AppController {
       $pdf->SetWidths(array(15,90,20,20));
       $pdf->SetAligns(array('C','L','L','L'));
 
-      if(!empty($tmpData)){
+      if(!empty($subjects)){
 
-        foreach ($tmpData as $key => $data){
+        foreach ($subjects as $key => $item){
 
           $pdf->RowLegalNoBorder(array(
 
-            '',
+            $item['CourseSchedule']['Course']['code'],
 
-            '',
+            $item['CourseSchedule']['Course']['title'],
 
-            '',
+            $item['CourseSchedule']['Course']['laboratory_unit'],
 
-            ''
+            $item['CourseSchedule']['Course']['lecture_unit']
 
           ));
 
@@ -5714,49 +5848,60 @@ class PrintController extends AppController {
       }
 
       $pdf->setY($y);
-      $pdf->Cell(150,5,'',0,0,'C');
-      $pdf->SetWidths(array(85,20,25,25,20,20));
-      $pdf->SetAligns(array('C','L','L','L','L','L'));
+      $pdf->SetWidths(array(150,85,20,25,25,20,20));
+      $pdf->SetAligns(array('L','C','C','C','C','C','C'));
+      $pdf->SetFont("Arial", 'UB', 7);
+      $pdf->Cell(150,5,'',0,0,'L');
+      $pdf->Cell(15,5,'Enrollment',0,1,'L');
+      $pdf->SetFont("Arial", '', 7);
 
-      if(!empty($tmpData)){
+      $asse = 0.00;
+      $net = 0.00;
+      $pay = 0.00;
+      if(!empty($assess)){
 
-        foreach ($tmpData as $key => $data){
+        foreach ($assess as $key => $item){
+
+          $asse += $item['StudentAssessment']['fee_amount'];
+          $net += $item['StudentAssessment']['fee_amount'];
+          $pay += $item['StudentAssessment']['fee_amount'];
 
           $pdf->RowLegalNoBorder(array(
-
             '',
 
-            '',
+            $item['AccountFee']['Account']['code']." - ". $item['AccountFee']['Account']['name'],
 
-            '',
+            $item['StudentAssessment']['fee_amount'],
 
-            '',
+            '-',
 
-            '',
+            $item['StudentAssessment']['fee_amount'],
 
-            ''
+            $item['StudentAssessment']['fee_amount'],
+
+            '-'
 
           ));
 
         }
-
+        $pdf->Ln(5);
         $pdf->Cell(215,5,'',0,0,'C');
         $pdf->SetFont("Arial", 'BI', 8);
         $pdf->Cell(20,5,'SUB TOTAL: ',0,0,'C');
-        $pdf->Cell(20,5,'','TB',0,'C');
-        $pdf->Cell(25,5,'','TB',0,'C');
-        $pdf->Cell(25,5,'','TB',0,'C');
-        $pdf->Cell(20,5,'','TB',0,'C');
-        $pdf->Cell(20,5,'','TB',0,'C');
+        $pdf->Cell(20,5,fnumber($asse,2),'TB',0,'C');
+        $pdf->Cell(25,5,'-','TB',0,'C');
+        $pdf->Cell(25,5,fnumber($net,2),'TB',0,'C');
+        $pdf->Cell(20,5,fnumber($pay,2),'TB',0,'C');
+        $pdf->Cell(20,5,'-','TB',0,'C');
         $pdf->Ln(5);
         $pdf->Cell(215,5,'',0,0,'C');
         $pdf->SetFont("Arial", 'BI', 8);
         $pdf->Cell(20,5,'TOTAL: ',0,0,'C');
-        $pdf->Cell(20,5,'','TB',0,'C');
-        $pdf->Cell(25,5,'','TB',0,'C');
-        $pdf->Cell(25,5,'','TB',0,'C');
-        $pdf->Cell(20,5,'','TB',0,'C');
-        $pdf->Cell(20,5,'','TB',0,'C');
+        $pdf->Cell(20,5,fnumber($asse,2),'TB',0,'C');
+        $pdf->Cell(25,5,'-','TB',0,'C');
+        $pdf->Cell(25,5,fnumber($net,2),'TB',0,'C');
+        $pdf->Cell(20,5,fnumber($pay,2),'TB',0,'C');
+        $pdf->Cell(20,5,'-','TB',0,'C');
 
         $pdf->Ln(10);
         $pdf->Cell(255,5,'',0,0,'C');
@@ -5769,7 +5914,7 @@ class PrintController extends AppController {
         
       }
 
-      $pdf->Ln(10);
+      $pdf->AddPage("L","Legal", 0);
       $pdf->SetFont("Arial", 'B', 10);
       $pdf->Cell(0,5,"PAYMENTS INFORMATION",0,0,'C');
 
@@ -5787,21 +5932,25 @@ class PrintController extends AppController {
       $pdf->SetWidths(array(65,55,55,55,55,60));
       $pdf->SetAligns(array('C','C','C','C','C','C'));
 
-      if(!empty($tmpData)){
+      $total = 0.00;
 
-        foreach ($tmpData as $key => $data){
+      if(!empty($payments)){
+
+        foreach ($payments[0]['PaymentDetail'] as $key => $item){
+
+          $total += $item['actual_payment'];
 
           $pdf->RowLegalNoBorder(array(
 
-            '',
+            $item['primary_refno'],
 
-            '',
+            fdate($item['transaction_date'], 'm/d/Y'),
 
-            '',
+            $item['actual_payment'],
 
-            '',
+            $payments[0]['PaymentMode']['payment_mode'],
 
-            '',
+            $payments[0]['Payment']['check_no'],
 
             ''
 
@@ -5818,24 +5967,24 @@ class PrintController extends AppController {
       $pdf->Ln(5);
       $pdf->SetFont("Arial", 'B', 8);
       $pdf->Cell(86.25,5,'Total Assessment : ',0,0,'R');
-      $pdf->Cell(86.25,5,"",0,0,'L');
+      $pdf->Cell(86.25,5,fnumber($total,2),0,0,'L');
       $pdf->Cell(86.25,5,"Total Payment : ",0,0,'R');
-      $pdf->Cell(86.25,5,"",0,0,'L');
+      $pdf->Cell(86.25,5,fnumber($payments[0]['Payment']['cash_tentered'],2),0,0,'L');
 
       $pdf->Ln(5);
       $pdf->SetFont("Arial", 'B', 8);
       $pdf->Cell(86.25,5,'Total Scholarship Provider : ',0,0,'R');
       $pdf->Cell(86.25,5,"",0,0,'L');
-      $pdf->Line(95,$pdf->getY()+4,120,$pdf->getY()+4);
+      $pdf->Line(92,$pdf->getY()+4,120,$pdf->getY()+4);
       $pdf->Cell(86.25,5,"Total Discount : ",0,0,'R');
       $pdf->Cell(86.25,5,"",0,0,'L');
 
       $pdf->Ln(5);
       $pdf->SetFont("Arial", 'B', 8);
       $pdf->Cell(86.25,5,'Net Assessed : ',0,0,'R');
-      $pdf->Cell(86.25,5,"",0,0,'L');
-      $pdf->Line(95,$pdf->getY()+4,120,$pdf->getY()+4);
-      $pdf->Line(95,$pdf->getY()+5,120,$pdf->getY()+5);
+      $pdf->Cell(86.25,5,fnumber($total,2),0,0,'L'); //change the total for the value of net assessed
+      $pdf->Line(92,$pdf->getY()+4,120,$pdf->getY()+4);
+      $pdf->Line(92,$pdf->getY()+5,120,$pdf->getY()+5);
       $pdf->Cell(86.25,5,"Total Non-Ledger Account : ",0,0,'R');
       $pdf->Cell(86.25,5,"",0,0,'L');
       $pdf->Line(265,$pdf->getY()+4,290,$pdf->getY()+4);
@@ -5843,7 +5992,7 @@ class PrintController extends AppController {
       $pdf->SetFont("Arial", 'B', 8);
       $pdf->Cell(172.5,5,"",0,0,'L');
       $pdf->Cell(86.25,5,'Outstanding Balance : ',0,0,'R');
-      $pdf->Cell(86.25,5,"",0,0,'L');
+      $pdf->Cell(86.25,5,fnumber($data['StudentRegistration']['outstanding_balance'],2),0,0,'L');
       $pdf->Line(265,$pdf->getY()+4,290,$pdf->getY()+4);
       $pdf->Line(265,$pdf->getY()+5,290,$pdf->getY()+5);
 
@@ -5853,12 +6002,15 @@ class PrintController extends AppController {
       $pdf->Ln(10);
       $pdf->SetFont("Arial", '', 8);
       $pdf->Cell(50,5,'',0,0,'C');
-      $pdf->Cell(25,5,"Prepared By : ",0,0,'L');
-      $pdf->Cell(95,5,"",0,0,'L');
+      $pdf->Cell(120,5,"Prepared By : ",0,0,'L');
       $pdf->Line(70,$pdf->getY()+20,120,$pdf->getY()+20);
       $pdf->Cell(30,5,"",0,0,'L');
       $pdf->Cell(25,5,"Certified True and Correct : ",0,0,'L');
       $pdf->Line(240,$pdf->getY()+20,300,$pdf->getY()+20);
+      $pdf->Ln(10);
+      $pdf->Cell(75,5,'',0,0,'C');
+      $pdf->Cell(95,5,$full_name,0,0,'L');
+      $pdf->Cell(90,5,'',0,0,'C');
       $pdf->Cell(50,5,"",0,0,'L');
 
       $pdf->Ln(25);
@@ -6239,6 +6391,492 @@ class PrintController extends AppController {
 
 
   // End Cashiering
+
+  // Faculty
+
+    public function print_by_college(){
+
+      $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+      require("wordwrap.php");
+      $pdf = new ConductPDF();
+      $pdf->SetMargins(5,10,5);
+      $pdf->SetFooter(true);
+      $pdf->footerSystem = true;
+      $pdf->AliasNbPages();
+      $pdf->AddPage("L", "legal", 0);
+      // $pdf->Image($this->serverUrl() .'/assets/img/bu-logo.png',65,10,25,25);
+      // $pdf->SetFont("Times", 'B', 12);
+      // $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
+      // $pdf->Ln(5);
+      // $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
+      // $pdf->Ln(5);
+      // $pdf->SetFont("Times", '', 12);
+      // $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
+      // $pdf->Ln(5);
+      // $pdf->Cell(0,5,$this->Global->Settings('telephone'),0,0,'C');
+      // $pdf->Ln(5);
+      // $pdf->Cell(0,5,$this->Global->Settings('website').' Email: '.$this->Global->Settings('email'),0,0,'C');
+      // $pdf->Ln(10);
+      $pdf->SetFont("Arial", '', 12);
+      $pdf->Cell(0,5,' School Year : Mid Year 2022, Summer ',0,0,'L');
+      $pdf->Ln(10);
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->SetFillColor(217,237,247);
+      $pdf->Cell(40,5,'Proffesor',1,0,'C');
+      $pdf->Cell(77,5,'Course Title',1,0,'C');
+      $pdf->Cell(76,5,'Descriptive Title',1,0,'C');
+      $pdf->Cell(76,5,'Course',1,0,'C');
+      $pdf->Cell(76,5,'College',1,0,'C');
+      $pdf->Ln();
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->SetWidths(array(40,77,76,76,76));
+      $pdf->SetAligns(array('C','C','C','C','C',));
+
+      if(!empty($tmpData)){
+
+        foreach ($tmpData as $key => $data){
+
+          $pdf->RowLegal(array(
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            ''
+
+          ));
+
+        }
+
+      }else{
+
+        $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+      }
+
+      $pdf->output();
+      exit();
+    
+    }
+
+    public function print_all_facultyload(){
+
+      $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+      require("wordwrap.php");
+      $pdf = new ConductPDF();
+      $pdf->SetMargins(5,10,5);
+      $pdf->SetFooter(true);
+      $pdf->footerSystem = true;
+      $pdf->AliasNbPages();
+      $pdf->AddPage("L", "legal", 0);
+      $pdf->SetFont("Arial", 'B', 12);
+      $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'L');
+       $pdf->Ln(5);
+      $pdf->SetFont("Arial", '', 12);
+      $pdf->Cell(0,5,'School Year : Mid Year 2022, Summer ',0,0,'L');
+      $pdf->Ln(10);
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->SetFillColor(217,237,247);
+      $pdf->Cell(35,5,'Proffesor',1,0,'C');
+      $pdf->Cell(40,5,'Course Title',1,0,'C');
+      $pdf->Cell(40,5,'Descriptive Title',1,0,'C');
+      $pdf->Cell(15,5,'Lec Hrs',1,0,'C');
+      $pdf->Cell(15,5,'Lab Hrs',1,0,'C');
+      $pdf->Cell(20,5,'Credit Units',1,0,'C');
+      $pdf->Cell(35,5,'Course',1,0,'C');
+      $pdf->Cell(30,5,'Class Name',1,0,'C');
+      $pdf->Cell(20,5,'# of Students',1,0,'C');
+      $pdf->Cell(15,5,'Time',1,0,'C');
+      $pdf->Cell(15,5,'Day',1,0,'C');
+      $pdf->Cell(15,5,'Room',1,0,'C');
+      $pdf->Cell(30,5,'College',1,0,'C');
+      $pdf->Cell(20,5,'Date Posted',1,0,'C');
+      $pdf->Ln();
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->SetWidths(array(35,40,40,15,15,20,35,30,20,15,15,15,30,20));
+      $pdf->SetAligns(array('C','C','C','C','C','C','C','C','C','C','C','C','C','C'));
+
+      if(!empty($tmpData)){
+
+        foreach ($tmpData as $key => $data){
+
+          $pdf->RowLegal(array(
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            ''
+
+          ));
+
+        }
+
+      }else{
+
+        $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+      }
+
+      $pdf->output();
+      exit();
+    
+    }
+
+    public function print_facultyloading(){
+
+      $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+      require("wordwrap.php");
+      $pdf = new ConductPDF();
+      $pdf->SetMargins(5,10,5);
+      $pdf->SetFooter(true);
+      $pdf->footerSystem = true;
+      $pdf->AliasNbPages();
+      $pdf->AddPage("L", "legal", 0);
+      $pdf->SetFont("Arial", 'B', 12);
+      $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'L');
+       $pdf->Ln(5);
+      $pdf->SetFont("Arial", '', 12);
+      $pdf->Cell(0,5,'School Year : Mid Year 2022, Summer ',0,0,'L');
+      $pdf->Ln(10);
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->SetFillColor(217,237,247);
+      $pdf->Cell(31,5,'Name',1,0,'C');
+      $pdf->Cell(30,5,'Academic Rank',1,0,'C');
+      $pdf->Cell(20,5,'Home College',1,0,'C');
+      $pdf->Cell(8,5,'CAL',1,0,'C');
+      $pdf->Cell(6,5,'CE',1,0,'C');
+      $pdf->Cell(6,5,'CN',1,0,'C');
+      $pdf->Cell(6,5,'CS',1,0,'C');
+      $pdf->Cell(6,5,'GS',1,0,'C');
+      $pdf->Cell(6,5,'CM',1,0,'C');
+      $pdf->Cell(10,5,'IPESR',1,0,'C');
+      $pdf->Cell(6,5,'CL',1,0,'C');
+      $pdf->Cell(6,5,'OU',1,0,'C');
+      $pdf->Cell(15,5,'PostGrad',1,0,'C');
+      $pdf->Cell(13,5,'JMRIGD',1,0,'C');
+      $pdf->Cell(13,5,'CENG',1,0,'C');
+      $pdf->Cell(8,5,'CIT',1,0,'C');
+      $pdf->Cell(6,5,'IA',1,0,'C');
+      $pdf->Cell(8,5,'SAF',1,0,'C');
+      $pdf->Cell(6,5,'TC',1,0,'C');
+      $pdf->Cell(6,5,'PC',1,0,'C');
+      $pdf->Cell(13,5,'CBEM',1,0,'C');
+      $pdf->Cell(13,5,'CSSP',1,0,'C');
+      $pdf->Cell(6,5,'GC',1,0,'C');
+      $pdf->Cell(8,5,'RSH',1,0,'C');
+      $pdf->Cell(8,5,'EXT',1,0,'C');
+      $pdf->Cell(13,5,'ADMIN',1,0,'C');
+      $pdf->Cell(8,5,'RLE',1,0,'C');
+      $pdf->Cell(20,5,'Designation',1,0,'C');
+      $pdf->Cell(25,5,'Total Workload',1,0,'C');
+      $pdf->Cell(15,5,'Overload',1,0,'C');
+      $pdf->Ln();
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->SetWidths(array(31,30,20,8,6,6,6,6,6,10,6,6,15,13,13,8,6,8,6,6,13,13,6,8,8,13,8,20,25,15));
+      $pdf->SetAligns(array('C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C'));
+
+      if(!empty($tmpData)){
+
+        foreach ($tmpData as $key => $data){
+
+          $pdf->RowLegal(array(
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            ''
+
+          ));
+
+        }
+
+      }else{
+
+        $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+      }
+
+      $pdf->output();
+      exit();
+    
+    }
+
+    public function print_facultyloading_bycollege(){
+
+      $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+      require("wordwrap.php");
+      $pdf = new ConductPDF();
+      $pdf->SetMargins(5,10,5);
+      $pdf->SetFooter(true);
+      $pdf->footerSystem = true;
+      $pdf->AliasNbPages();
+      $pdf->AddPage("L", "legal", 0);
+      $pdf->SetFont("Arial", 'B', 12);
+      $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'L');
+       $pdf->Ln(5);
+      $pdf->SetFont("Arial", '', 12);
+      $pdf->Cell(0,5,'School Year : Mid Year 2022, Summer ',0,0,'L');
+      $pdf->Ln(10);
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->SetFillColor(217,237,247);
+      $pdf->Cell(31,5,'Name',1,0,'C');
+      $pdf->Cell(30,5,'Academic Rank',1,0,'C');
+      $pdf->Cell(20,5,'Home College',1,0,'C');
+      $pdf->Cell(8,5,'CAL',1,0,'C');
+      $pdf->Cell(6,5,'CE',1,0,'C');
+      $pdf->Cell(6,5,'CN',1,0,'C');
+      $pdf->Cell(6,5,'CS',1,0,'C');
+      $pdf->Cell(6,5,'GS',1,0,'C');
+      $pdf->Cell(6,5,'CM',1,0,'C');
+      $pdf->Cell(10,5,'IPESR',1,0,'C');
+      $pdf->Cell(6,5,'CL',1,0,'C');
+      $pdf->Cell(6,5,'OU',1,0,'C');
+      $pdf->Cell(15,5,'PostGrad',1,0,'C');
+      $pdf->Cell(13,5,'JMRIGD',1,0,'C');
+      $pdf->Cell(13,5,'CENG',1,0,'C');
+      $pdf->Cell(8,5,'CIT',1,0,'C');
+      $pdf->Cell(6,5,'IA',1,0,'C');
+      $pdf->Cell(8,5,'CAF',1,0,'C');
+      $pdf->Cell(6,5,'TC',1,0,'C');
+      $pdf->Cell(6,5,'PC',1,0,'C');
+      $pdf->Cell(13,5,'CBEM',1,0,'C');
+      $pdf->Cell(13,5,'CSSP',1,0,'C');
+      $pdf->Cell(6,5,'GC',1,0,'C');
+      $pdf->Cell(8,5,'RSH',1,0,'C');
+      $pdf->Cell(8,5,'EXT',1,0,'C');
+      $pdf->Cell(13,5,'ADMIN',1,0,'C');
+      $pdf->Cell(8,5,'RLE',1,0,'C');
+      $pdf->Cell(20,5,'Designation',1,0,'C');
+      $pdf->Cell(25,5,'Total Workload',1,0,'C');
+      $pdf->Cell(15,5,'Overload',1,0,'C');
+      $pdf->Ln();
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->SetWidths(array(31,30,20,8,6,6,6,6,6,10,6,6,15,13,13,8,6,8,6,6,13,13,6,8,8,13,8,20,25,15));
+      $pdf->SetAligns(array('C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C','C'));
+
+      if(!empty($tmpData)){
+
+        foreach ($tmpData as $key => $data){
+
+          $pdf->RowLegal(array(
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            ''
+
+          ));
+
+        }
+
+      }else{
+
+        $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+      }
+
+      $pdf->output();
+      exit();
+    
+    }
+
+    public function print_facultydesignation_bycollege(){
+
+      $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+      require("wordwrap.php");
+      $pdf = new ConductPDF();
+      $pdf->SetMargins(5,10,5);
+      $pdf->SetFooter(true);
+      $pdf->footerSystem = true;
+      $pdf->AliasNbPages();
+      $pdf->AddPage("L", "legal", 0);
+      $pdf->SetFont("Arial", 'B', 12);
+      $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'L');
+       $pdf->Ln(5);
+      $pdf->SetFont("Arial", '', 12);
+      $pdf->Cell(0,5,'School Year : Mid Year 2022, Summer ',0,0,'L');
+      $pdf->Ln(10);
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->SetFillColor(217,237,247);
+      $pdf->Cell(145,5,'Proffesor',1,0,'C');
+      $pdf->Cell(120,5,'Designation',1,0,'C');
+      $pdf->Cell(80,5,'WEC',1,0,'C');
+      $pdf->Ln();
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->SetWidths(array(145,120,80));
+      $pdf->SetAligns(array('C','C','C'));
+
+      if(!empty($tmpData)){
+
+        foreach ($tmpData as $key => $data){
+
+          $pdf->RowLegal(array(
+
+            '',
+
+            '',
+
+            ''
+
+          ));
+
+        }
+
+      }else{
+
+        $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+      }
+
+      $pdf->output();
+      exit();
+    
+    }
+
+
+  // end Faculty
 
   public function college_department(){
 

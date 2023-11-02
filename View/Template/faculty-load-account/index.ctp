@@ -72,7 +72,7 @@
                 <a ng-click="export_by_college()" class="btn btn-warning btn-sm btn-min"><i class="fa fa-file-excel-o"></i> EXPORT BY COLLEGE </a>
               <?php endif ?>
               <?php if (hasAccess('print faculty accounts/print all', $currentUser)): ?>
-                <a ng-click="print_all()" class="btn btn-secondary btn-sm btn-min"><i class="fa fa-print"></i> PRINT ALL </a>
+                <a ng-click="print_all_facultyload()" class="btn btn-secondary btn-sm btn-min"><i class="fa fa-print"></i> PRINT ALL </a>
               <?php endif ?>
             </div>
           </div>
@@ -90,7 +90,11 @@
                 <a ng-click="view_by_college()" class="btn btn-primary btn-sm btn-min"><i class="fa fa-print"></i> VIEW BY COLLEGE </a>
               <?php endif ?>
               <?php if (hasAccess('print faculty accounts/print by college', $currentUser)): ?>
-                <a ng-click="print_by_college()" class="btn btn-info btn-sm btn-min"><i class="fa fa-print"></i> PRINT BY COLLEGE </a>
+                <a ng-click="print_facultyloading()" class="btn btn-info btn-sm btn-min"><i class="fa fa-print"></i> PRINT ALL </a>
+              <?php endif ?>
+
+              <?php if (hasAccess('print faculty accounts/print by college', $currentUser)): ?>
+                <a ng-click="print_facultyloading_bycollege()" class="btn btn-info btn-sm btn-min"><i class="fa fa-print"></i> PRINT BY COLLEGE </a>
               <?php endif ?>
             </div>
           </div>
