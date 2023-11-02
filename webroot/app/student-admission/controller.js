@@ -780,6 +780,18 @@ app.controller('StudentAdmissionUploadStudentInformationAddController', function
 
   $scope.files = [];
 
+  Select.get({ code: 'degree-list'}, function (e){
+
+    $scope.degrees = e.data;
+
+  });
+
+  Select.get({ code: 'college-list'}, function (e){
+
+    $scope.colleges = e.data;
+
+  });
+
   $scope.load = function(options) {
 
     options = typeof options !== 'undefined' ?  options : {};
