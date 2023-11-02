@@ -129,6 +129,8 @@ class Payment extends AppModel {
 
     $search = @$conditions['search'];
 
+    $student = @$conditions['student'];
+
     return "
 
       SELECT
@@ -158,6 +160,8 @@ class Payment extends AppModel {
         Payment.visible = true AND
 
         Payment.active = true AND
+
+        $student AND
 
         (
 
