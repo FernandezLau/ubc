@@ -6834,9 +6834,13 @@ class PrintController extends AppController {
       $pdf->AddPage("L", "legal", 0);
       $pdf->SetFont("Arial", 'B', 12);
       $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'L');
-       $pdf->Ln(5);
-      $pdf->SetFont("Arial", '', 12);
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", '', 10);
       $pdf->Cell(0,5,'School Year : Mid Year 2022, Summer ',0,0,'L');
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", '', 12);
+      $pdf->Cell(0,5,'SUMMARIZED FACULTY DESIGNATIONS (RESEARCH)',0,0,'L');
+      
       $pdf->Ln(10);
       $pdf->SetFont("Arial", 'B', 8);
       $pdf->SetFillColor(217,237,247);
