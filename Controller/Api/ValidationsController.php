@@ -15,6 +15,13 @@ class ValidationsController extends AppController {
     $this->RequestHandler->ext = 'json';
 
   }
+
+  public $uses = array(
+
+    'StudentRegistration'
+
+  );
+
   
   public function index(){
 
@@ -44,38 +51,87 @@ class ValidationsController extends AppController {
 
     }
 
-    $this->paginate = array('Validation'=>array(
+    $student_id = null;
 
-      'conditions' => $conditions,
+    if(isset($this->request->query['student_id'])){
 
-      'limit' => 25,
+      $student_id = $this->request->query['student_id'];
 
-      'page'  => $page,
+      $conditions['student_id'] = $student_id;
 
-      'extra' => array('conditions'=>$conditions)
+      $conditionsPrint .= '&student_id='.$student_id;
 
-    ));
+    }
 
-    $tmpData = $this->paginate('Validation');
+    $this->Paginator->settings = array(
 
-    $types = array();
+        'StudentRegistration' => array(
 
-    if(!empty($tmpData)){
+            'conditions' => array(
 
-      foreach ($tmpData as $datas) {
+                'StudentRegistration.visible' => true,
 
-        $types[] = array(
+                'StudentRegistration.student_id' => $student_id,
 
-         'id'           => $datas['Validation']['id'],
+                'OR' => array(
 
-         'code'         => $datas['Validation']['code'],
+                    'StudentRegistration.payment_refno LIKE' => '%' . $this->request->query('search') . '%',
 
-         'student_no'         => $datas['Validation']['student_no'],
+                ),
 
-         'student_name'         => $datas['Validation']['student_name'],
+                // You can add any other conditions here
 
-         'is_valid'         => ($datas['Validation']['is_validated']) ? 'YES' : 'NO',
+            ),
 
+            'limit' => 25,
+
+            'page' => $this->request->query('page'),
+
+            'contain' => array(
+
+                'TransactionType', 
+
+                'AcademicTerm', 
+
+                'YearLevelTerm',
+
+                'Payment',
+
+                'User'
+
+            )
+
+        )
+
+    );
+
+    $TmpData = $this->Paginator->paginate('StudentRegistration');
+
+    $datas = array();
+
+    if(!empty($TmpData)){
+
+      foreach ($TmpData as $data) {
+
+        $datas[] = array(
+
+         'id'           => $data['StudentRegistration']['id'],
+
+         'is_valid'         => ($data['StudentRegistration']['isvalidated']) ? 'YES' : 'NO',
+
+         'academic_term'         => $data['AcademicTerm']['school_year'].' - '.$data['AcademicTerm']['semester'],
+
+         'year_level_term'         => $data['YearLevelTerm']['description'],
+
+         'transaction'  =>$data['TransactionType']['transaction_type'],
+
+         'payment'  => 'OR :: '.$data['Payment'][0]['primary_refno'],
+
+         'validation'   =>  ($data['StudentRegistration']['validation_type'] == null) ? 'NONE' : $data['StudentRegistration']['validation_type'],
+
+         'validated_by'  => ($data['StudentRegistration']['validated_by'] == null) ? 'NONE' : $data['User']['last_name'].', '.$data['User']['first_name'].' '.$data['User']['middle_name'],
+
+         'payment_id' => $data['Payment'][0]['id'],
 
        );
 
@@ -83,15 +139,17 @@ class ValidationsController extends AppController {
 
     }
 
+    // $totalCount = $this->Paginator->params()['paging']['StudentRegistration']['count'];
+
     $response = array(
 
       'ok'        => true,  
 
-      'data'      => $types,
+      'data'      => $datas,
 
       'conditionsPrint' => $conditionsPrint,
 
-      'paginator' => $this->request->params['paging']['Validation']
+      'paginator' => $this->request->params['paging']['StudentRegistration'],
 
     );
 
@@ -109,25 +167,29 @@ class ValidationsController extends AppController {
   public function api_validate($id = null){
 
 
-    $main = $this->Validation->findById($id);
+    $main = $this->StudentRegistration->findById($id);
 
-    $main['Validation']['is_validated'] = 1;
+    $main['StudentRegistration']['isvalidated'] = 1;
 
-    $main['Validation']['validated_by_id'] = $this->Session->read('Auth.User.id');
+    $main['StudentRegistration']['validated_by'] = $this->Session->read('Auth.User.id');
 
-    if ($this->Validation->save($main)) {
+    $main['StudentRegistration']['validation_date'] = date('Y-m-d H:i:s');
+
+    $main['StudentRegistration']['validation_type'] = $this->request->query['validation_type'];
+
+    if ($this->StudentRegistration->save($main)) {
 
       $response = array(
 
         'ok'   => true,
 
-        'msg'  => 'Validation has been successfully validated'
+        'msg'  => 'Has been successfully validated'
 
       );
 
       $this->loadModel('UserLog');
 
-      $this->UserLog->addLogs('Validation', 'Validated',$main['Validation']['code']); 
+      $this->UserLog->addLogs('Validation', 'Validated',$main['StudentRegistration']['payment_refno']); 
 
     } else {
 
@@ -135,7 +197,7 @@ class ValidationsController extends AppController {
 
         'ok'  => false,
 
-        'msg' => 'Validation cannot be validated this time.'
+        'msg' => 'Cannot be validated this time.'
 
       );
 
@@ -322,44 +384,52 @@ class ValidationsController extends AppController {
 
   // }
 
-  // public function delete($id = null) {
+  public function delete($id = null) {
 
-  //   $main = $this->ChartOfAccount->findById($id);
+    $main = $this->StudentRegistration->findById($id);
 
-  //   if ($this->ChartOfAccount->hide($id)) {
+    $main['StudentRegistration']['isvalidated'] = null;
 
-  //     $response = array(
+    $main['StudentRegistration']['validated_by'] = null;
 
-  //       'ok'   => true,
+    $main['StudentRegistration']['validation_date'] = null;
 
-  //       'msg'  => 'Chart Of Account has been successfully deleted'
+    $main['StudentRegistration']['validation_type'] = null;
 
-  //     );
+    if ($this->StudentRegistration->save($main)) {
 
-  //     $this->loadModel('UserLog');
+      $response = array(
 
-  //     $this->UserLog->addLogs('Chart Of Account', 'Delete',$main['ChartOfAccount']['code']); 
+        'ok'   => true,
 
-  //   } else {
+        'msg'  => 'has been successfully Invalidated'
 
-  //     $response = array(
+      );
 
-  //       'ok'  => false,
+      $this->loadModel('UserLog');
 
-  //       'msg' => 'Chart Of Account cannot be deleted this time.'
+      $this->UserLog->addLogs('Validation', 'Invalidate',$main['StudentRegistration']['payment_refno']); 
 
-  //     );
+    } else {
 
-  //   }
+      $response = array(
 
-  //   $this->set(array(
+        'ok'  => false,
 
-  //     'response'   => $response,
+        'msg' => 'Cannot be Invalidated this time.'
 
-  //     '_serialize' => 'response',
+      );
 
-  //   ));
+    }
 
-  // }
+    $this->set(array(
+
+      'response'   => $response,
+
+      '_serialize' => 'response',
+
+    ));
+
+  }
    
 }

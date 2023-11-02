@@ -1,17 +1,29 @@
-<?php if (hasAccess('department management/index', $currentUser)): ?>
+<?php if (hasAccess('payment management/index', $currentUser)): ?>
 <div class="row">
   <div class="col-lg-12 mt-3">
     <div class="card">
       <div class="card-body">
         <h4 class="header-title">PAYMENT MANAGEMENT</h4>
         <div class="clearfix"></div><hr>
+
+        <div class="col-md-4">
+          <div class="form-group">
+            <label> STUDENT  </label>
+            <select class="form-control" ng-model="student_id" ng-options="opt.id as opt.value for opt in students" ng-change = "getData(student_id)">
+              <option value=""></option>
+            </select>
+          </div>
+        </div>
+
+        <div class="clearfix"></div><hr> 
+
         <div class="col-md-12">
           <div class="row">
             <div class="col-md-8 col-xs-12" style="margin-bottom: 2px;padding-left: 0px">
-              <?php if (hasAccess('department management/add', $currentUser)): ?>
-                <a href="#/department/add" class="btn btn-primary btn-sm btn-min"><i class="fa fa-plus"></i> ADD RECORD </a>
-              <?php endif ?> 
-              <?php if (hasAccess('department management/print', $currentUser)): ?>
+              <!-- <?php if (hasAccess('payment management/add', $currentUser)): ?>
+                <a href="#/payment/add" class="btn btn-primary btn-sm btn-min"><i class="fa fa-plus"></i> ADD RECORD </a>
+              <?php endif ?>  -->
+              <?php if (hasAccess('payment management/print', $currentUser)): ?>
                 <a ng-click="print()" class="btn btn-danger btn-sm btn-min"><i class="fa fa-print"></i> PRINT </a>
               <?php endif ?>
               <button type="button" class="btn btn-warning btn-min" ng-click="reload()"><i class="fa fa-refresh"></i> RELOAD </button>
@@ -37,29 +49,26 @@
                   <th>BALANCE</th>
                   <th style="width: 150px">PROGRAM</th>
                   <th>TRANSACTION</th>
-                  <th>ACTION</th>
                   <th class="w90px"></th>
                 </tr>
               </thead>
               <tbody>
                 <tr ng-repeat="data in datas">
                   <td class="text-center">{{ (paginator.page - 1 ) * paginator.limit + $index + 1 }}</td>
-                  <td class="text-center">{{ data.code }}</td>
-                  <td class="text-left uppercase">{{ data.name }}</td>
-                  <td class="text-left uppercase">{{ data.short_name }}</td>
-                  <td class="text-center">{{ data.active }}</td>
-                  <td class="text-center">{{ data.active }}</td>
-                  <td class="text-center">{{ data.active }}</td>
-                  <td class="text-center">{{ data.active }}</td>
+                  <td class="text-center">{{ data.year_term }}</td>
+                  <td class="text-center">{{ data.assess_fee }}</td>
+                  <td class="text-left uppercase">{{ data.outstanding_balance }}</td>
+                  <td class="text-left uppercase">{{ data.program }}</td>
+                  <td class="text-center">{{ data.transaction }}</td>
                   <td>
                     <div class="btn-group btn-group-xs">
-                      <?php if (hasAccess('department management/view', $currentUser)): ?>
-                        <a href="#/department/view/{{ data.id }}" class="btn btn-success" title="VIEW"><i class="fa fa-eye"></i></a>
+                      <?php if (hasAccess('payment management/view', $currentUser)): ?>
+                        <a href="#/payment/view/{{ data.id }}" class="btn btn-success" title="VIEW"><i class="fa fa-eye"></i></a>
                       <?php endif ?> 
-                      <?php if (hasAccess('department management/edit', $currentUser)): ?>
-                        <a href="#/department/edit/{{ data.id }}" class="btn btn-primary" title="EDIT"><i class="fa fa-edit"></i></a>
-                      <?php endif ?> 
-                      <?php if (hasAccess('department management/delete', $currentUser)): ?>
+<!--                       <?php if (hasAccess('payment management/edit', $currentUser)): ?>
+                        <a href="#/payment/edit/{{ data.id }}" class="btn btn-primary" title="EDIT"><i class="fa fa-edit"></i></a>
+                      <?php endif ?>  -->
+                      <?php if (hasAccess('payment management/delete', $currentUser)): ?>
                       <a href="javascript:void(0)" ng-click="remove(data)" class="btn btn-danger" title="DELETE"><i class="fa fa-trash"></i></a>
                       <?php endif ?> 
                     </div>

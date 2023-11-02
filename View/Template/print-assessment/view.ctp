@@ -1,8 +1,8 @@
-<?php if (hasAccess('year level and term management/view', $currentUser)): ?>
+<?php if (hasAccess('print assessment/view', $currentUser)): ?>
 <div class="row">
   <div class="col-lg-12 mt-3">
     <div class="card">
-      <div class="card-body">
+      <div class="card-body" ng-show="var == 1 ">
         <div class="header-title">VIEW YEAR LEVEL AND TERM INFORMATION</div>
         <div class="clearfix"></div><hr>
         <div class="row">
@@ -10,20 +10,10 @@
             <div class="table-responsive">
               <table class="table table-striped">
                 <tr>
-                  <th class="text-right" style="width:15%"> DESCRIPTION : </th>
-                  <td class="italic">{{ data.YearLevelTerm.description }}</td>
+                  <th> {{ data.Student.student_no }} :: {{ data.Student.last_name }}, {{ data.Student.first_name }} {{ data.Student.middle_name }}</th>
                 </tr>
                 <tr>
-                  <th class="text-right"> EDUCATIONAL LEVEL : </th>
-                  <td class="italic">{{ data.YearLevelTerm.educational_level }}</td>
-                </tr>
-                <tr>
-                  <th class="text-right"> CHRONOLOGICAL ORDER : </th>
-                  <td class="italic">{{ data.YearLevelTerm.chronological_order }}</td>
-                </tr>
-                <tr>
-                  <th class="text-right"> ACTIVE ? : </th>
-                  <td class="italic">{{ data.YearLevelTerm.active_view }}</td>
+                  <td>{{ data.Student.CollegeProgram.name }}</td>
                 </tr>
               </table>
             </div> 
@@ -32,15 +22,42 @@
             <div class="clearfix"></div><hr>
           </div>
           <div class="col-md-12">
-            <div class="pull-right">
-              <?php if (hasAccess('year level and term management/edit', $currentUser)): ?>
-                <a href="#/year-level-term/edit/{{ data.YearLevelTerm.id }}" class="btn btn-primary btn-min"><i class="fa fa-edit"></i> EDIT </a>
-               <?php endif ?>
-              <?php if (hasAccess('year level and term management/delete', $currentUser)): ?> 
-                <button class="btn btn-danger btn-min" ng-click="remove(data.YearLevelTerm)"><i class="fa fa-trash"></i> DELETE </button>
-              <?php endif ?>
+          <div class="col-md-12">
+            <div class="table-responsive">
+              <table class="table table-bordered table-striped table-hover">
+                <thead>
+                  <tr class="bg-info">
+                    <th style="width: 15px;"> YEAR & TERM </th>
+                    <th class="text-center"> TEMPLATE OF FEES </th>
+                    <th class="text-center"> ACADEMIC TERM</th>
+                    <th class="text-center"> ASSESS FEE </th>
+                    <th class="text-center"> ACTIONS </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="text-center uppercase"> {{ data.YearLevelTerm.description }} </td>
+                    <td class="text-center uppercase"> DEFAULT FEES ( UNDDERGRAD )</td>
+                    <td class="text-center uppercase">{{ data.AcademicTerm.school_year }} - {{ data.AcademicTerm.semester }}</td>
+                    <td class="text-left uppercase">{{ data.StudentRegistration.assess_fee | number : 2 }}</td>
+                    <td class="text-center">
+                      <div class="btn-group btn-group-xs">
+                        <?php if (hasAccess('print assessment/print form', $currentUser)): ?>
+                          <button ng-click="printAssessment(data.id)" class="btn btn-danger" title="PRINT ASSESSMENT"><i class="fa fa-print"></i></button>
+                        <?php endif ?> 
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
+        </div>
+        </div>
+      </div>
+      <div class="card-body" ng-show="var == 0">
+        <div class="header-title">NO AVAILABLE INFORMATION TO VIEW</div>
+        <div class="clearfix"></div><hr>
         </div>
       </div>
     </div>

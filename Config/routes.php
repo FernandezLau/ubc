@@ -214,6 +214,15 @@
 
     'rooms',
 
+
+    //CASHIERING
+
+    'payments',
+
+    'open_payments',
+
+    'receipts',
+
     //PROGRAM
 
     'college_programs',
@@ -259,6 +268,8 @@
     //REGISTRATION
 
     'student_advisings',
+
+    'print_assessments',
 
     'enrollment_schedules',
 

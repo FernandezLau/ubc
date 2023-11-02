@@ -32,6 +32,34 @@ class StudentRegistration extends AppModel {
 
     ),
 
+    'TransactionType' => array(
+
+      'foreignKey' => 'transaction_type_id'
+
+    ),
+
+    'User' => array(
+
+      'foreignKey' => 'validated_by'
+
+    ),
+
+  );
+
+  public $hasMany = array(
+
+    'StudentAssessment' => array(
+
+      'foreignKey' => 'student_registration_id'
+
+    ),
+
+    'Payment' => array(
+
+      'foreignKey' => 'enrollment_id'
+
+    ),
+
   );
 
 }

@@ -14,6 +14,18 @@ class PaymentDetail extends AppModel {
 
     ),
 
+    'Account' => array(
+
+      'foreignKey' => 'account_id'
+
+    ),
+
+    'Payment' => array(
+
+      'foreignKey' => 'payment_id', 
+
+    ),
+
   );
 
 }

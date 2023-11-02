@@ -8,6 +8,14 @@ app.config(function($routeProvider) {
 
     controller: 'PrintAssessmentController',
 
+  })
+
+  .when('/print-assessment/view/:id', {
+
+    templateUrl: tmp + 'print_assessment__view',
+
+    controller: 'PrintAssessmentViewController',
+
   });
 
 });

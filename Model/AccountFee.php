@@ -14,7 +14,15 @@ class AccountFee extends AppModel {
 
     ),
 
+    'Account' => array(
+
+      'foreignKey' => 'account_id'
+
+    ),
+
   );
+
+ 
 
   public function getAllAccountFee($conditions=array()){
 

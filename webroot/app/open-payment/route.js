@@ -8,6 +8,14 @@ app.config(function($routeProvider) {
 
     controller: 'OpenPaymentController',
 
+  })
+
+  .when('/open_payment/view/:id', {
+
+    templateUrl: tmp + 'open_payment__view',
+
+    controller: 'OpenPaymentViewController',
+
   });
 
 });

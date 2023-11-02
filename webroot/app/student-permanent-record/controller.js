@@ -25,5 +25,18 @@ app.controller('StudentPermanentRecordController', function($scope) {
     }
 
   }
+  $scope.printEvaluation = function(){
+
+    if ($scope.conditionsPrint !== '') {
+    
+      printTable(base + 'print/individual_evaluation?print=1' + $scope.conditionsPrint);
+
+    }else{
+
+      printTable(base + 'print/individual_evaluation?print=1');
+
+    }
+
+  }
 
 });

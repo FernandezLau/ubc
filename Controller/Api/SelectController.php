@@ -103,7 +103,11 @@ class SelectController extends AppController {
 
     'ReferralSlip',
 
-    'Account'
+    'Account',
+
+    'TransactionType',
+
+    'Payment'
 
   );
 	
@@ -684,6 +688,158 @@ class SelectController extends AppController {
         }
 
       }
+
+    }else if ($code == 'student-list-registered') {
+
+     
+      $tmp = $this->StudentRegistration->find('all', array(
+
+        'contain' => array(
+
+          'Student' => array(
+
+            'conditions' => array(
+
+              'Student.visible' => true
+
+            )
+
+          )
+
+        ),
+
+        'conditions' => array(
+
+          'StudentRegistration.visible' => true
+
+        ),
+
+        'order' => array(
+
+          'Student.student_no' => 'ASC',
+
+        )
+
+      ));
+
+      if(!empty($tmp)){
+
+        foreach ($tmp as $k => $data) {
+
+          $datas[] = array(
+
+            'id'    => $data['Student']['id'],
+
+            'value' => $data['Student']['student_no'].' - '.$data['Student']['last_name'].', '.$data['Student']['first_name'].' '.$data['Student']['middle_name'],
+
+          );
+
+        }
+
+      }
+
+    }else if ($code == 'transaction-list') {
+
+     
+      $tmp = $this->TransactionType->find('all', array(
+
+        'conditions' => array(
+
+          'TransactionType.visible' => true
+
+        ),
+
+        'order' => array(
+
+          'TransactionType.id' => 'ASC',
+
+        )
+
+      ));
+
+      if(!empty($tmp)){
+
+        foreach ($tmp as $k => $data) {
+
+          $datas[] = array(
+
+            'id'    => $data['TransactionType']['id'],
+
+            'value' => $data['TransactionType']['transaction_type'],
+
+          );
+
+        }
+
+      }
+
+    }else if ($code == 'payment-details') {
+
+      $payment_id = $this->request->query['payment_id'];
+     
+      $tmp = $this->Payment->find('first', array(
+
+        'conditions' => array(
+
+          'Payment.visible' => true,
+
+          'Payment.id' => $payment_id
+
+        ),
+
+        'contain' => array(
+
+          'PaymentDetail' => array(
+
+                'conditions' => array(
+
+                    'PaymentDetail.visible' => true
+
+                ),
+
+                'Account' => array(
+
+                  'conditions' => array(
+
+                    'Account.visible' => true
+
+                  )
+
+                )
+
+            )
+
+        ),
+
+        'order' => array(
+
+          'Payment.id' => 'ASC',
+
+        )
+
+      ));
+
+      $datas = $tmp['PaymentDetail'];
+
+    }else if ($code == 'partial-payment-count') {
+
+      $enrollment_id = 0;
+
+      if(isset($this->request->query['enrollment_id'])){
+
+        $enrollment_id = $this->request->query['enrollment_id'];
+
+      }
+     
+      $paymentcount = $this->Payment->find('count', array(
+
+        'conditions' => array('enrollment_id' => $enrollment_id )
+
+      ));
+
+      $datas = $paymentcount;
+
+
 
     } else if ($code == 'program-term-list') {
      
@@ -1742,6 +1898,30 @@ class SelectController extends AppController {
         }
 
       }
+
+    }else if ($code == 'find-account') { 
+
+        $account_id = $this->request->query['account_id'];
+
+      $tmp = $this->Account->find('first', array(
+
+        'conditions' => array(
+
+          'Account.visible' => true,
+
+          'Account.id' => $account_id
+
+        ),
+
+        'order' => array(
+
+          'Account.id' => 'ASC',
+
+        )
+
+      ));
+
+        $datas = $tmp;
 
     } else if ($code == 'account-item-list') {
 

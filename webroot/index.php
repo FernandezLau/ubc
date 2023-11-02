@@ -4,7 +4,7 @@ if (!defined('DS')) {
 	define('DS', DIRECTORY_SEPARATOR);
 }
 
-define('CAKE_CORE_INCLUDE_PATH', 'C:\xampp2\htdocs\bicolU\lib');
+define('CAKE_CORE_INCLUDE_PATH', 'C:\xampp\htdocs\bicolU\lib');
 
 if (!defined('ROOT')) {
 	define('ROOT', dirname(dirname(dirname(__FILE__))));

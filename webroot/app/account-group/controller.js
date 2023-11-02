@@ -109,11 +109,11 @@ app.controller('AccountGroupController', function($scope, AccountGroup) {
     if ($scope.conditionsPrint !== '') {
     
 
-      printTable(base + 'print/AccountGroup?print=1' + $scope.conditionsPrint);
+      printTable(base + 'print/account_group?print=1' + $scope.conditionsPrint);
 
     }else{
 
-      printTable(base + 'print/AccountGroup?print=1');
+      printTable(base + 'print/account_group?print=1');
 
     }
 

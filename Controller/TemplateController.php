@@ -483,6 +483,8 @@ class TemplateController extends AppController {
 
   public function print_assessment__index() {}
 
+  public function print_assessment__view() {}
+
   public function student_registration__index() {}
 
   public function student_registration__view() {}
@@ -515,6 +517,8 @@ class TemplateController extends AppController {
 
   public function payment__index() {}
 
+  public function payment__view() {}
+
   public function daily_collection__index() {}  
 
   public function report__index() {}
@@ -522,6 +526,8 @@ class TemplateController extends AppController {
   public function receipt__index() {}
 
   public function open_payment__index() {}
+
+  public function open_payment__view() {}
 
   public function other_payment__index() {}
 
@@ -611,6 +617,8 @@ class TemplateController extends AppController {
   public function accounts__index() {}
 
   public function student_ledger__index() {}
+
+  public function student_ledger__view() {}
 
   public function faculty_qce__index() {}
 

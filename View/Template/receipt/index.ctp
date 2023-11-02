@@ -1,4 +1,4 @@
-<?php if (hasAccess('department management/index', $currentUser)): ?>
+<?php if (hasAccess('receipt management/index', $currentUser)): ?>
 <div class="row">
   <div class="col-lg-12 mt-3">
     <div class="card">
@@ -8,10 +8,7 @@
         <div class="col-md-12">
           <div class="row">
             <div class="col-md-8 col-xs-12" style="margin-bottom: 2px;padding-left: 0px">
-              <?php if (hasAccess('department management/add', $currentUser)): ?>
-                <a href="#" class="btn btn-primary btn-sm btn-min"><i class="fa fa-plus"></i> ADD RECORD </a>
-              <?php endif ?> 
-              <?php if (hasAccess('department management/print', $currentUser)): ?>
+              <?php if (hasAccess('receipt management/print', $currentUser)): ?>
                 <a ng-click="print()" class="btn btn-danger btn-sm btn-min"><i class="fa fa-print"></i> PRINT </a>
               <?php endif ?>
               <button type="button" class="btn btn-warning btn-min" ng-click="reload()"><i class="fa fa-refresh"></i> RELOAD </button>
@@ -32,10 +29,10 @@
               <thead>
                 <tr class="bg-info">
                   <th class="w10px" style="width: 50px">NO.</th>
-                  <th style="width: 200px">REFERENCE NO</th>
+                  <th>REFERENCE NO</th>
                   <th>PAYOR</th>
                   <th>COLLECTING OFFICER</th>
-                  <th style="width: 150px">ACADEMIC TERM</th>
+                  <th >ACADEMIC TERM</th>
                   <th>TRANSACTION DATE</th>
                   <th>TRANSACTION TYPE</th>
                   <th>O.R SIGNATORY</th>
@@ -45,23 +42,29 @@
               <tbody>
                 <tr ng-repeat="data in datas">
                   <td class="text-center">{{ (paginator.page - 1 ) * paginator.limit + $index + 1 }}</td>
-                  <td class="text-center">{{ data.code }}</td>
-                  <td class="text-left uppercase">{{ data.name }}</td>
-                  <td class="text-left uppercase">{{ data.short_name }}</td>
-                  <td class="text-center">{{ data.active }}</td>
-                  <td class="text-center">{{ data.active }}</td>
-                  <td class="text-center">{{ data.active }}</td>
-                  <td class="text-center">{{ data.active }}</td>
+                  <td class="text-center">{{ data.ref_no }}</td>
+                  <td class="text-center uppercase">{{ data.payor }}</td>
+                  <td class="text-center uppercase">{{ data.cashier }}</td>
+                  <td class="text-center uppercase">{{ data.academic_term }}</td>
+                  <td class="text-center">{{ data.transaction_date }}</td>
+                  <td class="text-center">{{ data.transaction_type }}</td>
+                  <td class="text-center">{{ data.or_signatory }}</td>
                   <td>
                     <div class="btn-group btn-group-xs">
-                      <?php if (hasAccess('department management/view', $currentUser)): ?>
-                        <a href="#/department/view/{{ data.id }}" class="btn btn-success" title="VIEW"><i class="fa fa-eye"></i></a>
+                      <?php if (hasAccess('receipt management/print', $currentUser)): ?>
+                        <a href="javascript:void(0)" class="btn btn-primary" title="PRINT CERTIFICATE"><i class="fa fa-print"></i></a>
+                      <?php endif ?>
+                      <?php if (hasAccess('receipt management/print', $currentUser)): ?>
+                        <a href="javascript:void(0)" class="btn btn-info" title="PRINT OFFICIAL RECEIPT"><i class="fa fa-print"></i></a>
+                      <?php endif ?>  
+                      <?php if (hasAccess('receipt management/edit', $currentUser)): ?>
+                        <a href="javascript:void(0)" ng-click="editOR(data)" class="btn btn-warning" title="EDIT RECEIPT NO"><i class="fa fa-edit"></i></a>
                       <?php endif ?> 
-                      <?php if (hasAccess('department management/edit', $currentUser)): ?>
-                        <a href="#/department/edit/{{ data.id }}" class="btn btn-primary" title="EDIT"><i class="fa fa-edit"></i></a>
+                      <?php if (hasAccess('receipt management/edit', $currentUser)): ?>
+                        <a href="javascript:void(0)" ng-click="editORDetails(data)" class="btn btn-primary" title="EDIT OR DETAILS"><i class="fa fa-edit"></i></a>
                       <?php endif ?> 
-                      <?php if (hasAccess('department management/delete', $currentUser)): ?>
-                      <a href="javascript:void(0)" ng-click="remove(data)" class="btn btn-danger" title="DELETE"><i class="fa fa-trash"></i></a>
+                      <?php if (hasAccess('receipt management/delete', $currentUser)): ?>
+                      <a href="javascript:void(0)" ng-click="void(data)" class="btn btn-danger" title="VOID"><i class="fa fa-trash"></i></a>
                       <?php endif ?> 
                     </div>
                   </td> 
@@ -104,3 +107,70 @@
   </div>
 </div>
 <?php endif ?>
+
+
+<div class="modal fade" id="account-fees">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit OR Details </h5>
+                <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <form id="edit_account_fees">
+
+                   <div class="form-inline p-3">
+                        <div class="form-group px-2">
+                            <label for="input1" class="mr-2">ACCOUNT:</label>
+                            <select style="width:200px;" selectize ng-model="adata.account_id" ng-options="opt.id as opt.value for opt in accounts" data-validation-engine="validate[required]">
+                          <option value=""></option>
+                            </select>
+                        </div>
+                        <div class="form-group px-2">
+                            <label for="input2" class="mr-2">AMOUNT:</label>
+                            <input type="text" ng-model="adata.amount" decimal class="form-control" >
+                        </div>
+                        <button type="button" ng-click="addORDetail(adata)" class="btn btn-success"><i class="fa fa-plus"></i></button>
+                    </div>
+
+                    <div class="col-md-12">
+                      <div class="table-responsive">
+                        <table class="table table-bordered table-striped table-hover">
+                          <thead>
+                            <tr class="bg-info">
+                              <th style="width: 15px;">ID</th>
+                              <th class="text-center"> ACOUNT </th>
+                              <th class="text-center"> AMOUNT </th>
+                              <th class="w90px"></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr ng-repeat="subs in payment_details">
+                              <td class="text-center uppercase">{{subs.id}}</td>
+                              <td class="text-center uppercase">{{subs.Account.code}} :: {{subs.Account.name}}</td>
+                              <td class="text-center uppercase"><input ng-change="getAmount($index,subs.actual_payment)" class="form-control" type="text" decimal ng-model="subs.actual_payment"></td>
+                              <td class="text-center">
+                                <div class="btn-group btn-group-xs">
+                                  <?php if (hasAccess('receipt management/delete', $currentUser)): ?>
+                                  <a href="javascript:void(0)" ng-click="removeORDetail($index)" class="btn btn-danger" title="DELETE"><i class="fa fa-trash"></i></a>
+                                  <?php endif ?> 
+                                </div>
+                              </td>
+                            </tr>
+                            <tr ng-if="payment_details == '' || payment_details == null">
+                              <td class="text-center" colspan="12">No data available.</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger btn-sm btn-min" data-dismiss="modal">CANCEL</button>
+                <button type="button" class="btn btn-primary btn-sm btn-min" ng-click="updateORDetails(payment_details)">SAVE</button>
+            </div>
+        </div>
+    </div>
+</div>
