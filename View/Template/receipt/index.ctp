@@ -8,9 +8,6 @@
         <div class="col-md-12">
           <div class="row">
             <div class="col-md-8 col-xs-12" style="margin-bottom: 2px;padding-left: 0px">
-              <?php if (hasAccess('receipt management/add', $currentUser)): ?>
-                <a href="#" class="btn btn-primary btn-sm btn-min"><i class="fa fa-plus"></i> ADD RECORD </a>
-              <?php endif ?> 
               <?php if (hasAccess('receipt management/print', $currentUser)): ?>
                 <a ng-click="print()" class="btn btn-danger btn-sm btn-min"><i class="fa fa-print"></i> PRINT </a>
               <?php endif ?>
@@ -67,7 +64,7 @@
                         <a href="javascript:void(0)" ng-click="editORDetails(data)" class="btn btn-primary" title="EDIT OR DETAILS"><i class="fa fa-edit"></i></a>
                       <?php endif ?> 
                       <?php if (hasAccess('receipt management/delete', $currentUser)): ?>
-                      <a href="javascript:void(0)" ng-click="remove(data)" class="btn btn-danger" title="DELETE"><i class="fa fa-trash"></i></a>
+                      <a href="javascript:void(0)" ng-click="void(data)" class="btn btn-danger" title="VOID"><i class="fa fa-trash"></i></a>
                       <?php endif ?> 
                     </div>
                   </td> 

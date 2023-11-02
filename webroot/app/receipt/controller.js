@@ -255,9 +255,9 @@ app.controller('ReceiptController', function($scope, Receipt, EditOR, Select) {
 
   }
 
-  $scope.remove = function(data) {
+  $scope.void = function(data) {
 
-    bootbox.confirm('Are you sure you want to delete ' + data.ref_no +' ?', function(c) {
+    bootbox.confirm('Are you sure you want to void receipt ' + data.ref_no +' ?', function(c) {
 
       if (c) {
 

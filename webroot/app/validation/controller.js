@@ -12,6 +12,8 @@ app.controller('ValidationController', function($scope, Validation,Select, Valid
   
   });
 
+  $scope.Student = {}
+
   $scope.load = function(options) {
 
     options = typeof options !== 'undefined' ?  options : {};
@@ -31,6 +33,65 @@ app.controller('ValidationController', function($scope, Validation,Select, Valid
       }
 
     });
+ 
+  }
+
+    $scope.searchStudent = function(options) {
+
+    options = typeof options !== 'undefined' ?  options : {};
+
+    options['code'] = 'search-student';
+
+    Select.query(options, function(e) {
+
+      $scope.students = e.data.result;
+    
+      $scope.student = {};
+      
+      // paginator
+
+      $scope.paginator  = e.data.paginator;
+
+      $scope.pages = paginator($scope.paginator, 10);
+   
+      $("#searched-student-modal").modal('show');
+
+    });
+
+  }
+
+  $scope.selectedStudent = function(student) { 
+
+    $scope.student = {
+
+      id   : student.id,
+
+      code : student.code,
+
+      name : student.name,
+
+      program : student.program,
+
+    }; 
+    
+
+  }
+
+  $scope.studentData = function(id) {
+
+    $scope.Student.student_id = $scope.student.id;
+
+    $scope.Student.student_name = $scope.student.name;
+
+    $scope.Student.student_no = $scope.student.code;
+
+    $scope.Student.program = $scope.student.program;
+
+    $scope.load({
+
+      student_id : id
+
+    });
 
   }
 
@@ -41,6 +102,10 @@ app.controller('ValidationController', function($scope, Validation,Select, Valid
     $scope.search = {};
  
     $scope.searchTxt = '';
+
+    $scope.searchStudentTxt = '';
+
+    $scope.Student = {};
 
     $scope.load();
 
@@ -66,9 +131,9 @@ app.controller('ValidationController', function($scope, Validation,Select, Valid
 
   }
 
-  $scope.remove = function(data) {
+  $scope.removeValidation = function(data) {
 
-    bootbox.confirm('Are you sure you want to delete ' + data.code +' ?', function(c) {
+    bootbox.confirm('Are you sure you want to invalidate ' + data.payment +' ?', function(c) {
 
       if (c) {
 
@@ -84,7 +149,11 @@ app.controller('ValidationController', function($scope, Validation,Select, Valid
 
             });
 
-            $scope.load();
+            $scope.load({
+
+              student_id : $scope.Student.student_id
+
+            });
 
           }
 
@@ -96,13 +165,34 @@ app.controller('ValidationController', function($scope, Validation,Select, Valid
 
   }
 
+  $scope.viewPayment = function(id) {
+
+    $scope.total = 0.0;
+
+    Select.get({ code: 'payment-details', payment_id : id }, function(e) {
+
+      $scope.paymentDetails = e.data;
+
+      angular.forEach($scope.paymentDetails, function(val, key){
+
+        $scope.total += parseFloat(val.credit)
+
+      })
+
+    });
+
+
+    $("#payment-details").modal("show");
+
+  }
+
   $scope.validate = function(data) {
 
-    bootbox.confirm('Are you sure you want to delete ' + data.code +' ?', function(c) {
+    bootbox.confirm('Are you sure you want to validate ' + data.payment +' ?', function(c) {
 
       if (c) {
 
-        Validate.get({ id: data.id }, function(e) {
+        Validate.get({ id: data.id, validation_type : 'PAYMENT' }, function(e) {
 
           if (e.ok) {
 
@@ -114,7 +204,11 @@ app.controller('ValidationController', function($scope, Validation,Select, Valid
 
             });
 
-            $scope.load();
+            $scope.load({
+
+              student_id : $scope.Student.student_id
+
+            });
 
           }
 
@@ -124,7 +218,42 @@ app.controller('ValidationController', function($scope, Validation,Select, Valid
 
     });
 
-  }  
+  } 
+
+
+  $scope.validateByDate = function(data) {
+
+    bootbox.confirm('Are you sure you want to validate ' + data.payment +' ?', function(c) {
+
+      if (c) {
+
+        Validate.get({ id: data.id, validation_type : 'DATE' }, function(e) {
+
+          if (e.ok) {
+
+            $.gritter.add({
+
+              title: 'Successful!',
+
+              text:  e.msg,
+
+            });
+
+            $scope.load({
+
+              student_id : $scope.Student.student_id
+
+            });
+
+          }
+
+        });
+
+      }
+
+    });
+
+  } 
 
   $scope.print = function(){
 
