@@ -32,24 +32,20 @@
               <thead>
                 <tr class="bg-info">
                   <th class="w10px" style="width: 50px">NO.</th>
-                  <th style="width: 200px">CODE</th>
                   <th>STUDENT NO</th>
                   <th>STUDENT NAME</th>
-                  <th>DATE</th>
                   <th class="w90px"></th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
+                <tr ng-repeat="data in datas">
                   <td class="text-center">{{ (paginator.page - 1 ) * paginator.limit + $index + 1 }}</td>
-                  <td class="text-center">{{ data.code }}</td>
                   <td class="text-center">{{ data.student_no }}</td>
                   <td class="text-center">{{ data.student_name }}</td>
-                  <td class="text-center">{{ data.date }}</td>
                   <td>
                     <div class="btn-group btn-group-xs">
                       <?php if (hasAccess('assessment billing/view', $currentUser)): ?>
-                      	<a href="#/student-billing/view/{{ data.id }}" class="btn btn-success" title="VIEW"><i class="fa fa-eye"></i></a>
+                      	<a href="#/student-billing/view/{{ data.student_id }}/{{data.acad_id}}" class="btn btn-success" title="VIEW"><i class="fa fa-eye"></i></a>
                       <?php endif ?> 
                       <?php if (hasAccess('assessment billing/edit', $currentUser)): ?>
                       	<a href="#/student-billing/edit/{{ data.id }}" class="btn btn-primary" title="EDIT"><i class="fa fa-edit"></i></a>
@@ -64,7 +60,7 @@
                   </td> 
                 </tr>
                 <tr ng-show="datas == null || datas == ''">
-                  <td colspan="9">No available data</td>
+                  <td colspan="4">No available data</td>
                 </tr>
               </tbody>
             </table>

@@ -26,7 +26,7 @@ app.config(function($routeProvider) {
 
   })
 
- .when('/student-billing/view/:id', {
+ .when('/student-billing/view/:id/:acad', {
 
     templateUrl: tmp + 'student_billing__view',
 

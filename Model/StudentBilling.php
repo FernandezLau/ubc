@@ -39,31 +39,29 @@ class StudentBilling extends AppModel {
 
     return "SELECT
 
-        StudentBilling.*,
+        StudentAssessment.*,
 
-        Student.student_no,
-
+        Student.*,
+        
         CONCAT(Student.last_name, ', ', IFNULL(Student.first_name,''),'', IFNULL(CONCAT(' ',Student.middle_name), '')) as full_name
 
       FROM
 
-        student_billings as StudentBilling LEFT JOIN
+        student_assessments as StudentAssessment LEFT JOIN
 
-        students as Student ON StudentBilling.student_id = Student.id
+        students as Student ON StudentAssessment.student_id = Student.id
 
       WHERE
 
-        StudentBilling.visible = true AND
+        StudentAssessment.visible = true 
 
-        (
+      GROUP BY 
 
-          StudentBilling.code        LIKE  '%$search%'
-
-        )
+        Student.student_no
 
       ORDER BY 
 
-        StudentBilling.id DESC
+        StudentAssessment.id DESC
         
     ";
 
@@ -79,19 +77,17 @@ class StudentBilling extends AppModel {
 
       FROM
 
-        student_billings as StudentBilling LEFT JOIN
+        student_assessments as StudentAssessment LEFT JOIN
 
-        students as Student ON StudentBilling.student_id = Student.id
+        students as Student ON StudentAssessment.student_id = Student.id
 
       WHERE
 
-        StudentBilling.visible = true AND
+        StudentAssessment.visible = true 
 
-        (
+      GROUP BY 
 
-          StudentBilling.code        LIKE  '%$search%'
-
-        )
+        Student.student_no
 
     ";
 

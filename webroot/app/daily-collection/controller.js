@@ -12,4 +12,10 @@ app.controller('DailyCollectionController', function($scope) {
   
   });
 
+  $scope.print = function(id){
+
+    printTable(base + 'print/show_cash_count?print=1' + id);
+
+  }
+
 });
