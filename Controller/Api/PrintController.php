@@ -5611,7 +5611,7 @@ class PrintController extends AppController {
 
   // Accounting
 
-     public function assessment_billings(){
+    public function assessment_billings(){
 
       require("wordwrap.php");
       $pdf = new ConductPDF();
@@ -5635,7 +5635,7 @@ class PrintController extends AppController {
       $pdf->Cell(0,5,'STATEMENT OF ACCOUNT',0,0,'C');
       $pdf->Ln(5);
       $pdf->SetFont("Arial", '', 10);
-      $pdf->Cell(0,5,"As of October 27, 2023",0,0,'C');
+      $pdf->Cell(0,5,"As of ".date("F d, Y"),0,0,'C');
 
       $pdf->Ln(5);
       $pdf->SetFont("Arial", 'B', 10);
@@ -6133,6 +6133,104 @@ class PrintController extends AppController {
 
       $pdf->Ln(25);
       $pdf->Cell(100,5,$full_name,0,0,'C');
+
+      $pdf->output();
+      exit();
+    
+    }
+
+    public function show_cash_count(){
+
+      $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+      require("wordwrap.php");
+      $pdf = new ConductPDF();
+      $pdf->SetMargins(5,5,5);
+      $pdf->SetFooter(false);
+      $pdf->footerSystem = false;
+      $pdf->AliasNbPages();
+      $pdf->AddPage("L", "Legal", 0);
+      $pdf->SetFont("Arial", '',8);
+      $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
+      $pdf->Ln(4);
+      $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
+      $pdf->Ln(4);
+      $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
+      $pdf->Ln(7);
+      $pdf->SetFont("Arial", 'B', 10);
+      $pdf->Cell(0,5,"DAILY COLLECTION REPORT",0,0,'C');
+
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->Cell(0,5,'College of Law(BUCL) ',0,0,'C');
+
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->SetFillColor(217,237,247);
+      $pdf->Cell(10,7,'No.','TB',0,'C');
+      $pdf->Cell(40,7,'Date','TB',0,'C');
+      $pdf->Cell(65,7,"OR Number",'TB',0,'C');
+      $pdf->Cell(100,7,"Payor",'TB',0,'C');
+      $pdf->Cell(50,7,"Particulars",'TB',0,'C');
+      $pdf->Cell(40,7,"Total per OR",'TB',0,'C');
+      $pdf->Cell(40,7,"Remarks",'TB',0,'C');
+
+      $pdf->Ln();
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->SetWidths(array(10,40,65,100,50,40,40));
+      $pdf->SetAligns(array('C','C','C','C','C','C','C'));
+
+      if(!empty($tmpData)){
+        foreach ($tmpData as $key => $data){
+
+          $pdf->RowLegalNoBorder(array(
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            ''
+
+          ));
+
+        }
+
+      }else{
+
+        $pdf->Cell(345,5,'No data available.','TB',1,'C');
+
+      }
+
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->Cell(0,5,'TOTAL COLLECTIONS :',0,0,'L');
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->Cell(173,5,'',0,0,'L');
+      $pdf->Cell(172,5,'Collecting Officer: ',0,0,'L');
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->Cell(173,5,'',0,0,'L');
+      $pdf->Cell(172,5,'',0,0,'L');
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->Cell(173,5,'',0,0,'L');
+      $pdf->Cell(172,5,'Cashier: ',0,0,'L');
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->Cell(173,5,'',0,0,'L');
+      $pdf->Cell(172,5,'',0,0,'L');
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->Cell(0,5,'Date Printed : '. date("m/d/Y H:i:s") .' [ '. $full_name.' ] ',0,0,'L');
 
       $pdf->output();
       exit();

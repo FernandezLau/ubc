@@ -210,7 +210,7 @@ class PrintAssessmentsController extends AppController {
 
   }  
  
- public function view($id = null){
+  public function view($id = null){
 
     $data = $this->StudentRegistration->find('first', array(
 
