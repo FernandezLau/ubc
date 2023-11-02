@@ -58,16 +58,6 @@ class ReceiptsController extends AppController {
 
     }
 
-    if(isset($this->request->query['student_id'])){
-
-      $student_id = $this->request->query['student_id'];
-
-      $conditions['student'] = 'Payment.student_id = '.$student_id;
-
-      $conditionsPrint .= '&search='.$student_id;
-
-    }
-
     $this->paginate = array('Payment'=>array(
 
       'conditions' => $conditions,

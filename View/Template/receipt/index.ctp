@@ -7,17 +7,11 @@
         <div class="clearfix"></div><hr>
         <div class="col-md-12">
           <div class="row">
-            <div class="col-md-4 col-xs-12" style="margin-bottom: 2px;padding-left: 0px">
+            <div class="col-md-8 col-xs-12" style="margin-bottom: 2px;padding-left: 0px">
               <?php if (hasAccess('receipt management/print', $currentUser)): ?>
                 <a ng-click="print()" class="btn btn-danger btn-sm btn-min"><i class="fa fa-print"></i> PRINT </a>
               <?php endif ?>
               <button type="button" class="btn btn-warning btn-min" ng-click="reload()"><i class="fa fa-refresh"></i> RELOAD </button>
-            </div>
-            <div class="col-md-4">
-              <div class="form-group">
-                <input type="text" class="form-control search uppercase" placeholder="TYPE STUDENT HERE" ng-model="searchStudentTxt" ng-enter="searchStudent({ search: searchStudentTxt })">
-                <sup style="font-color:gray">Press Enter to search</sup> 
-              </div>
             </div>
             <div class="col-md-4 col-xs-12 pull-right">
               <div class="input-group-prepend">
@@ -28,24 +22,6 @@
             </div>
           </div>
         </div>
-
-        <div class="col-md-12" ng-show="Student.student_name != null">
-          <div class="table-responsive">
-            <table class="table table-bordered table-striped table-hover">
-              <tbody>
-                <tr>
-                  <th class="text-left" style="width: 15%"> STUDENT </th>
-                  <td class="text-left uppercase">{{ Student.student_no }} :: {{ Student.student_name }}</td>   
-                </tr>
-                <tr>
-                  <th class="text-left"> COLLEGE PROGRAM </th>
-                  <td class="text-left uppercase">{{ Student.program }}</td>   
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
         <div class="clearfix"></div><hr>
         <div class="single-table mb-5">
           <div class="table-responsive">
@@ -198,5 +174,3 @@
         </div>
     </div>
 </div>
-
-<?php echo $this->element('modals/search/searched-student-modal') ?>

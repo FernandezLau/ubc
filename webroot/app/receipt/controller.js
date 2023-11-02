@@ -12,8 +12,6 @@ app.controller('ReceiptController', function($scope, Receipt, EditOR, Select) {
   
   });
 
-  $scope.Student = {};
-
 
   $scope.load = function(options) {
 
@@ -49,67 +47,7 @@ app.controller('ReceiptController', function($scope, Receipt, EditOR, Select) {
 
   }
 
-    $scope.searchStudent = function(options) {
-
-    options = typeof options !== 'undefined' ?  options : {};
-
-    options['code'] = 'search-student';
-
-    Select.query(options, function(e) {
-
-      $scope.students = e.data.result;
-    
-      $scope.student = {};
-      
-      // paginator
-
-      $scope.paginator  = e.data.paginator;
-
-      $scope.pages = paginator($scope.paginator, 10);
-   
-      $("#searched-student-modal").modal('show');
-
-    });
-
-  }
-
-  $scope.selectedStudent = function(student) { 
-
-    $scope.student = {
-
-      id   : student.id,
-
-      code : student.code,
-
-      name : student.name,
-
-      program : student.program,
-
-    }; 
-    
-
-  }
-
-  $scope.studentData = function(id) {
-
-    $scope.Student.student_id = $scope.student.id;
-
-    $scope.Student.student_name = $scope.student.name;
-
-    $scope.Student.student_no = $scope.student.code;
-
-    $scope.Student.program = $scope.student.program;
-
-    $scope.load({
-
-      student_id : id
-
-    });
-
-
-  }
-
-  // $scope.load();
+  $scope.load();
   
   $scope.reload = function(options) {
   
@@ -117,11 +55,7 @@ app.controller('ReceiptController', function($scope, Receipt, EditOR, Select) {
  
     $scope.searchTxt = '';
 
-    $scope.searchStudentTxt = '';
-
     $scope.student_id = null;
-
-    $scope.Student = {};
 
     $scope.load();
 
