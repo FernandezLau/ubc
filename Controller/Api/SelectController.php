@@ -819,6 +819,20 @@ class SelectController extends AppController {
 
       ));
 
+      foreach ($tmp['PaymentDetail'] as $key => $val) {
+
+          $tmp['PaymentDetail'][$key]['transaction_date'] = fdate($val['transaction_date'], 'm/d/Y');
+
+          if($val['debit'] == null){
+
+            $tmp['PaymentDetail'][$key]['debit'] = floatval(0.00);
+
+          }
+
+      }
+
+      
+
       $datas = $tmp['PaymentDetail'];
 
     }else if ($code == 'partial-payment-count') {

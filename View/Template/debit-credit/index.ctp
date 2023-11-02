@@ -7,14 +7,17 @@
         <div class="clearfix"></div><hr>
         <div class="col-md-12">
           <div class="row">
-            <div class="col-md-8 col-xs-12" style="margin-bottom: 2px;padding-left: 0px">
-              <?php if (hasAccess('debit credit/add', $currentUser)): ?>
-                <a href="#/debit-credit/add" class="btn btn-primary btn-sm btn-min"><i class="fa fa-plus"></i> ADD RECORD </a>
-              <?php endif ?> 
+            <div class="col-md-4 col-xs-12" style="margin-bottom: 2px;padding-left: 0px">
               <?php if (hasAccess('debit credit/print', $currentUser)): ?>
                 <a ng-click="print()" class="btn btn-danger btn-sm btn-min"><i class="fa fa-print"></i> PRINT </a>
               <?php endif ?>
               <button type="button" class="btn btn-warning btn-min" ng-click="reload()"><i class="fa fa-refresh"></i> RELOAD </button>
+            </div>
+            <div class="col-md-4">
+              <div class="input-group-prepend">
+                <input type="text" class="form-control search uppercase" placeholder="TYPE STUDENT HERE" ng-model="searchStudentTxt" ng-enter="searchStudent({ search: searchStudentTxt })">
+              </div>
+              <sup style="font-color:gray">Press Enter to search</sup> 
             </div>
             <div class="col-md-4 col-xs-12 pull-right">
               <div class="input-group-prepend">
@@ -25,6 +28,25 @@
             </div>
           </div>
         </div>
+
+        <div class="clearfix"></div><hr ng-hide="Student.student_name == undefined">
+
+        <div class="col-md-12" ng-hide="Student.student_name == undefined">
+          <div class="row">
+            <div class="col-md-8 col-xs-12" style="margin-bottom: 2px;padding-left: 0px;">
+              <h4>{{Student.student_no}} :: {{Student.student_name}}</h4>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-12" ng-hide="Student.student_name == undefined">
+          <div class="row">
+            <div class="col-md-8 col-xs-12" style="margin-bottom: 2px;padding-left: 0px;">
+              <h5 style="color:hotpink;">{{Student.program}}</h5>
+            </div>
+          </div>
+        </div>
+
         <div class="clearfix"></div><hr>
         <div class="single-table mb-5">
           <div class="table-responsive">
@@ -48,21 +70,24 @@
               <tbody>
                 <tr ng-repeat="data in datas">
                   <td class="text-center">{{ (paginator.page - 1 ) * paginator.limit + $index + 1 }}</td>
-                  <td class="text-center">{{ data.code }}</td>
-                  <td class="text-center">{{ data.student_no }}</td>
-                  <td class="text-center">{{ data.student_name }}</td>
+                  <td class="text-center">{{ data.payment_refno }}</td>
+                  <td class="text-center">{{ data.academic_term }}</td>
+                  <td class="text-center">{{ data.transaction }}</td>
+                  <td class="text-center">{{ data.assess_fee }}</td>
+                  <td class="text-center">{{ data.scholarship }}</td>
+                  <td class="text-center">{{ data.payment }}</td>
+                  <td class="text-center">{{ data.outstanding_balance }}</td>
                   <td class="text-center">{{ data.is_valid }}</td>
+                  <td class="text-center">{{ data.validation }}</td>
+                  <td class="text-center">{{ data.validated_by }}</td>
                   <td>
                     <div class="btn-group btn-group-xs">
                       <?php if (hasAccess('debit credit/view', $currentUser)): ?>
-                      	<a href="#/debit-credit/view/{{ data.id }}" class="btn btn-success" title="VIEW"><i class="fa fa-eye"></i></a>
+                      	<a href="#/debit-credit/per-account/{{ data.id }}/{{ data.payment_id }}" class="btn btn-success" title="DEBIT-CREDIT/ACCOUNT"><i class="fa fa-eye"></i></a>
                       <?php endif ?> 
-                      <?php if (hasAccess('debit credit/edit', $currentUser)): ?>
-                      	<a href="#/debit-credit/edit/{{ data.id }}" class="btn btn-primary" title="EDIT"><i class="fa fa-edit"></i></a>
-                      <?php endif ?> 
-                      <?php if (hasAccess('debit credit/delete', $currentUser)): ?>
-                      <a href="javascript:void(0)" ng-click="remove(data)" class="btn btn-danger" title="DELETE"><i class="fa fa-trash"></i></a>
-                      <?php endif ?> 
+                      <?php if (hasAccess('debit credit/view', $currentUser)): ?>
+                        <a href="#/debit-credit/bulk-crediting/{{ data.id }}" class="btn btn-info" title="BULK CREDITING"><i class="fa fa-eye"></i></a>
+                      <?php endif ?>
                     </div>
                   </td> 
                 </tr>
@@ -104,3 +129,6 @@
   </div>
 </div>
 <?php endif ?>
+
+<?php echo $this->element('modals/search/searched-student-modal') ?>
+

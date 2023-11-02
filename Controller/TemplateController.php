@@ -405,11 +405,8 @@ class TemplateController extends AppController {
 
   public function debit_credit__index() {}
 
-  public function debit_credit__add() {}
+  public function debit_credit__per_account() {}
 
-  public function debit_credit__edit() {}
-
-  public function debit_credit__view() {}  
 
   //FACULTY
 

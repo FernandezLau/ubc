@@ -10,11 +10,11 @@ app.config(function($routeProvider) {
 
   })
 
- .when('/debit-credit/add', {
+ .when('/debit-credit/per-account/:id/:payment_id', {
 
-   templateUrl: tmp + 'debit_credit__add',
+   templateUrl: tmp + 'debit_credit__per_account',
 
-  controller: 'DebitCreditAddController',
+  controller: 'DebitCreditPerAccountController',
 
  })
 

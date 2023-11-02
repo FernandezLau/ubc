@@ -14,6 +14,10 @@
         <div class="clearfix"></div><hr>
         <h6> Please remove the header and sample content before making an upload. <button type="button" class="btn btn-warning btn-min" ng-click="ExportToExcel('csv')"><i class="fa fa-download"></i> Click here to download the template. </button> </h6>
         <div style="background-color: #337ab7;color: white;padding: 10px">
+
+          <h6><b><i>College:</i></b></h6>
+          <h6 ng-repeat="data in colleges"><b>{{ data.id }}</b> - {{ data.value }}</h6>
+
           <h6><b><i>Legend for monthly income:</i></b></h6>
           <h6><b>1</b> - P 11,000.00 - P 14,000.00</h6>
           <h6><b>2</b> - P 15,000.00 - P 20,000.00</h6>
@@ -23,7 +27,7 @@
 
 
           <h6><b><i>Student Degree:</i></b></h6>
-          <h6><b>1</b> - Baccalaureate</h6>
+          <h6 ng-repeat="data in degrees"><b>{{ data.id }}</b> - {{ data.value }}</h6>
 
           <h6><b><i>Gender:</i></b></h6>
           <h6><b>MALE</b> - MALE</h6>
