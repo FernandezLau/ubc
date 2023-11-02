@@ -290,7 +290,7 @@ app.controller('UsersAddController', function($scope, User,$routeParams, Select)
 
       code : student.code,
 
-      name : student.code + ' - ' + student.name
+      name : student.name
 
     }; 
 
@@ -850,7 +850,7 @@ app.controller('UsersEditController', function($scope, $routeParams, User, Selec
 
       code : student.code,
 
-      name : student.code + ' - ' + student.name
+      name : student.name
 
     }; 
 

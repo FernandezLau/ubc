@@ -53,6 +53,8 @@ app.controller('PrintAssessmentViewController', function($scope, $routeParams,Pr
 
   $scope.id = $routeParams.id;
 
+  $scope.var = 0;
+
   // load 
   $scope.load = function(options) {
 
@@ -64,6 +66,14 @@ app.controller('PrintAssessmentViewController', function($scope, $routeParams,Pr
 
       $scope.data = e.data;
 
+      // console.log(Object.keys($scope.data).length);
+
+      if(Object.keys($scope.data).length > 1){
+
+        $scope.var = 1;
+
+      }
+
     });
 
   }
@@ -71,9 +81,9 @@ app.controller('PrintAssessmentViewController', function($scope, $routeParams,Pr
   $scope.load();
 
 
-  $scope.print = function(){
+   $scope.printAssessment = function(id){
 
-    printTable(base + 'print/admin_student_registrations_view/' + $scope.id);
+    printTable(base + 'print/assessment_form/'+ $scope.data.StudentRegistration.id);
 
   }
 

@@ -457,6 +457,12 @@ app.controller('StudentDetailAddController', function($scope, Student, Select) {
 
   });
 
+  $scope.data = {
+
+    Student : {}
+
+  };
+
   Select.get({ code: 'college-list'}, function (e){
 
     $scope.colleges = e.data;
@@ -504,6 +510,24 @@ app.controller('StudentDetailAddController', function($scope, Student, Select) {
     $scope.curriculums = e.data;
 
   });
+
+  $scope.generateStudentNo = function(){
+
+    const currentDate = new Date();
+
+    const currentYear = currentDate.getFullYear();
+
+    const first = Array.from({ length: 4 }, () => Math.floor(Math.random() * 9) + 1);
+
+    const second = Array.from({ length: 5 }, () => Math.floor(Math.random() * 9) + 1);
+
+    const firstString = first.join("");
+
+    const secondString = second.join("");
+
+    $scope.data.Student.student_no = currentYear + '-' + firstString  + '-' + secondString;
+
+  }
 
   $scope.getTown = function(id){
 
@@ -734,6 +758,24 @@ app.controller('StudentDetailEditController', function($scope, $routeParams, Stu
   }
 
   $scope.load();
+
+  $scope.generateStudentNo = function(){
+
+    const currentDate = new Date();
+
+    const currentYear = currentDate.getFullYear();
+
+    const first = Array.from({ length: 4 }, () => Math.floor(Math.random() * 9) + 1);
+
+    const second = Array.from({ length: 5 }, () => Math.floor(Math.random() * 9) + 1);
+
+    const firstString = first.join("");
+
+    const secondString = second.join("");
+
+    $scope.data.Student.student_no = currentYear + '-' + firstString  + '-' + secondString;
+
+  }
 
   $scope.getTown = function(id){
 

@@ -36,6 +36,12 @@ class StudentAssessment extends AppModel {
 
       'foreignKey' => 'account_fees_id'
 
+    ),
+
+    'Student' => array(
+
+      'foreignKey' => 'student_id'
+
     )
 
   );

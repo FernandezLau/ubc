@@ -12,6 +12,30 @@ app.controller('StudentBillingController', function($scope, StudentBilling) {
   
   });
 
+  $scope.load = function(options) {
+
+    options = typeof options !== 'undefined' ?  options : {};
+
+    StudentBilling.query(options, function(e) {
+
+      if (e.ok) {
+
+        $scope.datas = e.data;
+
+        $scope.conditionsPrint = e.conditionsPrint;
+
+        $scope.paginator = e.paginator;
+
+        $scope.pages = paginator($scope.paginator, 5);
+
+      }
+
+    });
+
+  }
+
+  $scope.load();
+
   $scope.printBilling = function(){
     
     if ($scope.conditionsPrint !== '') {
@@ -360,12 +384,14 @@ app.controller('StudentBillingViewController', function($scope, $routeParams, De
 
   $scope.id = $routeParams.id;
 
+  $scope.acad = $routeParams.acad;
+
   $scope.data = {};
 
   // load 
   $scope.load = function() {
 
-    StudentBilling.get({ id: $scope.id }, function(e) {
+    StudentBilling.get({ id: $scope.id, acad:$scope.acad }, function(e) {
 
       $scope.data = e.data;
 
@@ -408,7 +434,7 @@ app.controller('StudentBillingViewController', function($scope, $routeParams, De
 
   $scope.print = function(id){
   
-    printTable(base + 'print/assessment_billing_form/'+id);
+    printTable(base + 'print/assessment_billings/'+id);
 
   } 
 

@@ -10,71 +10,46 @@
             <div class="table-responsive">
               <table class="table table-striped">
                 <tr>
-                  <th class="text-right" style="width:15%"> CODE : </th>
-                  <td class="italic">{{ data.StudentBilling.code }}</td>
+                  <th> {{ data.Student.student_no }} :: {{ data.Student.last_name }}, {{ data.Student.first_name }} {{ data.Student.middle_name }}</th>
                 </tr>
                 <tr>
-                  <th class="text-right"> STUDENT NO. : </th>
-                  <td class="italic">{{ data.Student.student_no }}</td>
-                </tr>
-                <tr>
-                  <th class="text-right"> STUDENT NAME : </th>
-                  <td class="italic">{{ data.Student.full_name }}</td>
-                </tr>
-                <tr>
-                  <th class="text-right"> DATE : </th>
-                  <td class="italic">{{ data.StudentBilling.date }}</td>
+                  <td>{{ data.Student.CollegeProgram.name }}</td>
                 </tr>
               </table>
             </div> 
           </div>
           <div class="col-md-12">
             <div class="clearfix"></div><hr>
-            <h5 class="table-top-title mb-2"> LIST OF BILLINGS </h5>
           </div>
           <div class="col-md-12">
-            <div class="single-table">
-              <div class="table-responsive">
-                <table class="table table-bordered text-center">
-                  <thead>
-                    <tr class="bg-info">
-                      <th style="width: 15px;">#</th>
-                      <th class="text-center"> ACCOUNT CODE </th>
-                      <th class="text-center" style="width: 15%"> AMOUNT </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr ng-repeat="sub in data.StudentBillingSub">
-                      <td style="width: 15px;"> {{ $index + 1 }} </td>
-                      <td class="text-left">{{ sub.code }}</td>
-                      <td class="text-right">{{ sub.amount | number : 2 }}</td>
-                    </tr>
-                    <tr ng-if="data.StudentBillingSub == ''">
-                      <td class="text-center" colspan="4">No data available.</td>
-                    </tr>
-                    <tr ng-if="data.StudentBillingSub != ''">
-                      <th class="text-left" colspan="2">TOTAL</th>
-                      <td class="text-right">{{ data.StudentBilling.total | number : 2 }}</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div> 
-            </div>  
-          </div>
           <div class="col-md-12">
-            <div class="clearfix"></div><hr>
-          </div>
-          <div class="col-md-12">
-            <div class="pull-right">
-              <?php if (hasAccess('assessment billing/print', $currentUser)): ?> 
-                <button class="btn btn-info btn-min" ng-click="print(data.StudentBilling.id)"><i class="fa fa-print"></i> PRINT </button>
-              <?php endif ?>
-              <?php if (hasAccess('assessment billing/edit', $currentUser)): ?>
-                <a href="#/student-billing/edit/{{ data.StudentBilling.id }}" class="btn btn-primary btn-min"><i class="fa fa-edit"></i> EDIT </a>
-               <?php endif ?>
-              <?php if (hasAccess('assessment billing/delete', $currentUser)): ?> 
-                <button class="btn btn-danger btn-min" ng-click="remove(data.StudentBilling)"><i class="fa fa-trash"></i> DELETE </button>
-              <?php endif ?>
+            <div class="table-responsive">
+              <table class="table table-bordered table-striped table-hover">
+                <thead>
+                  <tr class="bg-info">
+                    <th style="width: 15px;"> YEAR & TERM </th>
+                    <th class="text-center"> TEMPLATE OF FEES </th>
+                    <th class="text-center"> ACADEMIC TERM</th>
+                    <th class="text-center"> ASSESS FEE </th>
+                    <th class="text-center"> ACTIONS </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="text-center uppercase"> {{ data.YearLevelTerm.description }} </td>
+                    <td class="text-center uppercase"> DEFAULT FEES ( UNDDERGRAD )</td>
+                    <td class="text-center uppercase">{{ data.AcademicTerm.school_year }} - {{ data.AcademicTerm.semester }}</td>
+                    <td class="text-left uppercase">{{ data.StudentRegistration.assess_fee | number : 2 }}</td>
+                    <td class="text-center">
+                      <div class="btn-group btn-group-xs">
+                        <?php if (hasAccess('print assessment/print form', $currentUser)): ?>
+                          <button ng-click="print(data.id)" class="btn btn-danger" title="PRINT ASSESSMENT"><i class="fa fa-print"></i></button>
+                        <?php endif ?> 
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>

@@ -170,7 +170,9 @@ app.controller('ClassSchedulesAddController', function($scope,$routeParams,Class
 
           });
 
-          window.location = '#/course-schedule/view/' + $scope.curriculum_id + '/' + $scope.course_schedule_id;
+          // window.location = '#/course-schedule/view/' + $scope.curriculum_id + '/' + $scope.course_schedule_id;
+
+          history.back();
 
         } else {
 
@@ -354,7 +356,9 @@ app.controller('ClassSchedulesEditController', function($scope, $routeParams, Cl
 
           });
 
-          window.location = '#/course-schedule/view/' + $scope.curriculum_id + '/' + $scope.course_schedule_id;
+          // window.location = '#/course-schedule/view/' + $scope.curriculum_id + '/' + $scope.course_schedule_id;
+
+          history.back();
 
         } else {
 

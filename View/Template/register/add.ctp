@@ -7,136 +7,260 @@
         <div class="clearfix"></div><hr>
         <form id="form">
           <div class="row">
-            <div class="col-md-4">
+
+            <div class="col-md-6">
+              <div class="form-group">
+                <label> ACADEMIC TERM<i class="required">*</i></label>
+                <select class="form-control" ng-model="data.Student.academic_term_id" ng-options="opt.id as opt.value for opt in academic_terms" data-validation-engine="validate[required]">
+                  <option value=""></option>
+                </select>
+              </div>
+            </div> 
+
+            <div class="col-md-6">
               <div class="form-group">
                 <label> SEARCH STUDENT </label><label style="font-size:10px;color:gray;" class="pull-right">Press Enter to search</label>
                 <input type="text" class="form-control search uppercase" placeholder="TYPE STUDENT HERE" ng-model="searchTxtStudent" ng-enter="searchStudent({ search: searchTxtStudent })">
               </div>
             </div>
 
-            <div class="col-md-4">
-              <div class="form-group">
-                <label> STUDENT CODE <i class="required">*</i></label>
-                <table class="table table-bordered">
-                  <tr>
-                    <td style="{{ data.StudentRegistration.student_no == undefined ? 'padding:15px':'padding:10.5px !important'}}" class="uppercase">{{ data.StudentRegistration.student_no }}</td>
-                    </td>
-                  </tr>  
-                </table>  
+            <div ng-show="showAll">
+              <div class="col-md-12">
+                <div class="clearfix"></div><hr>
+                <h3><b> {{ data.Student.student_no }} : {{ data.Student.full_name | uppercase }} </b></h3>
+                
+                <div class="row">
+                  <div class="col-lg-12">
+                    <h6> Campus : {{ data.College.Campus.name }} </h6>
+                  </div>
+                  <div class="col-lg-12">
+                    <h6> College : {{ data.College.name }} </h6>
+                  </div>
+                  <div class="col-lg-12">
+                    <h6> Program : {{ data.CollegeProgram.name }}</h6>
+                  </div>
+                  <div class="col-lg-12">
+                    <h6> Year Level : {{ data.Student.year_level }}</h6>
+                  </div>
+                </div>
               </div>
-            </div>
 
-            <div class="col-md-4">
-              <div class="form-group">
-                <label> STUDENT <i class="required">*</i></label>
-                <table class="table table-bordered">
-                  <tr>
-                    <td style="{{ data.StudentRegistration.student_name == undefined ? 'padding:15px':'padding:5px !important'}}" class="uppercase">{{ data.StudentRegistration.student_name }}</td>
-                    <td style="{{ data.StudentRegistration.student_name == undefined ? 'padding:15px':'padding:5px !important'}}" class="w30px" ng-hide="data.StudentRegistration.student_name == undefined">
-                      <button type="button" class="btn btn-xs btn-sm  btn-danger" ng-click="data.StudentRegistration.student_name = null; data.StudentRegistration.student_id = null; data.StudentRegistration.student_no = null;" ng-init="data.StudentRegistration.student_id = null"><i class="fa fa-times"></i></button>
-                    </td>
-                  </tr>  
-                </table>  
-              </div>
-            </div>
-
-            <div class="col-md-12" ng-show="data.Register.student_name != undefined">
-              <div class="clearfix"></div><hr>
-              <div class="header-title">VIEW STUDENT DETAILS</div>
-              <div class="clearfix"></div><hr>
-              <div class="table-responsive">
-                <table class="table table-striped">
-                  <tr>
-                    <th class="text-right" style="width:15%"> EMAIL : </th>
-                    <td class="italic">{{ data.Register.email }}</td>
-                  </tr>
-                  <tr>
-                    <th class="text-right"> COLLEGE : </th>
-                    <td class="italic">{{ data.Register.college }}</td>
-                  </tr>
-                  <tr>
-                    <th class="text-right"> COLLEGE PROGRAM : </th>
-                    <td class="italic">{{ data.Register.program }}</td>
-                  </tr>
-                  <tr>
-                    <th class="text-right"> YEAR LEVEL : </th>
-                    <td class="italic">{{ data.Register.year_level }}</td>
-                  </tr>
-                </table>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label> YEAR AND TERM<i class="required">*</i></label>
+                  <select selectize ng-change="getYearTerm(filter.year_term_id)" ng-model="filter.year_term_id" ng-options="opt.id as opt.value for opt in year_level_term" data-validation-engine="validate[required]">
+                    <option value=""></option>
+                  </select>
+                </div>
               </div> 
-            </div>
 
-            <div class="col-md-6" ng-show="data.Register.student_name != undefined">
-              <div class="form-group">
-                <label> YEAR TERM </label>
-                <select selectize ng-model="data.Register.academic_term_id" ng-options="opt.id as opt.value for opt in year_terms" data-validation-engine="validate[required]">
-                  <option value=""></option>
-                </select>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label> COURSE/SUBJECT <i class="required">*</i></label>
+                  <select selectize ng-model="filter.course_id" ng-options="opt.id as opt.value for opt in courses" data-validation-engine="validate[required]">
+                    <option value=""></option>
+                  </select>
+                </div>
+              </div> 
+
+              <div class="col-md-12">
+                
+              </div>
+
+
+              <div class="col-md-12" ng-show = "!check" style="{{ show_subject ? 'margin-bottom: 20px' : '' }}">
+                <div class="clearfix"></div><hr>
+                <h4 class="header-title">SUBJECTS AND SCHEDULES</h4>
+                <div class="single-table">
+                  <div class="table-responsive">
+                    <table class="table table-bordered text-center">
+                      <thead>
+                        <tr class="bg-info">
+                          <th style="width: 15px;">#</th>
+                          <th class="text-center"> Subject ID </th>
+                          <th class="text-center"> Subject </th>
+                          <th class="text-center" style="width: 30%"> Schedule <i>{Class}&nbsp;&nbsp;{Sched ID}&nbsp;&nbsp;{Slot}&nbsp;&nbsp;{Time and Room}&nbsp;&nbsp;{Faculty}</i> </th>
+                          <th style="width: 10%"> </th>
+                        </tr>
+                      </thead>
+                      <tbody ng-repeat="sub in data.YearLevelTerm">
+                        <tr>
+                          <td class="text-left" colspan="5">{{ sub.value }}</td>
+                        </tr>
+                        <tr ng-repeat="subject in sub.subjects">
+                          <td class="text-center">{{ $index + 1 }}</td>
+                          <td class="text-center">{{ subject.CurriculumCourse.id }}</td>
+                          <td class="text-left">{{ subject.CurriculumCourse.title }}</td>
+                          <td class="text-left">
+                            <select selectize ng-model="subject.CurriculumCourse.course_schedule_id" ng-options="opt.id as opt.sched for opt in subject.Schedule">
+                              <option value="">Select Schedule</option>
+                            </select>
+                          </td>
+                          <td>
+                            <button class="btn btn-info btn-info" ng-click="addSubject(subject.CurriculumCourse)"><i class="fa fa-plus"></i> ADD SUBJECT </button>
+                          </td>
+                        </tr>
+                      </tbody>
+                      <tr ng-if="data.YearLevelTerm == ''">
+                        <td class="text-center" colspan="5">No data available.</td>
+                      </tr>
+                    </table>
+                  </div> 
+                </div> 
+                <div class="clearfix"></div><hr>
+                <button class="btn btn-success btn-min" ng-click="showSubject()"><i class="fa fa-eye"></i> SHOW SUBJECTS </button>
+              </div>
+
+              <div class="col-md-12">
+                <div class="warning2" ng-show = "!regular && show_subject">
+                  <br>   
+                  <p><strong>Note for irregular students (undergrad)!</strong> If no subjects appear to your registration page, please contact your registrar for advising.</p>
+                </div> 
+              </div>
+
+            
+              <div class="col-md-12" ng-show = "check" style="{{ show_subject ? 'margin-bottom: 20px' : '' }}">
+                <h4 class="header-title">SUBJECTS AND SCHEDULES</h4>
+                <div class="clearfix"></div><hr>
+                <div class="single-table">
+                  <div class="table-responsive">
+                    <table class="table table-bordered text-center">
+                      <thead>
+                        <tr class="bg-info">
+                          <th style="width: 15px;">#</th>
+                          <th class="text-center"> Subject ID </th>
+                          <th class="text-center"> Subject </th>
+                          <th class="text-center" style="width: 30%"> Schedule <i>{Class}&nbsp;&nbsp;{Sched ID}&nbsp;&nbsp;{Slot}&nbsp;&nbsp;{Time and Room}&nbsp;&nbsp;{Faculty}</i> </th>
+                          <th style="width: 10%"> </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr ng-repeat="sub in data.YearLevelTerm">
+                          <td class="text-center">{{ $index + 1 }}</td>
+                          <td class="text-center">{{ sub.id }}</td>
+                          <td class="text-left">{{ sub.name }}</td>
+                          <td class="text-left">
+                            <select selectize ng-model="sub.course_schedule_id" ng-options="opt.id as opt.sched for opt in sub.schedule">
+                              <option value="">Select Schedule</option>
+                            </select>
+                          </td>
+                          <td>
+                            <button class="btn btn-info btn-info" ng-click="addSubject(sub)"><i class="fa fa-plus"></i> ADD SUBJECT </button>
+                          </td>
+                        </tr>
+                      </tbody>
+                      <tr ng-if="data.YearLevelTerm == ''">
+                        <td class="text-center" colspan="5">No data available.</td>
+                      </tr>
+                    </table>
+                  </div> 
+                </div> 
+                <div class="clearfix"></div><hr>
+                <button class="btn btn-success btn-min" ng-click="showSubject()"><i class="fa fa-eye"></i> SHOW SUBJECTS </button>
+              </div>
+
+              <div class="col-md-12" ng-show = "show_subject" style="margin-bottom: 20px">
+                <h4 class="header-title"> LIST OF SUBJECT(S) TO APPEAR IN THE CERTIFICATE OF REGISTRATION </h4>
+                <div class="clearfix"></div><hr>
+                <div class="single-table">
+                  <div class="table-responsive">
+                    <table class="table table-bordered text-center">
+                      <thead>
+                        <tr class="bg-info">
+                          <th style="width: 15px;">#</th>
+                          <th class="text-center"> Sched-ID </th>
+                          <th class="text-center"> Course Code </th>
+                          <th class="text-center"> Course Title </th>
+                          <th class="text-center"> Credit Units </th>
+                          <th class="text-center"> Lec Units </th>
+                          <th class="text-center"> Lab Units </th>
+                          <th class="text-center"> Class Name </th>
+                          <th class="text-center"> Schedule </th>
+                          <th class="text-center"> Faculty </th>
+                          <th class="text-center" style="width: 8%"> Actions </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr ng-repeat="sub in data.PreregistrationSubject">
+                          <td class="text-center">{{ $index + 1 }}</td>
+                          <td class="text-center">{{ sub.course_schedule_id }}</td>
+                          <td class="text-center">{{ sub.Course.code }}</td>
+                          <td class="text-left">{{ sub.Course.title_tmp }}</td>
+                          <td class="text-center">{{ sub.Course.credit_unit }}</td>
+                          <td class="text-center">{{ sub.Course.lecture_unit }}</td>
+                          <td class="text-center">{{ sub.Course.laboratory_unit }}</td>
+                          <td class="text-left">{{ sub.CourseSchedule.class_name }}</td>
+                          <td class="text-left">{{ sub.CourseSchedule.schedule }}</td>
+                          <td class="text-left">{{ sub.CourseSchedule.faculty }}</td>
+                          <td>
+                            <button class="btn btn-danger" ng-click="deleteSubject(sub)"><i class="fa fa-trash"></i> DELETE SUBJECT </button>
+                          </td>
+                        </tr>
+                        <tr ng-if="data.PreregistrationSubject == ''">
+                          <td class="text-center" colspan="12">No data available.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div> 
+                </div> 
+                <h6> <b>Totals:</b>&nbsp;&nbsp;Subject(s) : {{ ffsemcount }} &nbsp;&nbsp;Credit Units = {{ cunits_total }}&nbsp; Lecture Units = {{ lecunits_total }} &nbsp; Laboratory Units = {{ labunits_total }}</h6>
+              </div>
+
+              <div class="col-md-12" ng-show = "show_subject">
+                <div class="row">
+                  <div class="col-md-5">
+                    <h4 class="header-title"> ASSESSED FEE </h4>
+                    <div class="clearfix"></div><hr>
+                    <div class="single-table">
+                      <div class="table-responsive">
+                        <table class="table table-bordered text-center">
+                          <thead>
+                            <tr class="bg-info">
+                              <th style="width: 15px;">#</th>
+                              <th class="text-center"> ACCOUNT CODE</th>
+                              <th class="text-center" style="width: 15%"> AMOUNT </th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr ng-repeat="sub in data.StudentAssessment">
+                              <td class="text-center">{{ $index + 1 }}</td>
+                              <td class="text-left">{{ sub.code }}</td>
+                              <td class="text-right">{{ sub.fee_amount | number : 2 }}</td>
+                            </tr>
+                            <tr ng-if="data.StudentAssessment != ''">
+                              <th class="text-left" colspan="2">GRAND TOTAL</th>
+                              <th class="text-right">{{ data.Student.assess_fee | number : 2 }}</th>
+                            </tr>
+                            <tr ng-if="data.StudentAssessment == ''">
+                              <td class="text-center" colspan="3">No data available.</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div> 
+                    </div> 
+                    <div class="clearfix"></div><hr>
+                    <div class="row">
+                      <div class="col-md-12">
+                        <div class="pull-right">
+                          <button class="btn btn-primary btn-min" id = "save" ng-click="save();"><i class="fa fa-save"></i> SAVE REGISTRATION </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-7">
+                    <div class="row">
+                      <div class="col-lg-12">
+                        <h4 class="header-title"> Class Schedule (Graphical View) </h4>
+                        <div class="clearfix"></div><hr>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="col-md-6" ng-show="data.Register.student_name != undefined">
-              <div class="form-group">
-                <label> COURSE/SUBJECT <i class="required">*</i></label>
-                <select id="college" class="form-control" ng-model="data.Register.college_id" ng-options="opt.id as opt.value for opt in colleges" data-validation-engine="validate[required]">
-                  <option value=""></option>
-                </select>
-              </div>
-            </div>
-
-            <div class="col-md-6" ng-show="data.Register.student_name != undefined">
-              <div class="form-group">
-                <label> COURSE SCHEDULE <i class="required">*</i></label>
-                <select class="form-control" ng-model="data.Register.schedule_id" ng-options="opt.id as opt.value for opt in class_schedules" data-validation-engine="validate[required]">
-                  <option value=""></option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <div class="clearfix"></div><hr>
-          <div ng-show="data.Register.student_name != undefined">
-            <div class="col-md-12">
-              <div>
-                <button class="btn btn-primary btn-min" id="show" ng-click="showSubject();"><i class="fa fa-save"></i> SHOW SUBJECT </button>
-              </div>
-            </div>
           </div>
         </form>
-
-        <div class="clearfix"></div><hr>
-        <div class="single-table mb-5" id="table">
-          <div class="table-responsive">
-            <table class="table table-bordered text-center">
-              <thead>
-                <tr class="bg-info">
-                  <th class="w10px">NO.</th>
-                  <th>COURSE CODE</th>
-                  <th>COURSE TITLE</th>
-                  <th>CREDIT UNITS</th>
-                  <th>CLASS NAME</th>
-                  <th>FACULTY</th>
-                  <th>ACTIONS</th>
-              </thead>
-              <tbody>
-                <tr ng-repeat="data in course">
-                  <td class="text-center">{{ $index + 1 }}</td>
-                  <td class="text-center">{{ data.code }}</td>
-                  <td class="text-left uppercase">{{ data.course }}</td>
-                  <td class="text-left uppercase">{{ data.unit }}</td>
-                  <td class="text-center">{{ data.class }}</td>
-                  <td class="text-center">{{ data.faculty }}</td>
-                  <td>
-                    <a href="javascript:void(0)" ng-click="" class="btn btn-primary" title="DELETE"><i class="fa fa-plus"></i></a>
-                  </td>
-                <tr ng-show="course == null || course == ''">
-                  <td colspan="9">No available data</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
         <div class="clearfix"></div><hr>
         <div class="row">
           <div class="col-md-12">
@@ -228,25 +352,15 @@
 </div>
 
 <?php endif ?>
-<script>
-$('#form').validationEngine('attach');
-
-const showTableButton = document.getElementById('show');
-const tableContainer = document.getElementById('table');
-
-// Add a click event listener to the button
-showTableButton.addEventListener('click', function() {
-    // Toggle the display of the table container
-    if (tableContainer.style.display === 'none') {
-        tableContainer.style.display = 'block';
-    } else {
-        tableContainer.style.display = 'none';
-    }
-});
-
-</script>
-<style>
-  #table {
-    display: none;
+<style type="text/css">
+  .warning2 {
+    margin-bottom: 15px;
+    padding: 4px 12px;
+    background-color: #ffffcc;
+    border-left: 6px solid #ffeb3b;
   }
 </style>
+<?php echo $this->element('modals/loading/loading-modal') ?>
+<?php echo $this->element('modals/loading/loading-modal-success') ?>
+<?php echo $this->element('modals/loading/loading-modal-danger') ?>
+<?php echo $this->element('modals/loading/loading-modal-warning') ?>

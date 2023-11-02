@@ -10,13 +10,20 @@ class StudentBillingsController extends AppController {
 
   public $uses = array(
 
+    'StudentAssessment',
+
+    'StudentRegistration',
+
     'StudentBilling',
 
     'ChartOfAccount',
 
     'StudentBillingSub',
 
+    'Payment',
+
     'UserLog'
+
 
   );
   
@@ -78,15 +85,15 @@ class StudentBillingsController extends AppController {
 
         $types[] = array(
 
-         'id'           => $datas['StudentBilling']['id'],
+         'id'           => $datas['StudentAssessment']['id'],
 
-         'code'         => $datas['StudentBilling']['code'],
+         'student_id'   => $datas['Student']['id'],
+
+         'acad_id'   => $datas['Student']['academic_term_id'],
 
          'student_no'   => $datas['Student']['student_no'],
 
-         'student_name' => $datas[0]['full_name'],
-
-         'date' => fdate($datas['StudentBilling']['date']),
+         'student_name' => $datas[0]['full_name']
 
        );
 
@@ -118,19 +125,11 @@ class StudentBillingsController extends AppController {
  
   public function view($id = null){
 
-    $data = $this->StudentBilling->find('first', array(
+    $acad = $this->request->query['acad'];
+
+    $data = $this->StudentRegistration->find('first', array(
 
       'contain' => array(
-        
-        'StudentBillingSub' => array(
-
-          'conditions' => array(
-
-            'StudentBillingSub.visible' => true
-
-          ),
-
-        ),
 
         'Student' => array(
 
@@ -138,50 +137,51 @@ class StudentBillingsController extends AppController {
 
             'Student.visible' => true
 
-          )
+          ),
 
-        )
-            
+          'CollegeProgram'
+
+        ),
+
+        'AcademicTerm',
+
+
+        'YearLevelTerm'
+
       ),
 
       'conditions' => array(
 
-        'StudentBilling.visible' => true ,
+        'StudentRegistration.visible' => true,
 
-        'StudentBilling.id'      => $id,
+        'StudentRegistration.student_id'      => $id,
+
+        'StudentRegistration.academic_term_id'      => $acad,
 
       )
 
     ));
 
-
-    // if(!empty($data['StudentBillingSub'])){
-
-    //   foreach ($data['StudentBillingSub'] as $key => $value) {
-
-    //     $data['StudentBillingSub'][$key]['active_view'] = $value['active'] ? 'True' : 'False';
-
-    //   }
-
-    // }
+    // var_dump($data);
 
     $response = array(
 
       'ok'   => true,
 
-      'data' => $data,
+      'data' => $data
+
 
     );
       
-		$this->set(array(
+    $this->set(array(
 
-			'response'   => $response,
+      'response'   => $response,
 
-			'_serialize' => 'response'
+      '_serialize' => 'response'
 
-		));
+    ));
 
-	}
+  }
 
   public function add() {
 

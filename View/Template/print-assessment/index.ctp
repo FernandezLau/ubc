@@ -47,9 +47,6 @@
                       <?php if (hasAccess('payment management/view', $currentUser)): ?>
                         <a href="#/print-assessment/view/{{ data.id }}" class="btn btn-success" title="VIEW"><i class="fa fa-eye"></i></a>
                       <?php endif ?> 
-                      <?php if (hasAccess('print assessment/print form', $currentUser)): ?>
-                        <button ng-click="printAssessment(data.id)" class="btn btn-danger" title="PRINT ASSESSMENT"><i class="fa fa-print"></i></button>
-                      <?php endif ?> 
                     </div>
                   </td> 
                 </tr>
