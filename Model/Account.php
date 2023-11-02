@@ -6,6 +6,16 @@ class Account extends AppModel {
 
 	public $actsAs = array('Containable');
 
+  public $hasMany = array(
+
+    'AccountFee' => array(
+
+      'foreignKey' => 'account_id'
+
+    ),
+
+  );
+
   public function getAllAccount($conditions=array()){
 
     $search = @$conditions['search'];

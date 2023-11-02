@@ -8,6 +8,14 @@ app.config(function($routeProvider) {
 
     controller: 'StudentLedgerController',
 
+  })
+
+  .when('/student-ledger/view/:id', {
+
+    templateUrl: tmp + 'student_ledger__view',
+
+    controller: 'StudentLedgerViewController',
+
   });
 
 });

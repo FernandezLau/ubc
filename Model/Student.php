@@ -89,6 +89,12 @@ class Student extends AppModel {
 
     ),
 
+    'Payment' => array(
+
+      'foreignKey' => 'student_id'
+
+    ),
+
   );
 
   public $virtualFields = array(

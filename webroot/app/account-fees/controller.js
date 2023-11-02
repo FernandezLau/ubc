@@ -109,11 +109,11 @@ app.controller('AccountFeeController', function($scope, AccountFee) {
     if ($scope.conditionsPrint !== '') {
     
 
-      printTable(base + 'print/AccountFee?print=1' + $scope.conditionsPrint);
+      printTable(base + 'print/account_fee?print=1' + $scope.conditionsPrint);
 
     }else{
 
-      printTable(base + 'print/AccountFee?print=1');
+      printTable(base + 'print/account_fee?print=1');
 
     }
 

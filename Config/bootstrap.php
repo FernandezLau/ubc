@@ -592,6 +592,8 @@ function convert_decimal($num){
     $rettxt .= " and ".$decnum."/100"; 
 
   }
+
+  
   return $rettxt; 
 
 }

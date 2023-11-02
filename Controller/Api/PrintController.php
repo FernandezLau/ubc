@@ -68,7 +68,9 @@ class PrintController extends AppController {
 
     'AccountCategory',
 
-    'AccountSet'
+    'AccountSet',
+
+    'AccountFee'
 
   );
 
@@ -1129,6 +1131,211 @@ class PrintController extends AppController {
           strtoupper($tmp['short_name']),
 
           $status,
+
+        ));
+
+      }
+
+    }else{
+
+      $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+    }
+
+    $pdf->output();
+    exit();
+  
+  }
+
+  public function account_fee (){
+
+    $conditions = array();
+
+    $conditions['search'] = '';
+
+    if(isset($this->request->query['search'])){
+
+      $search = $this->request->query['search'];
+
+      $search = strtolower($search);
+
+      $conditions['search'] = $search;
+
+    }
+
+    $tmpData = $this->AccountFee->query($this->AccountFee->getAllAccountFee($conditions));
+
+    $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,10,5);
+    $pdf->SetFooter(true);
+    $pdf->footerSystem = true;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "legal", 0);
+    $pdf->Image($this->serverUrl() .'/assets/img/bu-logo.png',65,10,25,25);
+    $pdf->SetFont("Times", 'B', 12);
+    $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->SetFont("Times", '', 12);
+    $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('telephone'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('website').' Email: '.$this->Global->Settings('email'),0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 12);
+    $pdf->Cell(0,5,'Account Fee Management',0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->SetFillColor(217,237,247);
+    $pdf->Cell(15,5,'No.',1,0,'C',1);
+    $pdf->Cell(135,5,'Account Code',1,0,'C',1);
+    $pdf->Cell(65,5,'Amount',1,0,'C',1);
+    $pdf->Cell(65,5,'Effective Date',1,0,'C',1);
+    $pdf->Cell(65,5,'Active?',1,0,'C',1);
+    $pdf->Ln();
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetWidths(array(15,135,65,65,65));
+    $pdf->SetAligns(array('C','C','C','C','C'));
+
+    if(!empty($tmpData)){
+
+      foreach ($tmpData as $key => $data){
+
+        $tmp = $data['AccountFee'];
+
+        if($tmp['active']){
+
+          $status  = 'True';
+
+        }else{
+
+          $status  = 'False';
+
+        }
+
+        $pdf->RowLegal(array(
+
+          $key + 1,
+
+          $data[0]['code'],
+
+          strtoupper($tmp['amount']),
+
+          date('M d, Y', strtotime($tmp['date'])),
+
+          $status,
+
+        ));
+
+      }
+
+    }else{
+
+      $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+    }
+
+    $pdf->output();
+    exit();
+  
+  }
+
+  public function table_of_fees(){
+
+    $conditions = array();
+
+    $conditions['search'] = '';
+
+    if(isset($this->request->query['search'])){
+
+      $search = $this->request->query['search'];
+
+      $search = strtolower($search);
+
+      $conditions['search'] = $search;
+
+    }
+
+    $tmpData = $this->TableOfFee->query($this->TableOfFee->getAllTableOfFee($conditions));
+
+    $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,10,5);
+    $pdf->SetFooter(true);
+    $pdf->footerSystem = true;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("L", "legal", 0);
+    $pdf->Image($this->serverUrl() .'/assets/img/bu-logo.png',85,10,25,25);
+    $pdf->SetFont("Times", 'B', 12);
+    $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->SetFont("Times", '', 12);
+    $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('telephone'),0,0,'C');
+    $pdf->Ln(5);
+    $pdf->Cell(0,5,$this->Global->Settings('website').' Email: '.$this->Global->Settings('email'),0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 12);
+    $pdf->Cell(0,5,'Table of Fees',0,0,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->SetFillColor(217,237,247);
+    $pdf->Cell(15,5,'No.',1,0,'C',1);
+    $pdf->Cell(40,5,'Code',1,0,'C',1);
+    $pdf->Cell(55,5,'Description',1,0,'C',1);
+    $pdf->Cell(50,5,'Year Level',1,0,'C',1);
+    $pdf->Cell(40,5,'Academic Term',1,0,'C',1);
+    $pdf->Cell(55,5,'Remarks',1,0,'C',1);
+    $pdf->Cell(60,5,'Department Program',1,0,'C',1);
+    $pdf->Cell(30,5,'Active ?',1,0,'C',1);
+    $pdf->Ln();
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->SetWidths(array(15,40,55,50,40,55,60,30));
+    $pdf->SetAligns(array('C','C','L','C','L','L','L','C'));
+
+    if(!empty($tmpData)){
+
+      foreach ($tmpData as $key => $data){
+
+        $tmp = $data['TableOfFee'];
+
+        if($tmp['active']){
+
+          $active  = 'True';
+
+        }else{
+
+          $active  = 'False';
+
+        }
+
+        $pdf->RowLegal(array(
+
+          $key + 1,
+
+          $tmp['code'],
+
+          $tmp['description'],
+
+          $tmp['year_level'],
+
+          $data['AcademicTerm']['academic_term'],
+
+          $tmp['remarks'],
+
+          $data['CollegeDepartmentProgram']['department_program'],
+
+          $active,
 
         ));
 
@@ -5329,6 +5536,74 @@ class PrintController extends AppController {
     
     }
 
+    public function gwa_ranking(){
+
+      require("wordwrap.php");
+      $pdf = new ConductPDF();
+      $pdf->SetMargins(5,5,5);
+      $pdf->SetFooter(false);
+      $pdf->footerSystem = false;
+      $pdf->AliasNbPages();
+      $pdf->AddPage("L", "Legal", 0);
+
+      $pdf->SetFont("Arial", 'B', 15);
+      $pdf->Cell(0,5,'{Course code} :: {Course name}',0,0,'L');
+
+      $pdf->Ln(15);
+      $pdf->SetFont("Arial", 'B', 10);
+      $pdf->SetFillColor(217,237,247);
+      $pdf->Cell(45,20,'Student No.',1,0,'C');
+      $y = $pdf->getY();
+      $pdf->Cell(55,20,"Fullname",1,0,'C');
+      $pdf->MultiCell(50,6.65,"Field Study 1 - Observation of Teaching Learning in Actual School  Environment",'LTR','C',0);
+      $pdf->setY($y);
+      $pdf->Cell(150,20,'',1,0,'C');
+      $pdf->MultiCell(50,6.65,"Field Study 2 - Observation of Teaching Learning in Actual School  Environment",'LTR','C',0);
+      $pdf->setY($y);
+      $pdf->Cell(200,20,'',0,0,'C');
+      $pdf->Cell(50,20,'Foreign Language',1,0,'C');
+      $pdf->Cell(50,20,'Learning Integration',1,0,'C');
+      $pdf->Cell(45,20,'GWA',1,0,'C');
+      $pdf->Ln();
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->SetWidths(array(45,55,50,50,50,50,45));
+      $pdf->SetAligns(array('C','C','C','C','C','C','C'));
+
+      if(!empty($tmpData)){
+
+        foreach ($tmpData as $key => $data){
+
+          $pdf->RowLegal(array(
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            '',
+
+            ''
+
+          ));
+
+        }
+
+      }else{
+
+        $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+      }
+
+      $pdf->output();
+      exit();
+    
+    }
+
   // End Registration Reports
 
 
@@ -5596,6 +5871,274 @@ class PrintController extends AppController {
     }
 
   // End Accounting
+
+
+  // Cashiering
+
+    public function html_receipt($id = null){
+
+      $tmpData = $this->Student->find('first', array(
+
+        'conditions' => array(
+
+            'Student.id' => $id,
+
+            'Student.visible' => true
+
+        ),
+
+        'contain' => array(
+
+          'Payment' => array(
+
+              'conditions' => array(
+
+                  'Payment.visible' => true,
+
+                  'Payment.active' => true
+
+              ),
+
+              'PaymentDetail' => array(
+
+                'conditions' => array(
+
+                  'PaymentDetail.visible' => true
+
+                ),
+
+                'Account' => array(
+
+                  'conditions' => array(
+
+                    'Account.visible' => true
+
+                  ),
+
+                  'AccountFee' => array(
+
+                    'conditions' =>array(
+
+                      'AccountFee.visible' => true
+
+                    )
+
+                  )
+
+                )
+
+              )
+          ),
+
+        )
+
+      ));
+
+      // debug($tmpData);
+
+      $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+      require("wordwrap.php");
+      $pdf = new ConductPDF();
+      $pdf->SetMargins(25,10,5);
+      $pdf->SetFooter(true);
+      $pdf->footerSystem = true;
+      $pdf->AliasNbPages();
+      $pdf->AddPage("P", "legal", 0);
+      $pdf->SetFont("Arial", '', 10);
+      $pdf->Cell(0,5,$tmpData['Payment'][0]['primary_refno'],0,0,'L');
+      $pdf->Ln(5);
+      $pdf->Cell(110,5,$tmpData['Payment'][0]['transaction_date'],0,0,'R');
+      $pdf->Ln(5);
+      $pdf->Cell(10,5,'',0,0,'C');
+      $pdf->Cell(100,5,'Bicol University',0,0,'L');
+      $pdf->Ln(5);
+      $pdf->Cell(10,5,'',0,0,'C');
+      $pdf->Cell(100,5,$tmpData['Student']['last_name']. ', '.$tmpData['Student']['first_name']. ' '.$tmpData['Student']['middle_name'] .' ( '.$tmpData['Student']['student_no'].' )',0,0,'L');
+      
+      $pdf->Ln(15);
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->SetFillColor(217,237,247);
+      $pdf->Ln();
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->SetWidths(array(40,40,30));
+      $pdf->SetAligns(array('C','C','C'));
+
+      $total = 0.0;
+
+      if(!empty($tmpData['Payment'][0]['PaymentDetail'])){
+
+        foreach ($tmpData['Payment'][0]['PaymentDetail'] as $key => $data){
+
+          $total+=$data['Account']['AccountFee'][0]['amount'];
+
+          $pdf->Ln(-5);
+
+          $pdf->RowLegalNoBorder(array(
+
+            strtoupper($data['Account']['name']),
+
+            strtoupper($data['Account']['code']),
+
+            $data['Account']['AccountFee'][0]['amount']
+
+          ));
+
+        }
+
+      }else{
+
+        $pdf->Cell(110,5,'No data available.',0,1,'C');
+
+      }
+      $pdf->Ln(5);
+      $pdf->Cell(100,5,fnumber($total,2),0,0,'R');
+      $pdf->Ln(5);
+      $text = $total > 0 ? strtoupper(convert_decimal($total)) : 'ZERO PESOS ONLY';
+
+      $pdf->Cell(95,5,$pdf->Write(5,$text),0,0, 'L');
+
+      $pdf->Ln(25);
+      $pdf->Cell(110,5,$full_name,0,0,'C');
+
+      $pdf->output();
+      exit();
+    
+    }
+
+    public function print_payment($id = null){
+
+      $tmpData = $this->Student->find('first', array(
+
+        'conditions' => array(
+
+            'Student.id' => $id,
+
+            'Student.visible' => true
+
+        ),
+
+        'contain' => array(
+
+          'Payment' => array(
+
+              'conditions' => array(
+
+                  'Payment.visible' => true,
+
+                  'Payment.active' => true
+
+              ),
+
+              'PaymentDetail' => array(
+
+                'conditions' => array(
+
+                  'PaymentDetail.visible' => true
+
+                ),
+
+                'Account' => array(
+
+                  'conditions' => array(
+
+                    'Account.visible' => true
+
+                  ),
+
+                  'AccountFee' => array(
+
+                    'conditions' =>array(
+
+                      'AccountFee.visible' => true
+
+                    )
+
+                  )
+
+                )
+
+              )
+          ),
+
+        )
+
+      ));
+
+      // debug($tmpData);
+
+      $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+
+      require("wordwrap.php");
+      $pdf = new ConductPDF();
+      $pdf->SetMargins(5,10,5);
+      $pdf->SetFooter(true);
+      $pdf->footerSystem = true;
+      $pdf->AliasNbPages();
+      $pdf->AddPage("P",array(110,190), 0);
+      $pdf->SetFont("Arial", '', 10);
+      $pdf->Cell(0,5,$tmpData['Payment'][0]['primary_refno'],0,0,'L');
+      $pdf->Ln(5);
+      $pdf->Cell(100,5,$tmpData['Payment'][0]['transaction_date'],0,0,'R');
+      $pdf->Ln(5);
+      $pdf->Cell(10,5,'',0,0,'C');
+      $pdf->Cell(90,5,'Bicol University',0,0,'L');
+      $pdf->Ln(5);
+      $pdf->Cell(10,5,'',0,0,'C');
+      $pdf->Cell(90,5,$tmpData['Student']['last_name']. ', '.$tmpData['Student']['first_name']. ' '.$tmpData['Student']['middle_name'] .' ( '.$tmpData['Student']['student_no'].' )',0,0,'L');
+      
+      $pdf->Ln(15);
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->SetFillColor(217,237,247);
+      $pdf->Ln();
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->SetWidths(array(40,35,35));
+      $pdf->SetAligns(array('C','C','C'));
+
+      $total = 0.0;
+
+      if(!empty($tmpData['Payment'][0]['PaymentDetail'])){
+
+        foreach ($tmpData['Payment'][0]['PaymentDetail'] as $key => $data){
+
+          $total+=$data['Account']['AccountFee'][0]['amount'];
+
+          $pdf->Ln(-5);
+
+          $pdf->RowLegalNoBorder(array(
+
+            strtoupper($data['Account']['name']),
+
+            strtoupper($data['Account']['code']),
+
+            $data['Account']['AccountFee'][0]['amount']
+
+          ));
+
+        }
+
+      }else{
+
+        $pdf->Cell(100,5,'No data available.',0,1,'C');
+
+      }
+      $pdf->Ln(5);
+      $pdf->Cell(100,5,fnumber($total,2),0,0,'R');
+      $pdf->Ln(5);
+      $text = $total > 0 ? strtoupper(convert_decimal($total)) : 'ZERO PESOS ONLY';
+
+      $pdf->Cell(95,5,$pdf->Write(5,$text),0,0, 'L');
+
+      $pdf->Ln(25);
+      $pdf->Cell(100,5,$full_name,0,0,'C');
+
+      $pdf->output();
+      exit();
+    
+    }
+
+
+  // End Cashiering
 
   public function college_department(){
 
@@ -6116,7 +6659,7 @@ class PrintController extends AppController {
 
       foreach ($tmpData as $key => $data){
 
-      	$timestring1 = $data['ClassSchedule']['start_time'];
+        $timestring1 = $data['ClassSchedule']['start_time'];
 
         $count1 = strlen($timestring1);
 
@@ -6170,15 +6713,15 @@ class PrintController extends AppController {
 
           $data['ClassEvent']['class_event'],
 
-					$data[0]['day'],
+          $data[0]['day'],
 
-					$d1,
+          $d1,
 
-					$d2,
+          $d2,
 
-					$data['Building']['code'].' - '.$data['Building']['name'],
+          $data['Building']['code'].' - '.$data['Building']['name'],
 
-					$data['Room']['code'],
+          $data['Room']['code'],
 
         ));
 
@@ -6288,7 +6831,7 @@ class PrintController extends AppController {
 
       foreach ($tmpData as $key => $data){
 
-      	$timestring1 = $data['ClassSchedule']['start_time'];
+        $timestring1 = $data['ClassSchedule']['start_time'];
 
         $count1 = strlen($timestring1);
 
@@ -6340,13 +6883,13 @@ class PrintController extends AppController {
 
           $data['ClassEvent']['class_event'],
 
-					$data[0]['day'],
+          $data[0]['day'],
 
-					$d1,
+          $d1,
 
-					$d2,
+          $d2,
 
-					$data[0]['full_name'],
+          $data[0]['full_name'],
 
         ));
 
@@ -6610,114 +7153,7 @@ class PrintController extends AppController {
     exit();
   
   }
-
-  public function table_of_fees(){
-
-    $conditions = array();
-
-    $conditions['search'] = '';
-
-    if(isset($this->request->query['search'])){
-
-      $search = $this->request->query['search'];
-
-      $search = strtolower($search);
-
-      $conditions['search'] = $search;
-
-    }
-
-    $tmpData = $this->TableOfFee->query($this->TableOfFee->getAllTableOfFee($conditions));
-
-    $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
-
-    require("wordwrap.php");
-    $pdf = new ConductPDF();
-    $pdf->SetMargins(5,10,5);
-    $pdf->SetFooter(true);
-    $pdf->footerSystem = true;
-    $pdf->AliasNbPages();
-    $pdf->AddPage("L", "legal", 0);
-    $pdf->Image($this->serverUrl() .'/assets/img/bu-logo.png',85,10,25,25);
-    $pdf->SetFont("Times", 'B', 12);
-    $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
-    $pdf->Ln(5);
-    $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
-    $pdf->Ln(5);
-    $pdf->SetFont("Times", '', 12);
-    $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
-    $pdf->Ln(5);
-    $pdf->Cell(0,5,$this->Global->Settings('telephone'),0,0,'C');
-    $pdf->Ln(5);
-    $pdf->Cell(0,5,$this->Global->Settings('website').' Email: '.$this->Global->Settings('email'),0,0,'C');
-    $pdf->Ln(10);
-    $pdf->SetFont("Arial", 'B', 12);
-    $pdf->Cell(0,5,'Table of Fees',0,0,'C');
-    $pdf->Ln(10);
-    $pdf->SetFont("Arial", 'B', 8);
-    $pdf->SetFillColor(217,237,247);
-    $pdf->Cell(15,5,'No.',1,0,'C',1);
-    $pdf->Cell(40,5,'Code',1,0,'C',1);
-    $pdf->Cell(55,5,'Description',1,0,'C',1);
-    $pdf->Cell(50,5,'Year Level',1,0,'C',1);
-    $pdf->Cell(40,5,'Academic Term',1,0,'C',1);
-    $pdf->Cell(55,5,'Remarks',1,0,'C',1);
-    $pdf->Cell(60,5,'Department Program',1,0,'C',1);
-    $pdf->Cell(30,5,'Active ?',1,0,'C',1);
-    $pdf->Ln();
-    $pdf->SetFont("Arial", '', 8);
-    $pdf->SetWidths(array(15,40,55,50,40,55,60,30));
-    $pdf->SetAligns(array('C','C','L','C','L','L','L','C'));
-
-    if(!empty($tmpData)){
-
-      foreach ($tmpData as $key => $data){
-
-        $tmp = $data['TableOfFee'];
-
-        if($tmp['active']){
-
-          $active  = 'True';
-
-        }else{
-
-          $active  = 'False';
-
-        }
-
-        $pdf->RowLegal(array(
-
-          $key + 1,
-
-          $tmp['code'],
-
-          $tmp['description'],
-
-          $tmp['year_level'],
-
-          $data['AcademicTerm']['academic_term'],
-
-          $tmp['remarks'],
-
-          $data['CollegeDepartmentProgram']['department_program'],
-
-          $active,
-
-        ));
-
-      }
-
-    }else{
-
-      $pdf->Cell(345,5,'No data available.',1,1,'C');
-
-    }
-
-    $pdf->output();
-    exit();
   
-  }
-
   public function table_of_fees_view($id = null){
 
     $data = $this->TableOfFee->find('first', array(
@@ -6866,97 +7302,97 @@ class PrintController extends AppController {
 
     $data = $this->Curriculum->find('first', array(
 
-    	'contain' => array(
+      'contain' => array(
 
-    		'CurriculumCourse' => array(
+        'CurriculumCourse' => array(
 
-    			'CurriculumCoursePrerequisite' => array(
+          'CurriculumCoursePrerequisite' => array(
 
-	    			'Course' => array(
+            'Course' => array(
 
-	    				'conditions' => array(
+              'conditions' => array(
 
-	    					'Course.visible' => true
+                'Course.visible' => true
 
-	    				),
+              ),
 
-	    			),
+            ),
 
-    				'conditions' => array(
+            'conditions' => array(
 
-    					'CurriculumCoursePrerequisite.visible' => true,
+              'CurriculumCoursePrerequisite.visible' => true,
 
-    					'CurriculumCoursePrerequisite.active' => true,
+              'CurriculumCoursePrerequisite.active' => true,
 
-    				),
+            ),
 
-    			),
+          ),
 
-    			'CurriculumCourseCorequisite' => array(
+          'CurriculumCourseCorequisite' => array(
 
-	    			'Course' => array(
+            'Course' => array(
 
-	    				'conditions' => array(
+              'conditions' => array(
 
-	    					'Course.visible' => true
+                'Course.visible' => true
 
-	    				),
+              ),
 
-	    			),
+            ),
 
-    				'conditions' => array(
+            'conditions' => array(
 
-    					'CurriculumCourseCorequisite.visible' => true,
+              'CurriculumCourseCorequisite.visible' => true,
 
-    					'CurriculumCourseCorequisite.active' => true,
+              'CurriculumCourseCorequisite.active' => true,
 
-    				),
+            ),
 
-    			),
+          ),
 
-    			'CurriculumCourseEquivalency' => array(
+          'CurriculumCourseEquivalency' => array(
 
-	    			'Course' => array(
+            'Course' => array(
 
-	    				'conditions' => array(
+              'conditions' => array(
 
-	    					'Course.visible' => true
+                'Course.visible' => true
 
-	    				),
+              ),
 
-	    			),
+            ),
 
-    				'conditions' => array(
+            'conditions' => array(
 
-    					'CurriculumCourseEquivalency.visible' => true,
+              'CurriculumCourseEquivalency.visible' => true,
 
-    					'CurriculumCourseEquivalency.active' => true,
+              'CurriculumCourseEquivalency.active' => true,
 
-    				),
+            ),
 
-    			),
+          ),
 
-    			'Course' => array(
+          'Course' => array(
 
-    				'conditions' => array(
+            'conditions' => array(
 
-    					'Course.visible' => true
+              'Course.visible' => true
 
-    				),
+            ),
 
-    			),
+          ),
 
-    			'conditions' => array(
+          'conditions' => array(
 
-    				'CurriculumCourse.active' => true,
+            'CurriculumCourse.active' => true,
 
-    				'CurriculumCourse.visible' => true
+            'CurriculumCourse.visible' => true
 
-    			),
+          ),
 
-    		),
+        ),
 
-    	),
+      ),
       
       'conditions' => array(
 
@@ -6977,10 +7413,10 @@ class PrintController extends AppController {
     $year_term = $this->YearLevelTerm->find('all', array(
 
       'conditions' => array(
-					
-				'YearLevelTerm.visible' => true,
+          
+        'YearLevelTerm.visible' => true,
 
-				'YearLevelTerm.educational_level' => $data['Curriculum']['educational_level']
+        'YearLevelTerm.educational_level' => $data['Curriculum']['educational_level']
 
       ),
 
@@ -7034,83 +7470,83 @@ class PrintController extends AppController {
 
     if(!empty($year_term)){
 
-    	foreach ($year_term as $key => $value) {
+      foreach ($year_term as $key => $value) {
 
-    		$pdf->SetFont("Times", 'BU', 10);
-		    $pdf->Cell(0,5,$value['YearLevelTerm']['description'],0,0,'L');
-		    $pdf->Ln(5);
+        $pdf->SetFont("Times", 'BU', 10);
+        $pdf->Cell(0,5,$value['YearLevelTerm']['description'],0,0,'L');
+        $pdf->Ln(5);
 
-		    if(!empty($data['CurriculumCourse'])){
+        if(!empty($data['CurriculumCourse'])){
 
-		    	foreach ($data['CurriculumCourse'] as $keys => $values) {
+          foreach ($data['CurriculumCourse'] as $keys => $values) {
 
-		    		if($value['YearLevelTerm']['id'] == $values['year_term_id']){
+            if($value['YearLevelTerm']['id'] == $values['year_term_id']){
 
-			    		$pdf->SetFont("Times", '', 10);
-					    $pdf->CellFitScale(40,5,$values['Course']['code'],0,0,'L');
-					    $pdf->CellFitScale(80,5,$values['Course']['title'],0,0,'L');
-					    $pdf->CellFitScale(15,5,$values['Course']['laboratory_hours'] > 0 ? fnumber($values['Course']['laboratory_hours'],2) : '0.00',0,0,'C');
-					    $pdf->CellFitScale(15,5,$values['Course']['lecture_hours'] > 0 ? fnumber($values['Course']['lecture_hours'],2) : '0.00',0,0,'C');
-					    $pdf->CellFitScale(15,5,$values['Course']['laboratory_unit'] > 0 ? fnumber($values['Course']['laboratory_unit'],2) : '0.00',0,0,'C');
-					    $pdf->CellFitScale(15,5,$values['Course']['lecture_unit'] > 0 ? fnumber($values['Course']['lecture_unit'],2) : '0.00',0,0,'C');
-					    $pdf->CellFitScale(15,5,$values['Course']['credit_unit'] > 0 ? fnumber($values['Course']['credit_unit'],2) : '0.00',0,0,'C');
+              $pdf->SetFont("Times", '', 10);
+              $pdf->CellFitScale(40,5,$values['Course']['code'],0,0,'L');
+              $pdf->CellFitScale(80,5,$values['Course']['title'],0,0,'L');
+              $pdf->CellFitScale(15,5,$values['Course']['laboratory_hours'] > 0 ? fnumber($values['Course']['laboratory_hours'],2) : '0.00',0,0,'C');
+              $pdf->CellFitScale(15,5,$values['Course']['lecture_hours'] > 0 ? fnumber($values['Course']['lecture_hours'],2) : '0.00',0,0,'C');
+              $pdf->CellFitScale(15,5,$values['Course']['laboratory_unit'] > 0 ? fnumber($values['Course']['laboratory_unit'],2) : '0.00',0,0,'C');
+              $pdf->CellFitScale(15,5,$values['Course']['lecture_unit'] > 0 ? fnumber($values['Course']['lecture_unit'],2) : '0.00',0,0,'C');
+              $pdf->CellFitScale(15,5,$values['Course']['credit_unit'] > 0 ? fnumber($values['Course']['credit_unit'],2) : '0.00',0,0,'C');
 
-					    $prerequisite = ' ';
+              $prerequisite = ' ';
 
-					    if(!empty($values['CurriculumCoursePrerequisite'])){
+              if(!empty($values['CurriculumCoursePrerequisite'])){
 
-					    	foreach ($values['CurriculumCoursePrerequisite'] as $k => $pre) {
-					    		
-					    		$prerequisite .= $pre['Course']['code'] . ',';
+                foreach ($values['CurriculumCoursePrerequisite'] as $k => $pre) {
+                  
+                  $prerequisite .= $pre['Course']['code'] . ',';
 
-					    	}
+                }
 
-					    	$prerequisite = trim($prerequisite, ',');
+                $prerequisite = trim($prerequisite, ',');
 
-					    }
+              }
 
-					    $pdf->CellFitScale(50,5,$prerequisite,0,0,'C');
+              $pdf->CellFitScale(50,5,$prerequisite,0,0,'C');
 
-					    $corerequisite = ' ';
+              $corerequisite = ' ';
 
-					    if(!empty($values['CurriculumCourseCorequisite'])){
+              if(!empty($values['CurriculumCourseCorequisite'])){
 
-					    	foreach ($values['CurriculumCourseCorequisite'] as $k => $pre) {
-					    		
-					    		$corerequisite .= $pre['Course']['code'] . ',';
+                foreach ($values['CurriculumCourseCorequisite'] as $k => $pre) {
+                  
+                  $corerequisite .= $pre['Course']['code'] . ',';
 
-					    	}
+                }
 
-					    	$corerequisite = trim($corerequisite, ',');
-					    	
-					    }
+                $corerequisite = trim($corerequisite, ',');
+                
+              }
 
-					    $pdf->CellFitScale(50,5,$corerequisite,0,0,'C');
+              $pdf->CellFitScale(50,5,$corerequisite,0,0,'C');
 
-					    $equivalency = ' ';
+              $equivalency = ' ';
 
-					    if(!empty($values['CurriculumCourseEquivalency'])){
+              if(!empty($values['CurriculumCourseEquivalency'])){
 
-					    	foreach ($values['CurriculumCourseEquivalency'] as $k => $pre) {
-					    		
-					    		$equivalency .= $pre['Course']['code'] . ',';
+                foreach ($values['CurriculumCourseEquivalency'] as $k => $pre) {
+                  
+                  $equivalency .= $pre['Course']['code'] . ',';
 
-					    	}
+                }
 
-					    	$equivalency = trim($equivalency, ',');
-					    	
-					    }
+                $equivalency = trim($equivalency, ',');
+                
+              }
 
-					    $pdf->CellFitScale(50,5,$equivalency,0,0,'C');
-					    $pdf->Ln(5);
+              $pdf->CellFitScale(50,5,$equivalency,0,0,'C');
+              $pdf->Ln(5);
 
-		    		}
+            }
 
-		    	}
+          }
 
-		    }
+        }
 
-    	}
+      }
 
     }
 
@@ -7124,129 +7560,129 @@ class PrintController extends AppController {
 
     $data = $this->Curriculum->find('first', array(
 
-    	'contain' => array(
+      'contain' => array(
 
-    		'CurriculumCourse' => array(
+        'CurriculumCourse' => array(
 
-    			'CurriculumCoursePrerequisite' => array(
+          'CurriculumCoursePrerequisite' => array(
 
-	    			'Course' => array(
+            'Course' => array(
 
-	    				'conditions' => array(
+              'conditions' => array(
 
-	    					'Course.visible' => true
+                'Course.visible' => true
 
-	    				),
+              ),
 
-	    			),
+            ),
 
-    				'conditions' => array(
+            'conditions' => array(
 
-    					'CurriculumCoursePrerequisite.visible' => true,
+              'CurriculumCoursePrerequisite.visible' => true,
 
-    					'CurriculumCoursePrerequisite.active' => true,
+              'CurriculumCoursePrerequisite.active' => true,
 
-    				),
+            ),
 
-    			),
+          ),
 
-    			'CurriculumCourseCorequisite' => array(
+          'CurriculumCourseCorequisite' => array(
 
-	    			'Course' => array(
+            'Course' => array(
 
-	    				'conditions' => array(
+              'conditions' => array(
 
-	    					'Course.visible' => true
+                'Course.visible' => true
 
-	    				),
+              ),
 
-	    			),
+            ),
 
-    				'conditions' => array(
+            'conditions' => array(
 
-    					'CurriculumCourseCorequisite.visible' => true,
+              'CurriculumCourseCorequisite.visible' => true,
 
-    					'CurriculumCourseCorequisite.active' => true,
+              'CurriculumCourseCorequisite.active' => true,
 
-    				),
+            ),
 
-    			),
+          ),
 
-    			'CurriculumCourseEquivalency' => array(
+          'CurriculumCourseEquivalency' => array(
 
-	    			'Course' => array(
+            'Course' => array(
 
-	    				'conditions' => array(
+              'conditions' => array(
 
-	    					'Course.visible' => true
+                'Course.visible' => true
 
-	    				),
+              ),
 
-	    			),
+            ),
 
-    				'conditions' => array(
+            'conditions' => array(
 
-    					'CurriculumCourseEquivalency.visible' => true,
+              'CurriculumCourseEquivalency.visible' => true,
 
-    					'CurriculumCourseEquivalency.active' => true,
+              'CurriculumCourseEquivalency.active' => true,
 
-    				),
+            ),
 
-    			),
+          ),
 
-    			'CurriculumCourseFee' => array(
+          'CurriculumCourseFee' => array(
 
-	    			'AccountFee' => array(
+            'AccountFee' => array(
 
-		    			'ChartOfAccount' => array(
+              'ChartOfAccount' => array(
 
-		    				'conditions' => array(
+                'conditions' => array(
 
-		    					'ChartOfAccount.visible' => true
+                  'ChartOfAccount.visible' => true
 
-		    				),
+                ),
 
-		    			),
+              ),
 
-	    				'conditions' => array(
+              'conditions' => array(
 
-	    					'AccountFee.visible' => true
+                'AccountFee.visible' => true
 
-	    				),
+              ),
 
-	    			),
+            ),
 
-    				'conditions' => array(
+            'conditions' => array(
 
-    					'CurriculumCourseFee.visible' => true,
+              'CurriculumCourseFee.visible' => true,
 
-    					'CurriculumCourseFee.active' => true,
+              'CurriculumCourseFee.active' => true,
 
-    				),
+            ),
 
-    			),
+          ),
 
-    			'Course' => array(
+          'Course' => array(
 
-    				'conditions' => array(
+            'conditions' => array(
 
-    					'Course.visible' => true
+              'Course.visible' => true
 
-    				),
+            ),
 
-    			),
+          ),
 
-    			'conditions' => array(
+          'conditions' => array(
 
-    				'CurriculumCourse.active' => true,
+            'CurriculumCourse.active' => true,
 
-    				'CurriculumCourse.visible' => true
+            'CurriculumCourse.visible' => true
 
-    			),
+          ),
 
-    		),
+        ),
 
-    	),
+      ),
       
       'conditions' => array(
 
@@ -7267,10 +7703,10 @@ class PrintController extends AppController {
     $year_term = $this->YearLevelTerm->find('all', array(
 
       'conditions' => array(
-					
-				'YearLevelTerm.visible' => true,
+          
+        'YearLevelTerm.visible' => true,
 
-				'YearLevelTerm.educational_level' => $data['Curriculum']['educational_level']
+        'YearLevelTerm.educational_level' => $data['Curriculum']['educational_level']
 
       ),
 
@@ -7322,49 +7758,49 @@ class PrintController extends AppController {
 
     if(!empty($year_term)){
 
-    	foreach ($year_term as $key => $value) {
+      foreach ($year_term as $key => $value) {
 
-    		$pdf->SetFont("Times", 'BU', 10);
-		    $pdf->Cell(0,5,$value['YearLevelTerm']['description'],0,0,'L');
-		    $pdf->Ln(5);
+        $pdf->SetFont("Times", 'BU', 10);
+        $pdf->Cell(0,5,$value['YearLevelTerm']['description'],0,0,'L');
+        $pdf->Ln(5);
 
-		    if(!empty($data['CurriculumCourse'])){
+        if(!empty($data['CurriculumCourse'])){
 
-		    	foreach ($data['CurriculumCourse'] as $keys => $values) {
+          foreach ($data['CurriculumCourse'] as $keys => $values) {
 
-		    		if($value['YearLevelTerm']['id'] == $values['year_term_id']){
+            if($value['YearLevelTerm']['id'] == $values['year_term_id']){
 
-			    		$pdf->SetFont("Times", '', 10);
-					    $pdf->CellFitScale(40,5,$values['Course']['code'],0,0,'L');
-					    $pdf->CellFitScale(80,5,$values['Course']['title'],0,0,'L');
-					    $pdf->CellFitScale(15,5,$values['Course']['laboratory_hours'] > 0 ? fnumber($values['Course']['laboratory_hours'],2) : '0.00',0,0,'C');
-					    $pdf->CellFitScale(15,5,$values['Course']['lecture_hours'] > 0 ? fnumber($values['Course']['lecture_hours'],2) : '0.00',0,0,'C');
-					    $pdf->CellFitScale(15,5,$values['Course']['laboratory_unit'] > 0 ? fnumber($values['Course']['laboratory_unit'],2) : '0.00',0,0,'C');
-					    $pdf->CellFitScale(15,5,$values['Course']['lecture_unit'] > 0 ? fnumber($values['Course']['lecture_unit'],2) : '0.00',0,0,'C');
-					    $pdf->CellFitScale(20,5,$values['Course']['credit_unit'] > 0 ? fnumber($values['Course']['credit_unit'],2) : '0.00',0,0,'C');
+              $pdf->SetFont("Times", '', 10);
+              $pdf->CellFitScale(40,5,$values['Course']['code'],0,0,'L');
+              $pdf->CellFitScale(80,5,$values['Course']['title'],0,0,'L');
+              $pdf->CellFitScale(15,5,$values['Course']['laboratory_hours'] > 0 ? fnumber($values['Course']['laboratory_hours'],2) : '0.00',0,0,'C');
+              $pdf->CellFitScale(15,5,$values['Course']['lecture_hours'] > 0 ? fnumber($values['Course']['lecture_hours'],2) : '0.00',0,0,'C');
+              $pdf->CellFitScale(15,5,$values['Course']['laboratory_unit'] > 0 ? fnumber($values['Course']['laboratory_unit'],2) : '0.00',0,0,'C');
+              $pdf->CellFitScale(15,5,$values['Course']['lecture_unit'] > 0 ? fnumber($values['Course']['lecture_unit'],2) : '0.00',0,0,'C');
+              $pdf->CellFitScale(20,5,$values['Course']['credit_unit'] > 0 ? fnumber($values['Course']['credit_unit'],2) : '0.00',0,0,'C');
 
-					    $fee = ' ';
+              $fee = ' ';
 
-					    if(!empty($values['CurriculumCourseFee'])){
+              if(!empty($values['CurriculumCourseFee'])){
 
-					    	foreach ($values['CurriculumCourseFee'] as $k => $pre) {
-					    		
-					    		$fee .= $pre['AccountFee']['ChartOfAccount']['code'].' : '.$pre['AccountFee']['ChartOfAccount']['name'].' ('.fnumber($pre['amount'],2).'), ';
+                foreach ($values['CurriculumCourseFee'] as $k => $pre) {
+                  
+                  $fee .= $pre['AccountFee']['ChartOfAccount']['code'].' : '.$pre['AccountFee']['ChartOfAccount']['name'].' ('.fnumber($pre['amount'],2).'), ';
 
-					    	}
+                }
 
-					    	$fee = trim($fee, ',');
-					    	
-					    }
-    					$pdf->MultiCell(145,4,$fee,0,1);
+                $fee = trim($fee, ',');
+                
+              }
+              $pdf->MultiCell(145,4,$fee,0,1);
 
-		    		}
+            }
 
-		    	}
+          }
 
-		    }
+        }
 
-    	}
+      }
 
     }
 
@@ -8007,141 +8443,6 @@ class PrintController extends AppController {
           $regular,
 
           $active
-
-        ));
-
-      }
-
-    }else{
-
-      $pdf->Cell(345,5,'No data available.',1,1,'C');
-
-    }
-
-    $pdf->output();
-    exit();
-  
-  }
-
-  public function view_by_students(){
-
-    $conditions = array();
-
-    $header = '';
-
-    $conditions['search'] = '';
-
-    $conditions['view_by_student'] = true;
-
-    // search conditions
-
-    if(isset($this->request->query['search'])){
-
-      $search = $this->request->query['search'];
-
-      $conditions['search'] = strtolower($search);
-
-    }
-
-    $conditions['date'] = '';
-
-    if (isset($this->request->query['date'])) {
-
-      $search_date = $this->request->query['date'];
-
-      $conditions['date'] = " AND DATE(Student.created) = '$search_date'"; 
-
-    }  
-
-    //advance search
-
-    if (isset($this->request->query['startDate'])) {
-
-      $start = $this->request->query['startDate']; 
-
-      $end = $this->request->query['endDate'];
-
-      $conditions['date'] = " AND DATE(Student.created) >= '$start' AND DATE(Student.created) <= '$end'";
-
-    }
-
-    $conditions['college_id'] = '';
-
-    if (isset($this->request->query['college_id'])) {
-
-      $college_id = $this->request->query['college_id'];
-
-      $conditions['college_id'] = "AND Student.college_id = $college_id";
-
-      $collegeData = $this->College->findById($college_id);
-
-    }
-
-    $conditions['degree_id'] = '';
-
-    if (isset($this->request->query['degree_id'])) {
-
-      $degree_id = $this->request->query['degree_id'];
-
-      $conditions['degree_id'] = "AND Student.degree_id = $degree_id";
-
-      $degreeData = $this->Degree->findById($degree_id);
-
-    }
-
-    $tmpData = $this->Student->query($this->Student->getAllStudent($conditions));
-
-    $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
-
-    require("wordwrap.php");
-    $pdf = new ConductPDF();
-    $pdf->SetMargins(5,10,5);
-    $pdf->SetFooter(true);
-    $pdf->footerSystem = true;
-    $pdf->AliasNbPages();
-    $pdf->AddPage("L", "legal", 0);
-    $pdf->Image($this->serverUrl() .'/assets/img/bu-logo.png',85,10,25,25);
-    $pdf->SetFont("Times", 'B', 12);
-    $pdf->Cell(0,5,'Republic of the Philippines',0,0,'C');
-    $pdf->Ln(5);
-    $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'C');
-    $pdf->Ln(5);
-    $pdf->SetFont("Times", '', 12);
-    $pdf->Cell(0,5,$this->Global->Settings('address'),0,0,'C');
-    $pdf->Ln(5);
-    $pdf->Cell(0,5,$this->Global->Settings('telephone'),0,0,'C');
-    $pdf->Ln(5);
-    $pdf->Cell(0,5,$this->Global->Settings('website').' Email: '.$this->Global->Settings('email'),0,0,'C');
-    $pdf->Ln(10);
-    $pdf->SetFont("Arial", 'B', 12);
-    $pdf->Cell(0,5,'Student Management',0,0,'C');
-    $pdf->Ln(5);
-    $pdf->SetFont("Arial", 'I', 10);
-    $pdf->Cell(0,5,$header,0,0,'C');
-    $pdf->Ln(10);
-    $pdf->SetFont("Arial", 'B', 8);
-    $pdf->SetFillColor(217,237,247);
-    $pdf->Cell(15,5,'No.',1,0,'C',1);
-    $pdf->Cell(55,5,'Student No.',1,0,'C',1);
-    $pdf->Cell(275,5,"Student's Name",1,0,'C',1);
-    $pdf->Ln();
-    $pdf->SetFont("Arial", '', 8);
-    $pdf->SetWidths(array(15,55,275));
-    $pdf->SetAligns(array('C','C','L'));
-
-    if(!empty($tmpData)){
-
-      foreach ($tmpData as $key => $data){
-
-        $tmp = $data['Student'];
-
-        $pdf->RowLegal(array(
-
-          $key + 1,
-
-          $tmp['student_no'],
-
-          $data['Student']['full_name'],
 
         ));
 

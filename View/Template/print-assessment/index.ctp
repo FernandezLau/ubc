@@ -30,22 +30,23 @@
               <thead>
                 <tr class="bg-info">
                   <th class="w10px" style="width: 50px">NO.</th>
-                  <th>YEAR AND TERM</th>
-                  <th>TEMPLATE OF FEES</th>
-                  <th>ACADEMIC TERM</th>
-                  <th>ASSESS FEE</th>
+                  <th>STUDENT NO.</th>
+                  <th>STUDENT NAME</th>
+                  <th>COLLEGE PROGRAM</th>
                   <th style="width: 150px">ACTION</th>
                 </tr>
               </thead>
               <tbody>
-                <!-- <tr ng-repeat="data in datas">
+                <tr ng-repeat="data in datas">
                   <td class="text-center">{{ (paginator.page - 1 ) * paginator.limit + $index + 1 }}</td>
-                  <td class="text-center">{{ data.year_term }}</td>
-                  <td class="text-left">{{ data.template_fees }}</td>
-                  <td class="text-left">{{ data.academic_term }}</td>
-                  <td class="text-left">{{ data.assess_fee }}</td>
+                  <td class="text-center">{{ data.student_no }}</td>
+                  <td class="text-left">{{ data.last_name }}, {{ data.first_name }} {{ data.middle_name }}</td>
+                  <td class="text-left">{{ data.program_name }}</td>
                   <td>
                     <div class="btn-group btn-group-xs">
+                      <?php if (hasAccess('payment management/view', $currentUser)): ?>
+                        <a href="#/print-assessment/view/{{ data.id }}" class="btn btn-success" title="VIEW"><i class="fa fa-eye"></i></a>
+                      <?php endif ?> 
                       <?php if (hasAccess('print assessment/print form', $currentUser)): ?>
                         <button ng-click="printAssessment(data.id)" class="btn btn-danger" title="PRINT ASSESSMENT"><i class="fa fa-print"></i></button>
                       <?php endif ?> 
@@ -54,20 +55,6 @@
                 </tr>
                 <tr ng-show="datas == null || datas == ''">
                   <td colspan="6">No available data</td>
-                </tr> -->
-                <tr>
-                  <td class="text-center"></td>
-                  <td class="text-center"></td>
-                  <td class="text-left"></td>
-                  <td class="text-left"></td>
-                  <td class="text-left"></td>
-                  <td>
-                    <div class="btn-group btn-group-xs">
-                      <?php if (hasAccess('print assessment/print form', $currentUser)): ?>
-                        <button ng-click="printAssessment(data.id)" class="btn btn-danger" title="PRINT ASSESSMENT"><i class="fa fa-print"></i></button>
-                      <?php endif ?> 
-                    </div>
-                  </td> 
                 </tr>
               </tbody>
             </table>
