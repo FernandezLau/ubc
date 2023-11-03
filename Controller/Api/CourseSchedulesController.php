@@ -209,11 +209,7 @@ class CourseSchedulesController extends AppController {
 
       SELECT  
 
-        ClassSchedule.id,
-
-        ClassSchedule.start_time,
-
-        ClassSchedule.end_time,
+        ClassSchedule.*,
 
         ClassEvent.class_event,
 
@@ -290,8 +286,38 @@ class CourseSchedulesController extends AppController {
     if(!empty($schedule)){
 
       foreach ($schedule as $key => $value) {
+        $day=[];
+        if($value['ClassSchedule']['sunday_yes']){
+          $day[]='Sunday';
+        }
 
-        $schedule[$key]['ClassSchedule']['day'] = $value[0]['day'];
+        if($value['ClassSchedule']['monday_yes']){
+          $day[]='Monday';
+        }
+
+        if($value['ClassSchedule']['tuesday_yes']){
+          $day[]='Tuesday';
+        }
+
+        if($value['ClassSchedule']['wednesday_yes']){
+          $day[]='Wednesday';
+        }
+
+        if($value['ClassSchedule']['thursday_yes']){
+          $day[]='Thursday';
+        }
+
+        if($value['ClassSchedule']['friday_yes']){
+          $day[]='Friday';
+        }
+
+        if($value['ClassSchedule']['saturday_yes']){
+          $day[]='Saturday';
+        }
+
+        $day = implode(', ', $day);
+
+        $schedule[$key]['ClassSchedule']['day'] = $day;
 
         $schedule[$key]['ClassSchedule']['class_event'] = $value['ClassEvent']['class_event'];
 

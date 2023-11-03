@@ -9,6 +9,10 @@ class PrintController extends AppController {
     'Campus',
 
     'College',
+
+    'CourseSchedule',
+
+    'ClassSchedule',
     
     'Department',
 
@@ -76,7 +80,7 @@ class PrintController extends AppController {
 
   );
 
-//gerang's print
+  //gerang's print
 
     public function curriculum(){
 
@@ -6878,112 +6882,125 @@ class PrintController extends AppController {
       exit();
     
     }
+    
 
-    public function faculty_class_schedule($id = null){
+    public function faculty_class_schedule($term=null,$id = null){
 
-      $data = $this->Student->find('first', array(
+      $tmpData = $this->CourseSchedule->find('all', array(
 
-        'contain' => array(
-          
-          'PreregistrationSubject' => array(
-          
-            'CourseSchedule' => array(
+          'contain' => array(
 
-              'ClassSchedule' => array(
-
-                'conditions' => array(
-
-                  'ClassSchedule.visible' => true,
-
-                  'ClassSchedule.active' => true
-
-                ),
-
-              ),
+            'ClassSchedule' => array(
 
               'conditions' => array(
 
-                'CourseSchedule.visible' => true,
+                'ClassSchedule.visible' => true
 
-                'CourseSchedule.active' => true
+              ),
+
+            ),
+            'Course' => array(
+
+              'conditions' => array(
+
+                'Course.visible' => true
 
               ),
 
             ),
 
-            'conditions' => array(
+            'AcademicTerm' => array(
 
-              'PreregistrationSubject.visible' => true
+              'conditions' => array(
+
+                'AcademicTerm.visible' => true
+
+              ),
 
             ),
 
+            'Employee' => array(
+
+              'conditions' => array(
+
+                'Employee.visible' => true
+
+              ),
+
+            ),
+
+
+
           ),
 
-        ),
+          'conditions' => array(
 
-        'conditions' => array(
+            'CourseSchedule.visible' => true ,
 
-          'Student.visible' => true,
+            'CourseSchedule.faculty_id'      => $id,
 
-          'Student.id'      => 7,
+            'CourseSchedule.academic_term_id'      => $term,
 
-        )
+          )
 
-      ));
+        ));
 
       $tmp = array();
+      if(!empty($tmpData)){
 
-      if(!empty($data['PreregistrationSubject'])){
+        foreach ($tmpData as $key => $value) {
 
-        foreach ($data['PreregistrationSubject'] as $key => $value) {
+          // debug($value);
           
-          if(!empty($value['CourseSchedule']['ClassSchedule'])){
+          if(!empty($value['ClassSchedule'])){
 
-            foreach ($value['CourseSchedule']['ClassSchedule'] as $keys => $values) {
+            foreach ($value['ClassSchedule'] as $keys => $values) {
 
-              $day = '';
+              $day = [];
 
               if($values['sunday_yes']){
 
-                $day = 'Sunday';
+                $day[] = 'Sunday';
 
               }
 
               if($values['monday_yes']){
 
-                $day = 'Monday';
+                $day[] = 'Monday';
 
               }
 
               if($values['tuesday_yes']){
 
-                $day = 'Tuesday';
+                $day[] = 'Tuesday';
 
               }
 
               if($values['wednesday_yes']){
 
-                $day = 'Wednesday';
+                $day[] = 'Wednesday';
 
               }
 
               if($values['thursday_yes']){
 
-                $day = 'Thursday';
+                $day[] = 'Thursday';
 
               }
 
               if($values['friday_yes']){
 
-                $day = 'Friday';
+                $day[] = 'Friday';
 
               }
 
               if($values['saturday_yes']){
 
-                $day = 'Saturday';
+                $day[] = 'Saturday';
 
               }
+
+              // debug($day);
 
               $room = $this->Room->findById($values['room_id']);
               
@@ -7011,69 +7028,151 @@ class PrintController extends AppController {
 
       }
 
-      $daysOfWeek = array('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday');
+      require("wordwrap.php");
+      $pdf = new ConductPDF();
+      $pdf->SetMargins(5,10,5);
+      $pdf->SetFooter(true);
+      $pdf->footerSystem = true;
+      $pdf->AliasNbPages();
+      $pdf->AddPage("L", "legal", 0);
+      $pdf->SetFont("Arial", 'B', 12);
+      $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'L');
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", '', 12);
+      $pdf->Cell(0,5,$tmpData[0]['Employee']['family_name'].', '.$tmpData[0]['Employee']['given_name'].' '.$tmpData[0]['Employee']['middle_name'],0,0,'L');
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->Cell(0,5,$tmpData[0]['AcademicTerm']['school_year'].' :: '.$tmpData[0]['AcademicTerm']['semester'],0,0,'L');
+      
+      $pdf->Ln(10);
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->SetFillColor(217,237,247);
+      $pdf->Cell(20,7,'',0,0,'C',1);
+      $pdf->Cell(46.42,7,'Monday',0,0,'C',1);
+      $pdf->Cell(46.42,7,'Tuesday',0,0,'C',1);
+      $pdf->Cell(46.42,7,'Wednesday',0,0,'C',1);
+      $pdf->Cell(46.42,7,'Thursday',0,0,'C',1);
+      $pdf->Cell(46.42,7,'Friday',0,0,'C',1);
+      $pdf->Cell(46.42,7,'Saturday',0,0,'C',1);
+      $pdf->Cell(46.42,7,'Sunday',0,0,'C',1);
+      $pdf->Ln();
+      $pdf->SetFont("Arial", '', 8);
+      
+      if(!empty($tmpData)){
 
-      $datas = [];
+          $time = array();
+          $start = strtotime('06:00:00');
 
-      foreach ($daysOfWeek as $key => $value) {
+          $end = strtotime('20:30:00');
 
-        $colors = array("#FAEDCB","#C9E4DE","#C6DEF1","#DBCDF0","#F2C6DE","#F7D9C4");
-
-        $perDay = [];
-        shuffle($colors);
-
-        foreach ($tmp as $data) {
-
-          if($value==$data['day']){
-
-              $start = date("H:i", strtotime($data['time_start']));
-
-              $end = date("H:i", strtotime($data['time_end']));
-
-              $randomIndex = array_rand($colors);
-
-              // Use the random index to access the randomly selected color
-              $randomColor = $colors[$randomIndex];
-
-              $perDay[] = array(
-
-              // 'id'            => $data['id'],
-
-              // 'code'     => $data['code'],
-
-              'faculty_name'   => $data['faculty_name'],
-
-              'day'   => $data['day'],
-
-              'course'        => $data['course'],
-
-              'room'        => $data['room'],
-
-              'time_start'        => $start,
-
-              'time_end'        => $end,
-
-              'color' => $randomColor
-
-            );
-
-              $indexToRemove = array_search($randomColor, $colors);
-
-              if ($indexToRemove !== false) {
-                  // Unset the element with the found index
-                  unset($colors[$indexToRemove]);
-              }
+          while ($start <= $end) {
+              $time[] = date('h:i', $start);
+              $start += 1800;
           }
+          $y = $pdf->getY();
+        foreach ($time as $key => $data){
+
+          $pdf->Cell(20,5,$data,0,0,'C',1);
+          
+          $pdf->Cell(46.42,5,'',1,0,'C');
+          $pdf->Cell(46.42,5,'',1,0,'C');
+          $pdf->Cell(46.42,5,'',1,0,'C');
+          $pdf->Cell(46.42,5,'',1,0,'C');
+          $pdf->Cell(46.42,5,'',1,0,'C');
+          $pdf->Cell(46.42,5,'',1,0,'C');
+          $pdf->Cell(46.42,5,'',1,0,'C'); 
+
+          $pdf->Ln(5);
 
         }
+        $pdf->setY($y);
+        foreach($tmp as $key => $val){
 
-        $datas[] = $perDay;
+          $span = 0;
+
+          $tmp[$key]['time_start'] = date("H:i", strtotime($val['time_start']));
+
+          $tmp[$key]['time_end'] = date("H:i", strtotime($val['time_end']));
+
+          $start = strtotime($tmp[$key]['time_start'] );
+          $end = strtotime($tmp[$key]['time_end'] );
+
+          $diff = $end - $start;
+
+          $hours = floor($diff / 3600);
+          $minutes = ($diff % 3600) / 60;
+
+          $span = ($hours*10)+ (($minutes/30)*5);
+
+          foreach($val['day'] as $d){
+
+            $red = rand(150, 255);
+            $green = rand(150, 255);
+            $blue = rand(150, 255);
+
+            $pdf->SetFillColor($red, $green, $blue);
+
+            if($d=='Monday'){
+
+              $pdf->GetTimeStart($val['time_start'],$y);
+
+              $pdf->Cell(20,5,'',0,0,'C');
+              $pdf->MultiCell(46.42,$span,$val['course']." : ".$val['room'],1,'C',1);
+
+            }
+            else if($d=='Tuesday'){
+
+              $pdf->GetTimeStart($val['time_start'],$y);
+
+              $pdf->Cell(66.42,5,'',0,0,'C');
+              $pdf->MultiCell(46.42,$span,$val['course']." : ".$val['room'] ,1,'C',1);
+
+            }else if($d=='Wednesday'){
+              $pdf->GetTimeStart($val['time_start'],$y);
+
+              $pdf->Cell(112.84,5,'',0,0,'C');
+              $pdf->MultiCell(46.42,$span,$val['course']." : ".$val['room'] ,1,'C',1);
+
+            }else if($d=='Thursday'){
+              $pdf->GetTimeStart($val['time_start'],$y);
+
+              $pdf->Cell(159.26,5,'',0,0,'C');
+              $pdf->MultiCell(46.42,$span,$val['course']." : ".$val['room'] ,1,'C',1);
+
+            }else if($d=='Friday'){
+              $pdf->GetTimeStart($val['time_start'],$y);
+
+              $pdf->Cell(205.68,5,'',0,0,'C');
+              $pdf->MultiCell(46.42,$span,$val['course']." : ".$val['room'] ,1,'C',1);
+
+            }else if($d=='Saturday'){
+              $pdf->GetTimeStart($val['time_start'],$y);
+
+              $pdf->Cell(252.1,5,'',0,0,'C');
+              $pdf->MultiCell(46.42,$span,$val['course']." : ".$val['room'] ,1,'C',1);
+
+            }else if($d=='Sunday'){
+              $pdf->GetTimeStart($val['time_start'],$y);
+
+              $pdf->Cell(298.52,5,'',0,0,'C');
+              $pdf->MultiCell(46.42,$span,$val['course']." : ".$val['room'] ,1,'C',1);
+
+            }
+
+          }
+
+
+        }
         
+
+      }else{
+
+        $pdf->Cell(345,5,'No data available.',1,1,'C');
+
       }
 
-      // debug($datas);
-
-      $this->set(compact('datas', 'daysOfWeek'));
+      $pdf->output();
+      exit();
 
     }
 
@@ -7126,7 +7225,7 @@ class PrintController extends AppController {
 
         'Student.visible' => true,
 
-        'Student.id'      => 7,
+        'Student.id'      => $id,
 
       )
 

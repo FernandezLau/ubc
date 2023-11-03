@@ -2990,6 +2990,68 @@ function WordWrap(&$text, $maxwidth){
     $y=$this->GetY()+$this->hLine/2;
     $this->SetXY($x,$y);
   }
+
+  function GetTimeStart($val,$y){
+    if($val=='0600'){
+      return $this->setY($y);
+    }else if($val=='0630'){
+      return $this->setY($y+5);
+    }else if($val=='0700'){
+      return $this->setY($y+10);
+    }else if($val=='0730'){
+      return $this->setY($y+15);
+    }else if($val=='0800'){
+      return $this->setY($y+20);
+    }else if($val=='0830'){
+      $pdf->setY($y+25);
+    }else if($val=='0900'){
+      return $this->setY($y+30);
+    }else if($val=='0930'){
+      return $this->setY($y+35);
+    }else if($val=='1000'){
+      return $this->setY($y+40);
+    }else if($val=='1030'){
+      return $this->setY($y+45);
+    }else if($val=='1100'){
+      return $this->setY($y+50);
+    }else if($val=='1130'){
+      return $this->setY($y+55);
+    }else if($val=='1200'){
+      return $this->setY($y+60);
+    }else if($val=='1230'){
+      return $this->setY($y+65);
+    }else if($val=='1300'){
+      return $this->setY($y+70);
+    }else if($val=='1330'){
+      return $this->setY($y+75);
+    }else if($val=='1400'){
+      return $this->setY($y+80);
+    }else if($val=='1430'){
+      return $this->setY($y+85);
+    }else if($val=='1500'){
+      return $this->setY($y+90);
+    }else if($val=='1530'){
+      return $this->setY($y+95);
+    }else if($val=='1600'){
+      return $this->setY($y+100);
+    }else if($val=='1630'){
+      return $this->setY($y+105);
+    }else if($val=='1700'){
+      return $this->setY($y+110);
+    }else if($val=='1730'){
+      return $this->setY($y+115);
+    }else if($val=='1800'){
+      return $this->setY($y+120);
+    }else if($val=='1830'){
+      return $this->setY($y+125);
+    }else if($val=='1900'){
+      return $this->setY($y+130);
+    }else if($val=='2030'){
+      return $this->setY($y+135);
+    }else if($val=='2000'){
+      return $this->setY($y+140);
+    }
+  }
   
     
 }

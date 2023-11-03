@@ -16,6 +16,16 @@ class Employee extends AppModel {
 
   );
 
+  public $hasMany = array(
+
+    'CourseSchedule' => array(
+
+      'foreignKey' => 'course_schedule_id'
+
+    ),
+
+  );
+
   public $virtualFields = array(
 
     'full_name' => 'CONCAT(Employee.family_name, ", ", IFNULL(Employee.given_name,""),IFNULL(CONCAT(" ",Employee.middle_name),""))',
