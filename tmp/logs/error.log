@@ -36477,3 +36477,13 @@ Stack Trace:
 #12 C:\xamppLatest\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
 #13 {main}
 >>>>>>> 4fe64e325717289356f20d91cbb81c0094e6bc67
+2023-11-03 09:12:16 Error: [ParseError] syntax error, unexpected '$tmp' (T_VARIABLE)
+Request URL: /bicolU/api/select?code=search-employees
+Stack Trace:
+#0 [internal function]: App::load('SelectControlle...')
+#1 [internal function]: spl_autoload_call('SelectControlle...')
+#2 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(266): class_exists('SelectControlle...')
+#3 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(235): Dispatcher->_loadController(Object(CakeRequest))
+#4 C:\xampp2\htdocs\bicolU\lib\Cake\Routing\Dispatcher.php(158): Dispatcher->_getController(Object(CakeRequest), Object(CakeResponse))
+#5 C:\xampp2\htdocs\bicolU\webroot\index.php(79): Dispatcher->dispatch(Object(CakeRequest), Object(CakeResponse))
+#6 {main}

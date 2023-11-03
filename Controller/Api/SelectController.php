@@ -8587,6 +8587,10 @@ class SelectController extends AppController {
 
       $faculty_id = $this->request->query['faculty_id'];
 
+      $faculty = $this->Employee->findById($faculty_id);
+
+      $college = $this->College->findById($faculty['Employee']['college_id']);
+
       $tmp = $this->CourseSchedule->query("
 
         SELECT 
@@ -8712,6 +8716,20 @@ class SelectController extends AppController {
             }
 
           }
+
+          $no_of_students = $this->SubjectList->find('count', array(
+
+            'conditions' => array(
+
+              'SubjectList.visible' => true,
+
+              'SubjectList.course_schedule_id' => $value['CourseSchedule']['id'],
+
+              'SubjectList.academic_term_id' => $academic_term_id
+
+            )
+
+          ));
           
           $datas[] = array(
 
@@ -8731,7 +8749,11 @@ class SelectController extends AppController {
 
             'class_name' => $value['CourseSchedule']['class_name'],
 
-            'schedule' => $schedule
+            'no_of_students' => $no_of_students,
+
+            'schedule' => $schedule,
+
+            'college' => $college['College']['name']
 
           );
 
