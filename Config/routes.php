@@ -289,6 +289,8 @@
 
     'designations',
 
+    'faculty_loads',
+
     //SCHORLARSHIP
 
     'providers',
