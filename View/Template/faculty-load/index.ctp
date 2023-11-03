@@ -37,7 +37,7 @@
                   <div class="col-md-2">
                       <?php if (hasAccess('degree management/print', $currentUser)): ?>
                           <div class="d-flex align-items-center h-100"> <!-- Vertically center the button -->
-                              <a ng-click="print()" class="btn btn-primary btn-sm btn-min">
+                              <a ng-click="printSchedule()" class="btn btn-primary btn-sm btn-min">
                                   <i class="fa fa-print"></i> PRINT FACULTY SCHEDULE
                               </a>
                           </div>
