@@ -53,10 +53,10 @@
                       <?php if (hasAccess('assessment billing/delete', $currentUser)): ?>
                       <a href="javascript:void(0)" ng-click="remove(data)" class="btn btn-danger" title="DELETE"><i class="fa fa-trash"></i></a>
                       <?php endif ?> 
-                      <?php if (hasAccess('assessment billing/print', $currentUser)): ?>
+                      <!-- <?php if (hasAccess('assessment billing/print', $currentUser)): ?>
                         <a ng-click="printBilling()" class="btn btn-info"><i class="fa fa-print"></i></a>
                       <?php endif ?>
-                    </div>
+                    </div> -->
                   </td> 
                 </tr>
                 <tr ng-show="datas == null || datas == ''">
