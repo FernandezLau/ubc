@@ -1,4 +1,4 @@
-app.controller('FacultyLoadController', function($scope, FacultyLoad) {
+app.controller('FacultyLoadController', function($scope, Select) {
 
   $scope.today = Date.parse('today').toString('MM/dd/yyyy');
 
@@ -12,93 +12,61 @@ app.controller('FacultyLoadController', function($scope, FacultyLoad) {
   
   });
 
-  $scope.load = function(options) {
+  Select.get({ code: 'student-academic-term-list' },function(e){
+
+    $scope.academic_terms = e.data;
+
+  });
+
+  $scope.showAll = 0;
+
+  $scope.searchEmployee = function(options) {
 
     options = typeof options !== 'undefined' ?  options : {};
 
-    FacultyLoad.query(options, function(e) {
+    options['code'] = 'search-employees';
 
-      if (e.ok) {
+    Select.query(options, function(e) {
 
-        $scope.datas = e.data;
+      $scope.employees = e.data.result;
 
-        $scope.conditionsPrint = e.conditionsPrint;
+      $scope.employee = {};
+      
+      // paginator
 
-        $scope.paginator = e.paginator;
+      $scope.paginator  = e.data.paginator;
 
-        $scope.pages = paginator($scope.paginator, 5);
+      $scope.pages = paginator($scope.paginator, 10);
 
-      }
+      $("#searched-employee-modal").modal('show');
+
+    });
+
+  }
+
+  $scope.selected = function(employee) { 
+
+    $scope.employee = {
+
+      id   : employee.id,
+
+      code : employee.code,
+
+      name : employee.name
+
+    }; 
+
+  }
+
+  $scope.employeeData = function(id) {
+
+    Select.get({ code: 'faculty-schedule-list', academic_term_id : $scope.filter.academic_term_id, faculty_id : $scope.employee.id },function(e){
+
+      $scope.datas = e.data;
 
     });
 
-  }
-
-  $scope.load();
-  
-  $scope.reload = function(options) {
-  
-    $scope.search = {};
- 
-    $scope.searchTxt = '';
-   
-    $scope.dateToday = null;
-   
-    $scope.startDate = null;
-   
-    $scope.endDate = null;
-
-    $scope.load();
-
-  }
-
-  $scope.searchy = function(search) {
-
-    search = typeof search !== 'undefined' ? search : '';
-
-    if (search.length > 0){
-
-      $scope.load({
-
-        search: search
-
-      });
-
-    }else{
-
-      $scope.load();
-    
-    }
-
-  }
-
-  $scope.remove = function(data) {
-
-    bootbox.confirm('Are you sure you want to delete ' + data.area +' ?', function(c) {
-
-      if (c) {
-
-        FacultyLoad.remove({ id: data.id }, function(e) {
-
-          if (e.ok) {
-
-            $.gritter.add({
-
-              title: 'Successful!',
-
-              text:  e.msg,
-
-            });
-
-            $scope.load();
-
-          }
-
-        });
-
-      }
-
-    });
+    $scope.showAll = 1;
 
   }
 

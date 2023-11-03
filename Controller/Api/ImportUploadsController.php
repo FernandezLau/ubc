@@ -214,15 +214,11 @@ class ImportUploadsController extends AppController {
 
       // read each line in CSV file at a time
 
-      $counter = 0;
-
       $checkerStudentNo = null;
 
-      while (($row = fgetcsv($f)) !== false) {
+      while (($row = fgetcsv($f,0,"\t")) !== false) {
 
-        $student_no = $row[$counter];
-
-        $counter += 1;
+        $student_no = $row[1];
 
         $query = $this->StudentApplicant->query("
 
@@ -333,7 +329,7 @@ class ImportUploadsController extends AppController {
 
       $saveData = array();
 
-      while (($row = fgetcsv($f)) !== false) {
+      while (($row = fgetcsv($f,0,"\t")) !== false) {
 
         $student_no = $row[1];
 

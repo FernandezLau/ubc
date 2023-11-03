@@ -8581,6 +8581,164 @@ class SelectController extends AppController {
 
       }
 
+    } else if ($code == 'faculty-schedule-list') {
+
+      $academic_term_id = $this->request->query['academic_term_id'];
+
+      $faculty_id = $this->request->query['faculty_id'];
+
+      $tmp = $this->CourseSchedule->query("
+
+        SELECT 
+
+          CourseSchedule.*,
+
+          Course.code,
+
+          Course.title, 
+
+          Course.description,
+
+          Course.credit_unit,
+
+          Course.lecture_hours,
+
+          Course.laboratory_hours
+
+        FROM  
+
+          course_schedules AS CourseSchedule LEFT JOIN 
+
+          courses as Course ON Course.id = CourseSchedule.course_id
+
+        WHERE 
+
+          CourseSchedule.visible = true AND 
+
+          CourseSchedule.academic_term_id = $academic_term_id AND 
+
+          CourseSchedule.faculty_id = $faculty_id AND 
+
+          Course.visible = true
+
+      ");
+
+      if(!empty($tmp)){
+
+        foreach ($tmp as $key => $value) {
+
+          $schedule = Set::extract('{}.ClassSchedule',$this->ClassSchedule->find('all', array(
+
+            'conditions' => array(
+
+              'ClassSchedule.visible' => true,
+
+              'ClassSchedule.course_schedule_id' => $value['CourseSchedule']['id'],
+
+              'ClassSchedule.faculty_id' => $value['CourseSchedule']['faculty_id'],
+
+            )
+
+          )));
+
+          if(!empty($schedule)){
+
+            foreach ($schedule as $keys => $values) {
+
+              $room = $this->Room->findById($values['room_id']);
+
+              $schedule[$keys]['room'] = $room['Room']['name'];
+
+              $sched = '';
+
+              $sched_arr = array();
+              
+              if($values['sunday_yes']){
+
+                $sched_arr[] = 'Sun';
+
+              }
+
+              if($values['monday_yes']){
+
+                $sched_arr[] = 'Mon';
+
+              }
+
+              if($values['tuesday_yes']){
+
+                $sched_arr[] = 'Tue';
+
+              }
+
+              if($values['wednesday_yes']){
+
+                $sched_arr[] = 'Wed';
+
+              }
+
+              if($values['thursday_yes']){
+
+                $sched_arr[] = 'Thu';
+
+              }
+
+              if($values['friday_yes']){
+
+                $sched_arr[] = 'Fri';
+
+              }
+
+              if($values['saturday_yes']){
+
+                $sched_arr[] = 'Sat';
+
+              }
+
+              $sched = implode(', ', $sched_arr);
+
+              $twentyFourHourStartTime = substr($values['start_time'], 0, 2) . ":" . substr($values['start_time'], 2, 2) . ":00";
+
+              $twelveHourStartTime = date("h:i A", strtotime($twentyFourHourStartTime));
+
+              $twentyFourHourEndTime = substr($values['end_time'], 0, 2) . ":" . substr($values['end_time'], 2, 2) . ":00";
+
+              $twelveHourEndTime = date("h:i A", strtotime($twentyFourHourEndTime));
+
+              $schedule[$keys]['time'] = $twelveHourStartTime.' - '.$twelveHourEndTime;
+
+              $schedule[$keys]['sched'] = $sched;
+
+            }
+
+          }
+          
+          $datas[] = array(
+
+            'id' => $value['CourseSchedule']['id'],
+
+            'course_title' => $value['Course']['title'],
+
+            'descriptive_title' => $value['Course']['description'],
+
+            'lecture_hours' => $value['Course']['lecture_hours'],
+
+            'lab_hours' => $value['Course']['laboratory_hours'],
+
+            'credit_unit' => $value['Course']['credit_unit'],
+
+            'course' => $value['Course']['code'],
+
+            'class_name' => $value['CourseSchedule']['class_name'],
+
+            'schedule' => $schedule
+
+          );
+
+        }
+
+      }
+
     } else if ($code == 'get-faculty-schedule') {
 
       $course_schedule_id = $this->request->query['course_schedule_id'];
