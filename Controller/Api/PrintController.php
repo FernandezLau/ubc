@@ -6879,8 +6879,404 @@ class PrintController extends AppController {
     
     }
 
+    public function faculty_class_schedule($id = null){
+
+      $data = $this->Student->find('first', array(
+
+        'contain' => array(
+          
+          'PreregistrationSubject' => array(
+          
+            'CourseSchedule' => array(
+
+              'ClassSchedule' => array(
+
+                'conditions' => array(
+
+                  'ClassSchedule.visible' => true,
+
+                  'ClassSchedule.active' => true
+
+                ),
+
+              ),
+
+              'conditions' => array(
+
+                'CourseSchedule.visible' => true,
+
+                'CourseSchedule.active' => true
+
+              ),
+
+            ),
+
+            'conditions' => array(
+
+              'PreregistrationSubject.visible' => true
+
+            ),
+
+          ),
+
+        ),
+
+        'conditions' => array(
+
+          'Student.visible' => true,
+
+          'Student.id'      => 7,
+
+        )
+
+      ));
+
+      $tmp = array();
+
+      if(!empty($data['PreregistrationSubject'])){
+
+        foreach ($data['PreregistrationSubject'] as $key => $value) {
+          
+          if(!empty($value['CourseSchedule']['ClassSchedule'])){
+
+            foreach ($value['CourseSchedule']['ClassSchedule'] as $keys => $values) {
+
+              $day = '';
+
+              if($values['sunday_yes']){
+
+                $day = 'Sunday';
+
+              }
+
+              if($values['monday_yes']){
+
+                $day = 'Monday';
+
+              }
+
+              if($values['tuesday_yes']){
+
+                $day = 'Tuesday';
+
+              }
+
+              if($values['wednesday_yes']){
+
+                $day = 'Wednesday';
+
+              }
+
+              if($values['thursday_yes']){
+
+                $day = 'Thursday';
+
+              }
+
+              if($values['friday_yes']){
+
+                $day = 'Friday';
+
+              }
+
+              if($values['saturday_yes']){
+
+                $day = 'Saturday';
+
+              }
+
+              $room = $this->Room->findById($values['room_id']);
+              
+              $tmp[] = array(
+
+                'day' => $day,
+
+                'faculty_name' => $values['faculty_name'],
+
+                'time_start' => $values['start_time'],
+
+                'time_end' => $values['end_time'],
+
+                'course' => $value['CourseSchedule']['class_name'],
+
+                'room' => $room['Room']['name'],
+
+              );
+
+            }
+
+          }
+
+        }
+
+      }
+
+      $daysOfWeek = array('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday');
+
+      $datas = [];
+
+      foreach ($daysOfWeek as $key => $value) {
+
+        $colors = array("#FAEDCB","#C9E4DE","#C6DEF1","#DBCDF0","#F2C6DE","#F7D9C4");
+
+        $perDay = [];
+        shuffle($colors);
+
+        foreach ($tmp as $data) {
+
+          if($value==$data['day']){
+
+              $start = date("H:i", strtotime($data['time_start']));
+
+              $end = date("H:i", strtotime($data['time_end']));
+
+              $randomIndex = array_rand($colors);
+
+              // Use the random index to access the randomly selected color
+              $randomColor = $colors[$randomIndex];
+
+              $perDay[] = array(
+
+              // 'id'            => $data['id'],
+
+              // 'code'     => $data['code'],
+
+              'faculty_name'   => $data['faculty_name'],
+
+              'day'   => $data['day'],
+
+              'course'        => $data['course'],
+
+              'room'        => $data['room'],
+
+              'time_start'        => $start,
+
+              'time_end'        => $end,
+
+              'color' => $randomColor
+
+            );
+
+              $indexToRemove = array_search($randomColor, $colors);
+
+              if ($indexToRemove !== false) {
+                  // Unset the element with the found index
+                  unset($colors[$indexToRemove]);
+              }
+          }
+
+        }
+
+        $datas[] = $perDay;
+        
+      }
+
+      // debug($datas);
+
+      $this->set(compact('datas', 'daysOfWeek'));
+
+    }
+
 
   // end Faculty
+
+  public function class_schedule($id = null){
+
+    $data = $this->Student->find('first', array(
+
+      'contain' => array(
+        
+        'PreregistrationSubject' => array(
+        
+          'CourseSchedule' => array(
+
+            'ClassSchedule' => array(
+
+              'conditions' => array(
+
+                'ClassSchedule.visible' => true,
+
+                'ClassSchedule.active' => true
+
+              ),
+
+            ),
+
+            'conditions' => array(
+
+              'CourseSchedule.visible' => true,
+
+              'CourseSchedule.active' => true
+
+            ),
+
+          ),
+
+          'conditions' => array(
+
+            'PreregistrationSubject.visible' => true
+
+          ),
+
+        ),
+
+      ),
+
+      'conditions' => array(
+
+        'Student.visible' => true,
+
+        'Student.id'      => 7,
+
+      )
+
+    ));
+
+    $tmp = array();
+
+    if(!empty($data['PreregistrationSubject'])){
+
+      foreach ($data['PreregistrationSubject'] as $key => $value) {
+        
+        if(!empty($value['CourseSchedule']['ClassSchedule'])){
+
+          foreach ($value['CourseSchedule']['ClassSchedule'] as $keys => $values) {
+
+            $day = '';
+
+            if($values['sunday_yes']){
+
+              $day = 'Sunday';
+
+            }
+
+            if($values['monday_yes']){
+
+              $day = 'Monday';
+
+            }
+
+            if($values['tuesday_yes']){
+
+              $day = 'Tuesday';
+
+            }
+
+            if($values['wednesday_yes']){
+
+              $day = 'Wednesday';
+
+            }
+
+            if($values['thursday_yes']){
+
+              $day = 'Thursday';
+
+            }
+
+            if($values['friday_yes']){
+
+              $day = 'Friday';
+
+            }
+
+            if($values['saturday_yes']){
+
+              $day = 'Saturday';
+
+            }
+
+            $room = $this->Room->findById($values['room_id']);
+            
+            $tmp[] = array(
+
+              'day' => $day,
+
+              'faculty_name' => $values['faculty_name'],
+
+              'time_start' => $values['start_time'],
+
+              'time_end' => $values['end_time'],
+
+              'course' => $value['CourseSchedule']['class_name'],
+
+              'room' => $room['Room']['name'],
+
+            );
+
+          }
+
+        }
+
+      }
+
+    }
+
+    $daysOfWeek = array('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday');
+
+    $datas = [];
+
+    foreach ($daysOfWeek as $key => $value) {
+
+      $colors = array("#FAEDCB","#C9E4DE","#C6DEF1","#DBCDF0","#F2C6DE","#F7D9C4");
+
+      $perDay = [];
+      shuffle($colors);
+
+      foreach ($tmp as $data) {
+
+        if($value==$data['day']){
+
+            $start = date("H:i", strtotime($data['time_start']));
+
+            $end = date("H:i", strtotime($data['time_end']));
+
+            $randomIndex = array_rand($colors);
+
+            // Use the random index to access the randomly selected color
+            $randomColor = $colors[$randomIndex];
+
+            $perDay[] = array(
+
+            // 'id'            => $data['id'],
+
+            // 'code'     => $data['code'],
+
+            'faculty_name'   => $data['faculty_name'],
+
+            'day'   => $data['day'],
+
+            'course'        => $data['course'],
+
+            'room'        => $data['room'],
+
+            'time_start'        => $start,
+
+            'time_end'        => $end,
+
+            'color' => $randomColor
+
+          );
+
+            $indexToRemove = array_search($randomColor, $colors);
+
+            if ($indexToRemove !== false) {
+                // Unset the element with the found index
+                unset($colors[$indexToRemove]);
+            }
+        }
+
+      }
+
+      $datas[] = $perDay;
+      
+    }
+
+    // debug($datas);
+
+    $this->set(compact('datas', 'daysOfWeek'));
+
+  }
 
   public function college_department(){
 
@@ -11758,191 +12154,7 @@ class PrintController extends AppController {
   
   }
 
-  public function class_schedule($id = null){
-
-    $data = $this->Student->find('first', array(
-
-      'contain' => array(
-        
-        'PreregistrationSubject' => array(
-        
-          'CourseSchedule' => array(
-
-            'ClassSchedule' => array(
-
-              'conditions' => array(
-
-                'ClassSchedule.visible' => true,
-
-                'ClassSchedule.active' => true
-
-              ),
-
-            ),
-
-            'conditions' => array(
-
-              'CourseSchedule.visible' => true,
-
-              'CourseSchedule.active' => true
-
-            ),
-
-          ),
-
-          'conditions' => array(
-
-            'PreregistrationSubject.visible' => true
-
-          ),
-
-        ),
-
-      ),
-
-      'conditions' => array(
-
-        'Student.visible' => true,
-
-        'Student.id'      => 7,
-
-      )
-
-    ));
-
-    $tmp = array();
-
-    if(!empty($data['PreregistrationSubject'])){
-
-      foreach ($data['PreregistrationSubject'] as $key => $value) {
-        
-        if(!empty($value['CourseSchedule']['ClassSchedule'])){
-
-          foreach ($value['CourseSchedule']['ClassSchedule'] as $keys => $values) {
-
-            $day = '';
-
-            if($values['sunday_yes']){
-
-              $day = 'Sunday';
-
-            }elseif($values['monday_yes']){
-
-              $day = 'Monday';
-
-            }elseif($values['tuesday_yes']){
-
-              $day = 'Tuesday';
-
-            }elseif($values['wednesday_yes']){
-
-              $day = 'Wednesday';
-
-            }elseif($values['thursday_yes']){
-
-              $day = 'Thursday';
-
-            }elseif($values['friday_yes']){
-
-              $day = 'Friday';
-
-            }elseif($values['saturday_yes']){
-
-              $day = 'Saturday';
-
-            }
-
-            $room = $this->Room->findById($values['room_id']);
-            
-            $tmp[] = array(
-
-              'day' => $day,
-
-              'faculty_name' => $values['faculty_name'],
-
-              'time_start' => $values['start_time'],
-
-              'time_end' => $values['end_time'],
-
-              'course' => $value['CourseSchedule']['class_name'],
-
-              'room' => $room['Room']['name'],
-
-            );
-
-          }
-
-        }
-
-      }
-
-    }
-
-    $daysOfWeek = array('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday');
-
-    $datas = [];
-
-    foreach ($daysOfWeek as $key => $value) {
-
-      $colors = array("#FAEDCB","#C9E4DE","#C6DEF1","#DBCDF0","#F2C6DE","#F7D9C4");
-
-      $perDay = [];
-      shuffle($colors);
-
-      foreach ($tmp as $data) {
-
-        if($value==$data['day']){
-
-            $start = date("H:i", strtotime($data['time_start']));
-
-            $end = date("H:i", strtotime($data['time_end']));
-
-            $randomIndex = array_rand($colors);
-
-            // Use the random index to access the randomly selected color
-            $randomColor = $colors[$randomIndex];
-
-            $perDay[] = array(
-
-            // 'id'            => $data['id'],
-
-            // 'code'     => $data['code'],
-
-            'faculty_name'   => $data['faculty_name'],
-
-            'day'   => $data['day'],
-
-            'course'        => $data['course'],
-
-            'room'        => $data['room'],
-
-            'time_start'        => $start,
-
-            'time_end'        => $end,
-
-            'color' => $randomColor
-
-          );
-
-            $indexToRemove = array_search($randomColor, $colors);
-
-            if ($indexToRemove !== false) {
-                // Unset the element with the found index
-                unset($colors[$indexToRemove]);
-            }
-        }
-
-      }
-
-      $datas[] = $perDay;
-      
-    }
-
-    // debug($datas);
-
-    $this->set(compact('datas', 'daysOfWeek'));
-
-  }
+  
 
   public function clearance_list(){
 
