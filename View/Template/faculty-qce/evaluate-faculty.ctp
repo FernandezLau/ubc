@@ -17,7 +17,7 @@
               </ul>
 
               <!-- fieldsets -->
-              <fieldset>
+              <fieldset ng-show="currentForm == 1">
 						    <div class="card">
 						      <div class="card-body">
 		        				<form id="form1">
@@ -37,9 +37,9 @@
 		        				</form>
 		        			</div>
 		        		</div>
-                <input type="button" name="next" class="next action-button" value="Next"/>
+                <input type="button" ng-click="next()" name="next" class="btn btn-md btn-primary" value="Next"/>
               </fieldset>
-              <fieldset>
+              <fieldset ng-show="currentForm == 2">
 						    <div class="card">
 						      <div class="card-body">
 		        				<form id="form2">
@@ -59,10 +59,10 @@
 		        				</form>
 		        			</div>
 		        		</div>
-                <input type="button" name="previous" class="previous action-button-previous" value="Previous"/>
-                <input type="button" name="next" class="next action-button" value="Next"/>
+                <input type="button" ng-click="previous()" name="previous" class="btn btn-md btn-secondary" value="Previous"/>
+                <input type="button" ng-click="next()" name="next" class="btn btn-md btn-primary" value="Next"/>
               </fieldset>
-              <fieldset>
+              <fieldset ng-show="currentForm == 3">
 						    <div class="card">
 						      <div class="card-body">
 		        				<form id="form3">
@@ -82,10 +82,10 @@
 		        				</form>
 		        			</div>
 		        		</div>
-                <input type="button" name="previous" class="previous action-button-previous" value="Previous"/>
-                <input type="button" name="next" class="next action-button" value="Next"/>
+                <input type="button" ng-click="previous()" name="previous" class="btn btn-md btn-secondary" value="Previous"/>
+                <input type="button" ng-click="next()" name="next" class="btn btn-md btn-primary" value="Next"/>
               </fieldset>
-              <fieldset>
+              <fieldset ng-show="currentForm == 4">
 						    <div class="card">
 						      <div class="card-body">
 		        				<form id="form4">
@@ -105,10 +105,10 @@
 		        				</form>
 		        			</div>
 		        		</div>
-                <input type="button" name="previous" class="previous action-button-previous" value="Previous"/>
-                <input type="button" name="next" class="next action-button" value="Next"/>
+                <input type="button" ng-click="previous()" name="previous" class="btn btn-md btn-secondary" value="Previous"/>
+                <input type="button" ng-click="next()" name="next" class="btn btn-md btn-primary" value="Next"/>
               </fieldset>
-              <fieldset>
+              <fieldset ng-show="currentForm == 5">
 						    <div class="card">
 						      <div class="card-body">
 		        				<form id="form5">
@@ -120,8 +120,8 @@
 					          </form>
 					        </div>
 					      </div>
-                <input type="button" name="previous" class="previous action-button-previous" value="Previous"/>
-                <input type="button" name="make_payment" class="action-button" ng-click = "save()" value="Finish"/>
+                <input type="button" ng-click="previous()" name="previous" class="btn btn-md btn-secondary" value="Previous"/>
+                <input type="button" name="make_payment" class="btn btn-md btn-primary" ng-click = "save()" value="Finish"/>
               </fieldset>
             </div>
           </div>

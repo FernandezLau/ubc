@@ -204,8 +204,7 @@ class CourseSchedulesController extends AppController {
     $data['CourseSchedule']['term'] = $data['AcademicTerm']['school_year'].' - '.$data['AcademicTerm']['semester'];
 
     $data['CourseSchedule']['cl_name'] = (is_null($data['CourseSchedule']['class_name']) || $data['CourseSchedule']['class_name'] == '') ? 'CL'.$data['CourseSchedule']['id'].'-'.$data['Course']['code'] : $data['CourseSchedule']['class_name'];
-
-    $schedule = $this->ClassSchedule->query("
+     $schedule = $this->ClassSchedule->query("
 
       SELECT  
 
@@ -410,6 +409,8 @@ class CourseSchedulesController extends AppController {
         SubjectList.student_id,
 
         Student.student_no,
+
+        Student.regular_yes,
 
         CONCAT(Student.last_name, ', ', IFNULL(Student.first_name,''),'', IFNULL(CONCAT(' ',Student.middle_name), '')) as full_name,
 

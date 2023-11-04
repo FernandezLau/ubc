@@ -57,6 +57,8 @@ class StudentAssessment extends AppModel {
 
     $search = @$conditions['search'];
 
+    $student_id = @$conditions['student'];
+
     return "SELECT * FROM (
 
       SELECT
@@ -131,7 +133,7 @@ class StudentAssessment extends AppModel {
 
       WHERE
 
-        StudentRegistration.visible = true  AND
+        StudentRegistration.visible = true $student_id  AND
 
         (
 

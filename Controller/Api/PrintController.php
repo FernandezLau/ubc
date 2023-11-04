@@ -5610,6 +5610,520 @@ class PrintController extends AppController {
     
     }
 
+    public function official_enrolled_students($id = null){
+
+      $term = $this->request->query['term_id'];
+
+      $col = $this->request->query['college'];
+
+      $dep = $this->request->query['department'];
+
+      $prog = $this->request->query['program'];
+
+      $sched = $this->request->query['schedule'];
+
+      $data = $this->CourseSchedule->find('first', array(
+
+        'contain' => array(
+
+          'AcademicTerm' => array(
+
+            'conditions' => array(
+
+              'AcademicTerm.visible' => true
+
+            ),
+
+          ),
+
+          'Employee' => array(
+
+            'conditions' => array(
+
+              'Employee.visible' => true
+
+            ),
+
+          ),
+
+          'Course' => array(
+
+            'conditions' => array(
+
+              'Course.visible' => true
+
+            ),
+
+          ),
+
+        ),
+
+        'conditions' => array(
+
+          'CourseSchedule.visible' => true ,
+
+          'CourseSchedule.id'      => $sched,
+
+        )
+
+      ));
+
+      $data['CourseSchedule']['active_view'] = $data['CourseSchedule']['active'] ? 'Yes' : 'No';
+
+      $data['CourseSchedule']['min_size'] = intval($data['CourseSchedule']['min_size']);
+
+      $data['CourseSchedule']['max_size'] = intval($data['CourseSchedule']['max_size']);
+
+      $data['CourseSchedule']['term'] = $data['AcademicTerm']['school_year'].' - '.$data['AcademicTerm']['semester'];
+
+      $data['CourseSchedule']['cl_name'] = (is_null($data['CourseSchedule']['class_name']) || $data['CourseSchedule']['class_name'] == '') ? 'CL'.$data['CourseSchedule']['id'].'-'.$data['Course']['code'] : $data['CourseSchedule']['class_name'];
+
+      $schedule = $this->ClassSchedule->query("
+
+        SELECT  
+
+          ClassSchedule.*,
+
+          ClassEvent.class_event,
+
+          Building.code as building_code,
+
+          Building.name as building_name,
+
+          Room.code as room_code,
+
+          Room.name,
+
+          Employee.code as employee_code,
+
+          CONCAT(Employee.family_name, ', ', IFNULL(Employee.given_name,''),'', IFNULL(CONCAT(' ',Employee.middle_name), '')) as full_name,
+
+          GROUP_CONCAT((CASE WHEN ClassSchedule.day = '1' THEN 'Sunday'  WHEN ClassSchedule.day = '2' THEN 'Monday' WHEN ClassSchedule.day = '3' THEN 'Tuesday' WHEN ClassSchedule.day = '4' THEN 'Wednesday' WHEN ClassSchedule.day = '5' THEN 'Thursday' WHEN ClassSchedule.day = '6' THEN 'Friday' WHEN ClassSchedule.day = '7' THEN 'Saturday' ELSE 'Unknown day' END)) as day,
+
+          (CASE WHEN ClassSchedule.day = '1' THEN 'Sun'  WHEN ClassSchedule.day = '2' THEN 'Mon' WHEN ClassSchedule.day = '3' THEN 'Tue' WHEN ClassSchedule.day = '4' THEN 'Wed' WHEN ClassSchedule.day = '5' THEN 'Thu' WHEN ClassSchedule.day = '6' THEN 'Fri' WHEN ClassSchedule.day = '7' THEN 'Sat' ELSE 'Unknown day' END) as day2,
+
+          CONCAT(ClassEvent.id,' - ',ClassSchedule.start_time,' - ',ClassSchedule.end_time,' - ',Room.id,' - ',Employee.id) as groupings
+
+        FROM
+
+          class_schedules as ClassSchedule LEFT JOIN
+
+          class_events as ClassEvent ON ClassEvent.id = ClassSchedule.class_event_id LEFT JOIN
+
+          rooms as Room ON Room.id = ClassSchedule.room_id LEFT JOIN
+
+          buildings as Building ON Building.id = Room.building_id LEFT JOIN
+
+          employees as Employee ON Employee.id = ClassSchedule.faculty_id
+
+        WHERE 
+
+          ClassEvent.visible = true AND
+
+          ClassSchedule.visible = true AND
+
+          Room.visible = true AND
+
+          Building.visible = true AND
+
+          Employee.visible = true AND
+
+          ClassSchedule.course_schedule_id = $sched
+
+        GROUP BY
+
+          groupings
+
+        ORDER BY
+
+          ClassSchedule.class_event_id ASC,
+
+          ClassSchedule.start_time ASC,
+
+          ClassSchedule.end_time ASC,
+
+          Building.code ASC,
+
+          Room.code ASC,
+
+          Employee.family_name ASC,
+
+          Employee.given_name ASC,
+
+          Employee.middle_name ASC,
+
+          ClassSchedule.day ASC
+
+      ");
+      
+      if(!empty($schedule)){
+
+        foreach ($schedule as $key => $value) {
+          $day=[];
+          if($value['ClassSchedule']['sunday_yes']){
+            $day[]='Sunday';
+          }
+
+          if($value['ClassSchedule']['monday_yes']){
+            $day[]='Monday';
+          }
+
+          if($value['ClassSchedule']['tuesday_yes']){
+            $day[]='Tuesday';
+          }
+
+          if($value['ClassSchedule']['wednesday_yes']){
+            $day[]='Wednesday';
+          }
+
+          if($value['ClassSchedule']['thursday_yes']){
+            $day[]='Thursday';
+          }
+
+          if($value['ClassSchedule']['friday_yes']){
+            $day[]='Friday';
+          }
+
+          if($value['ClassSchedule']['saturday_yes']){
+            $day[]='Saturday';
+          }
+
+          $day = implode(', ', $day);
+
+          $schedule[$key]['ClassSchedule']['day'] = $day;
+
+          $schedule[$key]['ClassSchedule']['class_event'] = $value['ClassEvent']['class_event'];
+
+          $schedule[$key]['ClassSchedule']['building'] = @$value['Building']['building_code'].' - '.@$value['Building']['building_name'];
+
+          $schedule[$key]['ClassSchedule']['room'] = @$value['Room']['room_code'];
+
+          $schedule[$key]['ClassSchedule']['faculty'] = (!is_null($value['Employee']['employee_code']) ? $value['Employee']['employee_code'] : '   (No employee number)').' - '.$value[0]['full_name'];
+
+          $schedule[$key]['ClassSchedule']['faculty_no_id'] = $value[0]['full_name'];
+
+          $timestring1 = $value['ClassSchedule']['start_time'];
+
+          $count1 = strlen($timestring1);
+
+          if($count1 == 3){
+
+            $hour1 = '0'.substr($timestring1,0,1);
+
+            $minute1 = substr($timestring1,1,3);
+
+          }else{
+
+            $hour1 = substr($timestring1,0,2);
+
+            $minute1 = substr($timestring1,2,4);
+
+          }
+
+          $timestring2 = $value['ClassSchedule']['end_time'];
+
+          $count2 = strlen($timestring2);
+
+          if($count2 == 3){
+
+            $hour2 = '0'.substr($timestring2,0,1);
+
+            $minute2 = substr($timestring2,1,3);
+
+          } else {
+
+            $hour2 = substr($timestring2,0,2);
+
+            $minute2 = substr($timestring2,2,4);
+
+          }
+
+          $start = $hour1.':'.$minute1;      
+
+          $end = $hour2.':'.$minute2;
+
+          $d1 = fdate($start,'h:i A');
+
+          $d2 = fdate($end,'h:i A');
+
+          $schedule[$key]['ClassSchedule']['start_time_tmp'] = $d1;
+
+          $schedule[$key]['ClassSchedule']['end_time_tmp'] = $d2;
+
+          $schedule[$key]['ClassSchedule']['schedule'] = @$value[0]['day2'].' '.$d1.' - '.$d2.' '.$value['Room']['name'];
+
+        }
+
+      }
+
+      $data['ClassSchedule'] = !empty($schedule) ? Set::extract('{}.ClassSchedule',$schedule) : array();
+
+      // getting class list
+
+      $academic_term = '';
+
+      $academic_term_scho = '';
+
+      if(isset($this->request->query['term_id'])){
+
+        $academic_term_id = $this->request->query['term_id'];
+
+        $academic_term = "AND SubjectList.academic_term_id = $academic_term_id";
+
+        $academic_term_scho = "AND ScholarshipTagging.academic_term_id = $academic_term_id";
+
+      }
+
+      $list = $this->SubjectList->query("SELECT * FROM (
+
+        SELECT 
+
+          SubjectList.id,
+
+          SubjectList.student_id,
+
+          Student.student_no,
+
+          Student.regular_yes,
+
+          Student.gender,
+
+          CONCAT(Student.last_name, ', ', IFNULL(Student.first_name,''),'', IFNULL(CONCAT(' ',Student.middle_name), '')) as full_name,
+
+          CONCAT('[',CollegeProgram.id,']::',CollegeProgram.code) as program_name
+
+        FROM
+
+          subject_lists as SubjectList LEFT JOIN
+
+          students as Student ON Student.id = SubjectList.student_id LEFT JOIN
+
+          college_programs as CollegeProgram ON CollegeProgram.id = Student.program_id
+
+        WHERE 
+
+          SubjectList.visible = true AND
+
+          Student.visible = true AND
+
+          CollegeProgram.visible = true AND
+
+          SubjectList.course_schedule_id = $sched $academic_term
+
+      ) as ClassList");
+
+      if(!empty($list)){
+
+        foreach ($list as $key => $value) {
+
+          $student_id = $value['ClassList']['student_id'];
+
+          $list[$key]['ClassList']['isofficiallyenrolled'] = false;
+
+          $list[$key]['ClassList']['scholar'] = false;
+
+          $registration = $this->StudentRegistration->query("
+
+            SELECT 
+
+              StudentRegistration.id,
+
+              StudentRegistration.isofficiallyenrolled
+
+            FROM
+
+              student_registrations as StudentRegistration 
+
+            WHERE
+
+              StudentRegistration.visible = true AND
+
+              StudentRegistration.student_id = $student_id
+
+            ORDER BY
+
+              StudentRegistration.id DESC
+
+          ");
+
+          if(!empty($registration)){
+
+            $list[$key]['ClassList']['isofficiallyenrolled'] = $registration[0]['StudentRegistration']['isofficiallyenrolled'] == 0 ? false : true;
+
+          }
+
+          $scholarship = $this->ScholarshipTagging->query("
+
+            SELECT 
+
+              ScholarshipTagging.id
+
+            FROM
+
+              scholarship_taggings as ScholarshipTagging 
+
+            WHERE
+
+              ScholarshipTagging.visible = true AND
+
+              ScholarshipTagging.student_id = $student_id $academic_term_scho
+
+          ");
+
+          if(!empty($scholarship)){
+
+            $list[$key]['ClassList']['scholar'] = true;
+
+          }
+
+        }
+
+      }
+
+      $data['ClassList'] = !empty($list) ? Set::extract('{}.ClassList',$list) : array();
+
+      // debug($data);
+
+      require("wordwrap.php");
+      $pdf = new ConductPDF();
+      $pdf->SetMargins(5,5,5);
+      $pdf->SetFooter(true);
+      // $pdf->footerSystem = true;
+      $pdf->AliasNbPages();
+      $pdf->AddPage("L", "Legal", 0);
+      $pdf->SetFont("Arial",'',9);
+      $pdf->Cell(0,4,'Republic of the Philippines',0,0,'C');
+      $pdf->Ln(4);
+      $pdf->SetFont("Arial",'B',9);
+      $pdf->Cell(0,4,'Bicol University',0,0,'C');
+      $pdf->Ln(4);
+      $pdf->SetFont("Arial", '', 9);
+      $pdf->Cell(0,4,'Legazpi City',0,0,'C');
+      $pdf->Ln(8);
+      $pdf->SetFont("Arial", 'B', 9);
+      $pdf->Cell(0,5,' OFFICIAL LIST OF ENROLLED STUDENTS',0,0,'C');
+
+      $pdf->Ln(8);
+      $pdf->Cell(0,5,$data['Course']['code']. " :: ". $data['Course']['title'],0,0,'L');
+
+      $pdf->Ln(10);
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->Cell(50,5,'Subject Code',1,0,'R');
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->Cell(115,5,$data['Course']['code'],1,0,'L');
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->Cell(50,5,"Subject Title",1,0,'R');
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->Cell(128,5,$data['Course']['title'],1,0,'L');
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->Cell(50,5,'Class Section',1,0,'R');
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->Cell(115,5,$data['CourseSchedule']['cl_name'],1,0,'L');
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->Cell(50,5,"Academic Units",1,0,'R');
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->Cell(45,5,$data['Course']['lecture_unit'],1,0,'L');
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->Cell(50,5,"Laboratory Units",1,0,'R');
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->Cell(33,5,$data['Course']['laboratory_unit'],1,0,'L');
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->Cell(165,5,'Schedules',1,0,'L');
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->Cell(50,5,"Facluty-in-charge",1,0,'R');
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->Cell(45,5,$data['Employee']['full_name'],1,0,'L');
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->Cell(50,5,"Credit Units",1,0,'R');
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->Cell(33,5,$data['Course']['credit_unit'],1,0,'L');
+
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->Cell(70,5,'Days','LT',0,'L');
+      $pdf->Cell(30,5,'Time','T',0,'C');
+      $pdf->Cell(65,5,'Room','TR',0,'L');
+
+      $pdf->Cell(95,5,'Faculty:','LTR',0,'L');
+      $pdf->Cell(83,5,'','LTR',0,'L');
+
+
+      $y=$pdf->getY();
+      foreach ($data['ClassSchedule'] as $key => $value) {
+        $pdf->Ln(5);
+        $pdf->SetFont("Arial", '', 8);
+        $pdf->Cell(70,5,$value['day'],'L',0,'L');
+        $pdf->Cell(30,5,$value['start_time_tmp'].' - '.$value['end_time_tmp'],0,0,'C');
+        $pdf->Cell(65,5,$value['room'],'R',0,'L');
+        $pdf->Cell(95,5,$value['faculty_name'],'LR',0,'L');
+        
+      }
+      $num = (count($data['ClassSchedule'])*5);
+      $pdf->setY($y+5);
+      $pdf->Cell(260,5,'','LR',0,'L');
+      $pdf->SetFont("Arial", '', 10);
+      $pdf->Cell(83,$num,$data['AcademicTerm']['school_year'].' - '.$data['AcademicTerm']['semester'],'LR',0,'L');
+
+      $pdf->setY($y+$num);
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->Cell(13,5,'No.',1,0,'C');
+      $pdf->Cell(40,5,'Student No',1,0,'C');
+      $pdf->Cell(95,5,"Full Name",1,0,'C');
+      $pdf->Cell(30,5,"Gender",1,0,'C');
+      $pdf->Cell(95,5,"Program",1,0,'C');
+      $pdf->Cell(30,5,"Officially Enrolled?",1,0,'C');
+      $pdf->Cell(40,5,"Remarks",1,0,'C');
+      $pdf->Ln();
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->SetWidths(array(13,40,95,30,95,30,40));
+      $pdf->SetAligns(array('C','C','L','L','L','C','L'));
+
+      $total_students = 0;
+
+      if(!empty($data)){
+
+        foreach ($data['ClassList'] as $key => $data){
+
+          $total_students += 1;
+
+          $pdf->RowLegal(array(
+
+            $key+1,
+
+            $data['student_no'],
+
+            $data['full_name'],
+
+            $data['gender'],
+
+            $data['program_name'],
+
+            $data['isofficiallyenrolled'] ? 'YES' : 'NO',
+
+            $data['scholar']?'Scholar':'',
+
+          ));
+
+        }
+
+      }else{
+
+        $pdf->Cell(343,5,'No data available.',1,1,'C');
+
+      }
+
+      $pdf->Cell(35,5,'Total number of students : ',0,0,'L');
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->Cell(343,5,fnumber($total_students,0),0,1,'L');
+
+      $pdf->output();
+      exit();
+    
+    }
+
   // End Registration Reports
 
 
@@ -5721,35 +6235,35 @@ class PrintController extends AppController {
 
       $payments = $this->Payment->find('all', array(
 
-      'contain' => array(
+        'contain' => array(
 
-        'PaymentDetail' => array(
+          'PaymentDetail' => array(
 
-          'conditions' => array(
+            'conditions' => array(
 
-            'PaymentDetail.visible' => true
+              'PaymentDetail.visible' => true
+
+            ),
 
           ),
 
+          'PaymentMode'
+
         ),
 
-        'PaymentMode'
+        'conditions' => array(
 
-      ),
+          'Payment.visible' => true,
 
-      'conditions' => array(
+          'Payment.student_id'  => $student_id,
 
-        'Payment.visible' => true,
+          'Payment.term_id'  => $acad_id,
 
-        'Payment.student_id'  => $student_id,
+        )
 
-        'Payment.term_id'  => $acad_id,
+      ));
 
-      )
-
-    ));
-
-     $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
+      $full_name = $this->Session->read('Auth.User.first_name').' '.$this->Session->read('Auth.User.last_name');
 
       require("wordwrap.php");
       $pdf = new ConductPDF();
@@ -7176,6 +7690,326 @@ class PrintController extends AppController {
 
     }
 
+    public function class_list_schedule($id = null){
+
+      $term = $this->request->query['term_id'];
+
+      $col = $this->request->query['college'];
+
+      $dep = $this->request->query['department'];
+
+      $prog = $this->request->query['program'];
+
+      $sched = $this->request->query['schedule'];
+
+      $tmpData = $this->CollegeBlock->find('first', array(
+
+          'contain' => array(
+
+            'CourseSchedule' => array(
+
+              'conditions' => array(
+
+                'CourseSchedule.visible' => true
+
+              ),
+
+              'ClassSchedule',
+
+              'Employee',
+
+              'Course'
+
+            ),
+            'College' => array(
+
+              'conditions' => array(
+
+                'College.visible' => true
+
+              ),
+
+            ),
+
+            'AcademicTerm' => array(
+
+              'conditions' => array(
+
+                'AcademicTerm.visible' => true
+
+              ),
+
+            ),
+
+            'CollegeProgram' => array(
+
+              'conditions' => array(
+
+                'CollegeProgram.visible' => true
+
+              ),
+
+            ),
+
+            'Department' => array(
+
+              'conditions' => array(
+
+                'Department.visible' => true
+
+              ),
+
+            ),
+
+          ),
+
+          'conditions' => array(
+
+            'CollegeBlock.visible' => true ,
+
+            'CollegeBlock.term_id'      => $term,
+
+            'CollegeBlock.college_id'      => $col,
+
+            'CollegeBlock.department_id'      => $dep,
+
+            'CollegeBlock.program_id'      => $prog,
+
+            'CollegeBlock.course_schedule_id'      => $sched,
+
+          )
+
+        ));
+
+      // debug($tmpData);
+
+      $tmp = array();
+          
+      if(!empty($tmpData['CourseSchedule']['ClassSchedule'])){
+
+        foreach ($tmpData['CourseSchedule']['ClassSchedule'] as $keys => $values) {
+
+          // debug($values);
+
+          $day = [];
+
+          if($values['sunday_yes']){
+
+            $day[] = 'Sunday';
+
+          }
+
+          if($values['monday_yes']){
+
+            $day[] = 'Monday';
+
+          }
+
+          if($values['tuesday_yes']){
+
+            $day[] = 'Tuesday';
+
+          }
+
+          if($values['wednesday_yes']){
+
+            $day[] = 'Wednesday';
+
+          }
+
+          if($values['thursday_yes']){
+
+            $day[] = 'Thursday';
+
+          }
+
+          if($values['friday_yes']){
+
+            $day[] = 'Friday';
+
+          }
+
+          if($values['saturday_yes']){
+
+            $day[] = 'Saturday';
+
+          }
+
+          // debug($day);
+
+          $room = $this->Room->findById($values['room_id']);
+          
+          $tmp[] = array(
+
+            'day' => $day,
+
+            'faculty_name' => $values['faculty_name'],
+
+            'time_start' => $values['start_time'],
+
+            'time_end' => $values['end_time'],
+
+            'course' => $tmpData['CourseSchedule']['class_name'],
+
+            'room' => $room['Room']['name'],
+
+          );
+
+        }
+
+      }
+
+      // debug($tmp);
+
+
+      require("wordwrap.php");
+      $pdf = new ConductPDF();
+      $pdf->SetMargins(5,10,5);
+      $pdf->SetFooter(true);
+      $pdf->footerSystem = true;
+      $pdf->AliasNbPages();
+      $pdf->AddPage("L", "legal", 0);
+      $pdf->SetFont("Arial", 'B', 12);
+      $pdf->Cell(0,5,strtoupper($this->Global->Settings('lgu_name')),0,0,'L');
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", '', 12);
+      $pdf->Cell(0,5,$tmpData['CourseSchedule']['Employee']['family_name'].', '.$tmpData['CourseSchedule']['Employee']['given_name'].' '.$tmpData['CourseSchedule']['Employee']['middle_name'],0,0,'L');
+      $pdf->Ln(5);
+      $pdf->SetFont("Arial", '', 8);
+      $pdf->Cell(0,5,$tmpData['AcademicTerm']['school_year'].' :: '.$tmpData['AcademicTerm']['semester'],0,0,'L');
+      
+      $pdf->Ln(10);
+      $pdf->SetFont("Arial", 'B', 8);
+      $pdf->SetFillColor(217,237,247);
+      $pdf->Cell(20,7,'',0,0,'C',1);
+      $pdf->Cell(46.42,7,'Monday',0,0,'C',1);
+      $pdf->Cell(46.42,7,'Tuesday',0,0,'C',1);
+      $pdf->Cell(46.42,7,'Wednesday',0,0,'C',1);
+      $pdf->Cell(46.42,7,'Thursday',0,0,'C',1);
+      $pdf->Cell(46.42,7,'Friday',0,0,'C',1);
+      $pdf->Cell(46.42,7,'Saturday',0,0,'C',1);
+      $pdf->Cell(46.42,7,'Sunday',0,0,'C',1);
+      $pdf->Ln();
+      $pdf->SetFont("Arial", '', 8);
+      
+      if(!empty($tmpData)){
+
+          $time = array();
+          $start = strtotime('06:00:00');
+
+          $end = strtotime('20:30:00');
+
+          while ($start <= $end) {
+              $time[] = date('h:i', $start);
+              $start += 1800;
+          }
+          $y = $pdf->getY();
+        foreach ($time as $key => $data){
+
+          $pdf->Cell(20,5,$data,0,0,'C',1);
+          
+          $pdf->Cell(46.42,5,'',1,0,'C');
+          $pdf->Cell(46.42,5,'',1,0,'C');
+          $pdf->Cell(46.42,5,'',1,0,'C');
+          $pdf->Cell(46.42,5,'',1,0,'C');
+          $pdf->Cell(46.42,5,'',1,0,'C');
+          $pdf->Cell(46.42,5,'',1,0,'C');
+          $pdf->Cell(46.42,5,'',1,0,'C'); 
+
+          $pdf->Ln(5);
+
+        }
+        $pdf->setY($y);
+        foreach($tmp as $key => $val){
+
+          $span = 0;
+
+          $tmp[$key]['time_start'] = date("H:i", strtotime($val['time_start']));
+
+          $tmp[$key]['time_end'] = date("H:i", strtotime($val['time_end']));
+
+          $start = strtotime($tmp[$key]['time_start'] );
+          $end = strtotime($tmp[$key]['time_end'] );
+
+          $diff = $end - $start;
+
+          $hours = floor($diff / 3600);
+          $minutes = ($diff % 3600) / 60;
+
+          $span = ($hours*10)+ (($minutes/30)*5);
+
+          foreach($val['day'] as $d){
+
+            $red = rand(150, 255);
+            $green = rand(150, 255);
+            $blue = rand(150, 255);
+
+            $pdf->SetFillColor($red, $green, $blue);
+
+            if($d=='Monday'){
+
+              $pdf->GetTimeStart($val['time_start'],$y);
+
+              $pdf->Cell(20,5,'',0,0,'C');
+              $pdf->MultiCell(46.42,$span,$val['course']." : ".$val['room'],1,'C',1);
+
+            }
+            else if($d=='Tuesday'){
+
+              $pdf->GetTimeStart($val['time_start'],$y);
+
+              $pdf->Cell(66.42,5,'',0,0,'C');
+              $pdf->MultiCell(46.42,$span,$val['course']." : ".$val['room'] ,1,'C',1);
+
+            }else if($d=='Wednesday'){
+              $pdf->GetTimeStart($val['time_start'],$y);
+
+              $pdf->Cell(112.84,5,'',0,0,'C');
+              $pdf->MultiCell(46.42,$span,$val['course']." : ".$val['room'] ,1,'C',1);
+
+            }else if($d=='Thursday'){
+              $pdf->GetTimeStart($val['time_start'],$y);
+
+              $pdf->Cell(159.26,5,'',0,0,'C');
+              $pdf->MultiCell(46.42,$span,$val['course']." : ".$val['room'] ,1,'C',1);
+
+            }else if($d=='Friday'){
+              $pdf->GetTimeStart($val['time_start'],$y);
+
+              $pdf->Cell(205.68,5,'',0,0,'C');
+              $pdf->MultiCell(46.42,$span,$val['course']." : ".$val['room'] ,1,'C',1);
+
+            }else if($d=='Saturday'){
+              $pdf->GetTimeStart($val['time_start'],$y);
+
+              $pdf->Cell(252.1,5,'',0,0,'C');
+              $pdf->MultiCell(46.42,$span,$val['course']." : ".$val['room'] ,1,'C',1);
+
+            }else if($d=='Sunday'){
+              $pdf->GetTimeStart($val['time_start'],$y);
+
+              $pdf->Cell(298.52,5,'',0,0,'C');
+              $pdf->MultiCell(46.42,$span,$val['course']." : ".$val['room'] ,1,'C',1);
+
+            }
+
+          }
+
+
+        }
+        
+
+      }else{
+
+        $pdf->Cell(345,5,'No data available.',1,1,'C');
+
+      }
+
+      $pdf->output();
+      exit();
+
+    }
+
 
   // end Faculty
 
@@ -7225,7 +8059,7 @@ class PrintController extends AppController {
 
         'Student.visible' => true,
 
-        'Student.id'      => $id,
+        'Student.id'      => 7,
 
       )
 
@@ -7310,6 +8144,8 @@ class PrintController extends AppController {
       }
 
     }
+
+    debug($tmp);
 
     $daysOfWeek = array('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday');
 
@@ -12118,141 +12954,6 @@ class PrintController extends AppController {
     exit();
   
   }
-
-  public function official_enrolled_students($id = null){
-
-    require("wordwrap.php");
-    $pdf = new ConductPDF();
-    $pdf->SetMargins(5,5,5);
-    $pdf->SetFooter(true);
-    // $pdf->footerSystem = true;
-    $pdf->AliasNbPages();
-    $pdf->AddPage("L", "Legal", 0);
-    $pdf->SetFont("Arial",'',9);
-    $pdf->Cell(0,4,'Republic of the Philippines',0,0,'C');
-    $pdf->Ln(4);
-    $pdf->SetFont("Arial",'B',9);
-    $pdf->Cell(0,4,'Bicol University',0,0,'C');
-    $pdf->Ln(4);
-    $pdf->SetFont("Arial", '', 9);
-    $pdf->Cell(0,4,'Legazpi City',0,0,'C');
-    $pdf->Ln(8);
-    $pdf->SetFont("Arial", 'B', 9);
-    $pdf->Cell(0,5,' OFFICIAL LIST OF ENROLLED STUDENTS',0,0,'C');
-    $pdf->Ln(8);
-    $pdf->SetFont("Arial", 'B', 10);
-    $pdf->Cell(50,5,'** Replace with actual program',0,0,'L');
-
-    $pdf->Ln(10);
-    $pdf->SetFont("Arial", '', 8);
-    $pdf->Cell(50,5,'Subject Code',1,0,'R');
-    $pdf->SetFont("Arial", 'B', 8);
-    $pdf->Cell(115,5,'',1,0,'L');
-    $pdf->SetFont("Arial", '', 8);
-    $pdf->Cell(50,5,"Subject Title",1,0,'R');
-    $pdf->SetFont("Arial", 'B', 8);
-    $pdf->Cell(128,5,"",1,0,'L');
-    $pdf->Ln(5);
-    $pdf->SetFont("Arial", '', 8);
-    $pdf->Cell(50,5,'Class Section',1,0,'R');
-    $pdf->SetFont("Arial", 'B', 8);
-    $pdf->Cell(115,5,'',1,0,'L');
-    $pdf->SetFont("Arial", '', 8);
-    $pdf->Cell(50,5,"Academic Units",1,0,'R');
-    $pdf->SetFont("Arial", 'B', 8);
-    $pdf->Cell(45,5,"",1,0,'L');
-    $pdf->SetFont("Arial", '', 8);
-    $pdf->Cell(50,5,"Laboratory Units",1,0,'R');
-    $pdf->SetFont("Arial", 'B', 8);
-    $pdf->Cell(33,5,"",1,0,'L');
-    $pdf->Ln(5);
-    $pdf->SetFont("Arial", 'B', 8);
-    $pdf->Cell(165,5,'Schedules',1,0,'L');
-    $pdf->SetFont("Arial", '', 8);
-    $pdf->Cell(50,5,"Facluty-in-charge",1,0,'R');
-    $pdf->SetFont("Arial", 'B', 8);
-    $pdf->Cell(45,5,"",1,0,'L');
-    $pdf->SetFont("Arial", '', 8);
-    $pdf->Cell(50,5,"Credit Units",1,0,'R');
-    $pdf->SetFont("Arial", 'B', 8);
-    $pdf->Cell(33,5,"",1,0,'L');
-
-    $pdf->Ln(5);
-    $pdf->SetFont("Arial", '', 8);
-    $pdf->Cell(20,5,'Days','LT',0,'L');
-    $pdf->Cell(50,5,'Time','T',0,'C');
-    $pdf->Cell(95,5,'Room','TR',0,'L');
-
-    $pdf->Cell(95,5,'Faculty:','LTR',0,'L');
-    $pdf->Cell(83,5,'','LTR',0,'L');
-
-    $pdf->Ln(5);
-    $pdf->SetFont("Arial", '', 8);
-    $pdf->Cell(20,5,'','LB',0,'L');
-    $pdf->Cell(50,5,'','B',0,'C');
-    $pdf->Cell(95,5,'','BR',0,'L');
-    
-    $pdf->Cell(95,5,'','LRB',0,'L');
-    $pdf->Cell(83,5,'','LRB',0,'L');
-
-
-    $pdf->Ln(5);
-    $pdf->SetFont("Arial", 'B', 8);
-    $pdf->Cell(13,5,'No.',1,0,'C');
-    $pdf->Cell(40,5,'Student No',1,0,'C');
-    $pdf->Cell(95,5,"Full Name",1,0,'C');
-    $pdf->Cell(30,5,"Gender",1,0,'C');
-    $pdf->Cell(95,5,"Program",1,0,'C');
-    $pdf->Cell(30,5,"Officially Enrolled?",1,0,'C');
-    $pdf->Cell(40,5,"Remarks",1,0,'C');
-    $pdf->Ln();
-    $pdf->SetFont("Arial", '', 8);
-    $pdf->SetWidths(array(13,40,95,30,95,30,40));
-    $pdf->SetAligns(array('C','C','L','L','L','L','L'));
-
-    $total_students = 0;
-
-    if(!empty($tmpData)){
-
-      foreach ($tmpData as $key => $data){
-
-        $total_students += 1;
-
-        $pdf->RowLegal(array(
-
-          '',
-
-          '',
-
-          '',
-
-          '',
-
-          '',
-
-          '',
-
-          '',
-
-        ));
-
-      }
-
-    }else{
-
-      $pdf->Cell(343,5,'No data available.',1,1,'C');
-
-    }
-
-    $pdf->Cell(35,5,'Total number of students : ',0,0,'L');
-    $pdf->SetFont("Arial", 'B', 8);
-    $pdf->Cell(343,5,fnumber($total_students,0),0,1,'L');
-
-    $pdf->output();
-    exit();
-  
-  }
-
   
 
   public function clearance_list(){
@@ -13836,6 +14537,231 @@ class PrintController extends AppController {
       $pdf->Cell(345,5,'No data available.',1,1,'C');
 
     }
+
+    $pdf->output();
+    exit();
+  
+  }
+
+  public function faculty_report_of_grades($id = null){
+
+    $data = $this->CourseSchedule->find('first', array(
+
+      'conditions' => array(
+
+        'CourseSchedule.visible' => true,
+
+        'CourseSchedule.id' => $id
+
+      )
+
+    ));
+
+    $course = $this->Course->findById($data['CourseSchedule']['course_id']);
+
+    $academic_term = $this->AcademicTerm->findById($data['CourseSchedule']['academic_term_id']);
+
+    $tmp = $this->SubjectList->query("
+
+      SELECT 
+
+        SubjectList.*,
+
+        CONCAT(IFNULL(Student.last_name,''),', ',IFNULL(Student.first_name,''),' ',IFNULL(LEFT(Student.middle_name, 1),'')) as full_name
+
+      FROM  
+
+        subject_lists as SubjectList LEFT JOIN 
+
+        students as Student ON Student.id = SubjectList.student_id
+
+      WHERE 
+
+        Student.visible = true AND 
+
+        SubjectList.visible = true AND 
+
+        SubjectList.course_schedule_id = $id
+
+      ORDER BY 
+
+        full_name ASC
+
+    ");
+
+    require("wordwrap.php");
+    $pdf = new ConductPDF();
+    $pdf->SetMargins(5,10,5);
+    $pdf->SetFooter(false);
+    $pdf->footerSystem = false;
+    $pdf->AliasNbPages();
+    $pdf->AddPage("P", "legal", 0);
+    $pdf->SetFont("Arial", '', 6);
+    $y = $pdf->GetY();
+    $pdf->MultiCell(35,3,"(To be prepared in 3 copies; Original for the University Registrar, duplicate and     triplicate copies for the Colllege Registrar)",0,'L',0);
+    $pdf->SetXY(0,$y);
+    $pdf->SetFont("Times", '', 8);
+    $pdf->Cell(0,5,'Republic of the Philippines',0,1,'C');
+    $pdf->SetX(0);
+    $pdf->SetFont("Times", 'B', 12);
+    $pdf->Cell(0,5,'BICOL UNIVERSITY',0,1,'C');
+    $pdf->SetX(0);
+    $pdf->SetFont("Times", '', 8);
+    $pdf->Cell(0,5,'Legazpi City',0,1,'C');
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 10);
+    $pdf->Cell(0,5,'REPORT OF GRADES',0,1,'C');
+    $pdf->Ln();
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Cell(25,5,'Course Code :',0,0,'L');
+    $pdf->Cell(90,5,$course['Course']['code'],0,0,'L');
+    $pdf->Line(31,$pdf->getY()+4,120,$pdf->getY()+4);
+    $pdf->Cell(11,5,'Units :',0,0,'L');
+    $pdf->Cell(35,5,$course['Course']['credit_unit'],0,0,'L');
+    $pdf->Line(132,$pdf->getY()+4,165,$pdf->getY()+4);
+    $pdf->Cell(20,5,'School Year :',0,0,'L');
+    $pdf->Cell(50,5,$academic_term['AcademicTerm']['school_year'],0,0,'L');
+    $pdf->Ln();
+    $pdf->Cell(25,5,'Descriptive Title :',0,0,'L');
+    $pdf->Cell(90,5,$course['Course']['description'],0,0,'L');
+    $pdf->Line(31,$pdf->getY()+4,120,$pdf->getY()+4);
+    $pdf->Cell(11,10,'Time :',0,0,'L');
+    $pdf->Cell(35,10,'',0,0,'L');
+    $pdf->Line(132,$pdf->getY()+7,165,$pdf->getY()+7);
+
+    
+
+    $check1 = '';
+    $check2 = '';
+    $check3 = '';
+
+    if($academic_term['AcademicTerm']['semester'] == '1st Semester'){
+
+      $check1 = 8;
+
+    }elseif($academic_term['AcademicTerm']['semester'] == '2nd Semester'){
+
+      $check2 = 8;
+
+    }elseif($academic_term['AcademicTerm']['semester'] == 'Summer'){
+
+      $check3 = 8;
+
+    }
+
+    $pdf->Cell(1,5,'[    ]',0,0,'L');
+    $pdf->SetFont('ZapfDingbats','', 10);
+    $pdf->Cell(5,5,$check1,0,0,'L');
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Cell(50,5,'1st Semester',0,0,'L');
+
+    $pdf->Ln();
+    $pdf->Cell(25,5,'Course & Year :',0,0,'L');
+    $pdf->Cell(90,5,$course['Course']['title'].' - '.$academic_term['AcademicTerm']['school_year'],0,0,'L');
+    $pdf->Line(31,$pdf->getY()+4,120,$pdf->getY()+4);
+    $pdf->Cell(11,15,'Days :',0,0,'L');
+    $pdf->Cell(35,15,'',0,0,'L');
+    $pdf->Line(132,$pdf->getY()+9,165,$pdf->getY()+9);
+    $pdf->Cell(1,5,'[    ]',0,0,'L');
+    $pdf->SetFont('ZapfDingbats','', 10);
+    $pdf->Cell(5,5,$check2,0,0,'L');
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Cell(50,5,'2nd Semester',0,0,'L');
+    $pdf->Ln();
+    $pdf->Cell(25,5,'Major & Section :',0,0,'L');
+    $pdf->Cell(90,5,'',0,0,'L');
+    $pdf->Line(31,$pdf->getY()+4,120,$pdf->getY()+4);
+    $pdf->Cell(46,5,'',0,0,'L');
+    $pdf->Cell(1,5,'[    ]',0,0,'L');
+    $pdf->SetFont('ZapfDingbats','', 10);
+    $pdf->Cell(5,5,$check3,0,0,'L');
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Cell(50,5,'Summer',0,0,'L');
+    $pdf->Ln(15);
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->Cell(100,5,'Print Names',1,0,'C',0);
+    $pdf->Cell(60,5,'Grades',1,0,'C',0);
+    $pdf->Cell(45,13,'REMARKS',1,0,'C',0);
+    $pdf->Ln(5);
+    $pdf->SetFont("Arial", '', 7);
+    $pdf->Cell(45,8,'(Family)','LBT',0,'C',0);
+    $pdf->Cell(45,8,'(Given)','BT',0,'C',0);
+    $pdf->Cell(10,8,'(M.I.)','BTR',0,'C',0);
+    $pdf->Cell(20,8,'MID-TERM',1,0,'C',0);
+    $pdf->Cell(20,4,'TENTATIVE ','',0,'C',0);
+    $pdf->Cell(20,8,'FINAL',1,0,'C',0);
+    $pdf->Ln(4);
+    $pdf->Cell(120,4,' ','',0,'C',0);
+    $pdf->Cell(20,4,'RATING ','B',0,'C',0);
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Ln(4);
+    $pdf->SetWidths(array(100,20,20,20,45));
+    $pdf->SetAligns(array('L','C','L','L','C'));
+
+    if(!empty($tmp)){
+
+      foreach ($tmp as $key => $datas){
+
+        $pdf->RowLegal(array(
+
+          $datas[0]['full_name'],
+
+          '',
+
+          '',
+
+          '',
+
+          '',
+
+        ));
+
+      }
+
+      $pdf->Cell(205,4,'*** nothing follows ***',1,0,'C',0);
+
+    }else{
+
+      $pdf->Cell(205,5,'No data available.',1,1,'C');
+
+    }
+
+    $pdf->Ln(5);
+    $pdf->SetFont("Arial", 'B', 7);
+    $pdf->Cell(45,5,'Grading System',0,1,'L',0);
+    $pdf->SetFont("Arial", '', 7);
+    $pdf->Cell(45,4,'1.0 -- 99-100%; 1.1 -- 98%; 1.2 -- 97%; 1.3 -- 96%; 1.4 -- 95% (Outstanding); 1.5 -- 94%;',0,1,'L',0);
+    $pdf->Cell(45,4,'1.6 -- 93%; 1.7--92%(Superior); 1.8 -- 91%; 1.9 -- 90%; 2.0 -- 89%; 2.1 -- 88%; 2.2 -- 87%;',0,1,'L',0);
+    $pdf->Cell(45,4,'2.3 -- 86%; 2.4--85%(Very Satisfactory); 2.5--84%; 2.6 -- 82-83%; 2.7 -- 80-81%(Satisfactory);',0,1,'L',0);
+    $pdf->Cell(45,4,'2.8 -- 78-79%; 2.9 -- 76-77%; 3.0 -- 75%(Fair); 3.1-4.0 CONDITIONAL FAILURE (Lowest Possible',0,1,'L',0);
+    $pdf->Cell(45,4,'Mid-Term Rating) 5.0 -- Failure; Inc. -- INCOMPLETE',0,1,'L',0);
+
+    $pdf->Ln(10);
+    $pdf->SetFont("Arial", 'B', 8);
+    $pdf->Cell(123,5,'',0,0,'L',0);
+    $pdf->Line(115,$pdf->getY()+4,190,$pdf->getY()+4);
+    $pdf->Cell(50,5,'LUISA RAGUERO',0,0,'C',0);
+
+    $pdf->Ln(4);
+    $pdf->SetFont("Arial", '', 7);
+    $pdf->Cell(123,5,'',0,0,'L',0);
+    $pdf->Cell(50,5,"Instructor's Professor 's Signature",0,0,'C',0);
+    $pdf->Ln(3);
+    $pdf->Cell(123,5,'',0,0,'L',0);
+    $pdf->Cell(50,5,"over printed name",0,0,'C',0);
+
+    $pdf->Ln(15);
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Cell(110,5,'',0,0,'L',0);
+    $pdf->Cell(50,5,"RECEIVED BY:",0,0,'L',0);
+    $pdf->Cell(50,5,"",0,0,'L',0);
+    $pdf->Line(140,$pdf->getY()+4,190,$pdf->getY()+4);
+    $pdf->Ln();
+    $pdf->SetFont("Arial", '', 8);
+    $pdf->Cell(110,5,'',0,0,'L',0);
+    $pdf->Cell(50,5,"DATE:",0,0,'L',0);
+    $pdf->Cell(50,5,"",0,0,'L',0);
+    $pdf->Line(140,$pdf->getY()+4,190,$pdf->getY()+4);
 
     $pdf->output();
     exit();

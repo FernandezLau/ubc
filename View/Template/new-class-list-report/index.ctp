@@ -1,86 +1,144 @@
 <?php if (hasAccess('new class list report/index', $currentUser)): ?>
 <div class="row">
   <div class="col-lg-12 mt-3">
-    <div class="card">
+    <div class="card" style="margin-bottom: 20px;">
       <div class="card-body">
-        <h4 class="header-title">CLASS LIST REPORT</h4>
-        <div class="clearfix"></div><hr>
-        <div class="col-md-12">
-          <div class="row">
-            <div class="col-md-8 col-xs-12" style="margin-bottom: 2px;padding-left: 0px">
-              <?php if (hasAccess('new class list report/print', $currentUser)): ?>
-                <a ng-click="printClassList()" class="btn btn-danger btn-sm btn-min"><i class="fa fa-print"></i> PRINT CLASS LIST </a>
-                <a ng-click="printClassSchedule()" class="btn btn-success btn-sm btn-min"><i class="fa fa-print"></i> PRINT CLASS SCHEDULE </a>
-              <?php endif ?>
-              <button type="button" class="btn btn-warning btn-min" ng-click="reload()"><i class="fa fa-refresh"></i> RELOAD </button>
+        <h4 class="header-title">REPORTS MODULE</h4><br>
+        <h5> Class List </h5>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom: 20px;">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label> ACADEMIC TERM <i class="required">*</i></label>
+              <select class="form-control" ng-model="search.academic_term_id" ng-options="opt.id as opt.value for opt in academic_terms" data-validation-engine="validate[required]">
+                <option value=""></option>
+              </select>
             </div>
-            <div class="col-md-4 col-xs-12 pull-right">
-              <div class="input-group-prepend">
-                <span class="input-group-text"><i class="fa fa-search"></i></span>
-                <input type="text" class="form-control search" ng-enter="searchy(searchTxt)" placeholder="SEARCH HERE" ng-model="searchTxt">
-              </div>
-              <sup style="font-color:gray">Press Enter to search</sup> 
+          </div> 
+          <div class="clearfix"></div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label> COLLEGE <i class="required">*</i></label>
+              <select class="form-control" ng-model="search.college_id" ng-options="opt.id as opt.value for opt in colleges" ng-change = "getDepartment(search.college_id)" data-validation-engine="validate[required]">
+                <option value=""></option>
+              </select>
+            </div>
+          </div> 
+          <div class="clearfix"></div>
+          <div class="col-md-6" ng-show = "search.college_id !== undefined && search.college_id !== null && search.college_id !== ''">
+            <div class="form-group">
+              <label> DEPARTMENT <i class="required">*</i></label>
+              <select class="form-control" ng-model="search.department_id" ng-options="opt.id as opt.value for opt in departments" ng-change = "getProgram(search.department_id)" data-validation-engine="validate[required]">
+                <option value=""></option>
+              </select>
+            </div>
+          </div> 
+          <div class="clearfix"></div>
+          <div class="col-md-6" ng-show = "search.department_id !== undefined && search.department_id !== null && search.department_id !== ''">
+            <div class="form-group">
+              <label> PROGRAM <i class="required">*</i></label>
+              <select class="form-control" ng-model="search.program_id" ng-options="opt.id as opt.value for opt in programs" ng-change = "getCourse(search.program_id)" data-validation-engine="validate[required]">
+                <option value=""></option>
+              </select>
+            </div>
+          </div> 
+          <div class="clearfix"></div>
+          <div class="col-md-6" ng-show = "search.program_id !== undefined && search.program_id !== null && search.program_id !== ''">
+            <div class="form-group">
+              <label> COURSE SCHEDULE <i class="required">*</i></label>
+              <select class="form-control" ng-model="search.course_schedule_id" ng-options="opt.id as opt.value for opt in course_schedules" ng-change = "getSchedule(search.course_schedule_id)" data-validation-engine="validate[required]">
+                <option value=""></option>
+              </select>
+            </div>
+          </div> 
+          <div class="col-md-12">
+            <div class="clearfix"></div><hr>
+            <div class="col-md-12 col-xs-12" style="margin-bottom: 2px;padding-left: 0px">
+              <button type="button" class="btn btn-primary btn-min" ng-click="showlist()"><i class="glyphicon glyphicon-th-list"></i> DISPLAY CLASS LIST </button>
+                <a ng-click="printClassList()" class="btn btn-danger btn-sm btn-min"><i class="fa fa-print"></i> PRINT CLASS LIST </a>
+                <!-- <a ng-click="printClassSchedule()" class="btn btn-success btn-sm btn-min"><i class="fa fa-print"></i> PRINT CLASS SCHEDULE </a> -->
+                <a ng-click="printClass()" class="btn btn-success btn-sm btn-min"><i class="fa fa-print"></i> PRINT CLASS SCHEDULE </a>
             </div>
           </div>
-        </div>
+        </div> 
+      </div>
+    </div>
+    <div class="card" ng-show = "show_class_list" style="{{ !show_class_list ? 'margin-bottom: 20px' : '' }}">
+      <div class="card-body">
+        <h4><b> {{ search.code }} :: {{ search.name | uppercase }} </b></h4>
         <div class="clearfix"></div><hr>
-        <div class="single-table mb-5">
+        <div class="single-table">
           <div class="table-responsive">
             <table class="table table-bordered text-center">
-              <thead>
-                <tr class="bg-info">
-                  <th class="w10px" style="width: 50px">NO.</th>
-                  <th>YEAR AND TERM</th>
-                  <th>TEMPLATE OF FEES</th>
-                  <th>ACADEMIC TERM</th>
-                  <th>ASSESS FEE</th>
-                </tr>
-              </thead>
               <tbody>
-                <tr ng-repeat="data in datas">
-                  <td class="text-center">{{ (paginator.page - 1 ) * paginator.limit + $index + 1 }}</td>
-                  <td class="text-center">{{ data.year_term }}</td>
-                  <td class="text-left">{{ data.template_fees }}</td>
-                  <td class="text-left">{{ data.academic_term }}</td>
-                  <td class="text-left">{{ data.assess_fee }}</td>
+                <tr>
+                  <td class="text-right" colspan="2">Subject Code</td>
+                  <th class="text-left">{{ schedule.Course.code }}</th>
+                  <td class="text-right">Subject Title</td>
+                  <th class="text-left" colspan="3">{{ schedule.Course.title }}</th>
                 </tr>
-                <tr ng-show="datas == null || datas == ''">
-                  <td colspan="6">No available data</td>
+                <tr>
+                  <td class="text-right" colspan="2">Class Section</td>
+                  <th class="text-left">{{ schedule.CourseSchedule.cl_name }}</th>
+                  <td class="text-right">Academic Units</td>
+                  <th class="text-left">{{ schedule.Course.lecture_unit }}</th>
+                  <td class="text-right">Laboratory Units</td>
+                  <th class="text-left">{{ schedule.Course.laboratory_unit }}</th>
                 </tr>
-                
+                <tr>
+                  <th class="text-left" colspan="3">Schedules</th>
+                  <td class="text-right">Faculty-in-charge</td>
+                  <th class="text-left">{{ schedule.Employee.full_name }}</th>
+                  <td class="text-right">Credit Units</td>
+                  <th class="text-left">{{ schedule.Course.credit_unit }}</th>
+                </tr>
+                <tr>
+                  <td class="text-left" colspan="3"><div ng-repeat = "sched in schedule.ClassSchedule">{{ sched.schedule }}</div><br></td>
+                  <td class="text-left" colspan="4"><div ng-repeat = "sched in schedule.ClassSchedule">Faculty : <b>{{ sched.faculty_no_id }}</b></div><br></td>
+                </tr>
+                <tr>
+                  <th class="text-center">EnrollementID</th>
+                  <th class="text-center">Student No</th>
+                  <th class="text-center">Full Name</th>
+                  <th class="text-center">Program</th>
+                  <th class="text-center">Officially<br>Enrolled?</th>
+                  <th class="text-center">Regular?</th>
+                  <th class="text-center">Scholar?</th>
+                </tr>
+                <tr ng-repeat = "class in schedule.ClassList">
+                  <td class="text-center">{{ class.id }}</td>
+                  <td class="text-center">{{ class.student_no }}</td>
+                  <td class="text-left">{{ class.full_name }}</td>
+                  <td class="text-left">{{ class.program_name }}</td>
+                  <td class="text-center">
+                    <span class="glyphicon glyphicon-remove" ng-if = "!class.isofficiallyenrolled"></span>
+                    <span class="glyphicon glyphicon-ok" ng-if = "class.isofficiallyenrolled"></span>
+                  </td>
+                  <td class="text-center">
+                    <span class="glyphicon glyphicon-remove" ng-if = "class.regular_yes"></span>
+                    <span class="glyphicon glyphicon-ok" ng-if = "!class.regular_yes"></span>
+                  </td>
+                  <td class="text-center">
+                    <span class="glyphicon glyphicon-remove" ng-if = "!class.scholar"></span>
+                    <span class="glyphicon glyphicon-ok" ng-if = "class.scholar"></span>
+                  </td>
+                </tr>
+                <tr ng-show="schedule.ClassList != null && schedule.ClassList != ''">
+                  <th class="text-left" colspan="8">Total number of students : {{ schedule.ClassList.length }} </th>
+                </tr>    
+                <tr ng-show="schedule.ClassList == null || schedule.ClassList == ''">
+                  <td colspan="8">No available data</td>
+                </tr>                
               </tbody>
             </table>
           </div>
         </div>
-        <div class="clearfix"></div>
-        <div class="row">
-          <div class="col-md-12">
-            <ul class="pagination justify-content-center">
-              <li class="page-item">
-                <a class="page-link" href="javascript:void(0)" ng-click="load({ page: 1, search: searchTxt,date : dateToday,startDate : startDate,endDate : endDate, college_id: college_id, degree_id: degree_id })"><sub>&laquo;&laquo;</sub></a>
-              </li>
-              <li class="page-item prevPage {{ !paginator.prevPage? 'disabled':'' }}">
-                <a class="page-link" href="javascript:void(0)" ng-click="load({ page: paginator.page - 1, search: searchTxt,date : dateToday,startDate : startDate,endDate : endDate, college_id: college_id, degree_id: degree_id })">&laquo;</a>
-              </li>
-              <li ng-repeat="page in pages" class="page-item {{ paginator.page == page.number ? 'active':''}}" >
-                <a class="page-link" href="javascript:void(0)" class="text-center" ng-click="load({ page: page.number, search: searchTxt,date : dateToday,startDate : startDate,endDate : endDate, college_id: college_id, degree_id: degree_id })">{{ page.number }}</a>
-              </li>
-              <li class="page-item nextPage {{ !paginator.nextPage? 'disabled':'' }}">
-                <a class="page-link" href="javascript:void(0)" ng-click="load({ page: paginator.page + 1, search: searchTxt,date : dateToday,startDate : startDate,endDate : endDate, college_id: college_id, degree_id: degree_id })">&raquo;</a>
-              </li>
-              <li class="page-item">
-                <a class="page-link" href="javascript:void(0)" ng-click="load({ page: paginator.pageCount, search: searchTxt,date : dateToday,startDate : startDate,endDate : endDate, college_id: college_id, degree_id: degree_id })"><sub>&raquo;&raquo;</sub> </a>
-              </li>
-            </ul>
-            <div class="clearfix"></div>
-            <div class="text-center" ng-show="paginator.pageCount > 0">
-              <sup class="text-primary">Page {{ paginator.pageCount > 0 ? paginator.page : 0 }} out of {{ paginator.pageCount }}</sup>
-            </div>
-          </div>
-        </div>
+        <div class="clearfix"></div><hr>
       </div>
     </div>
   </div>
 </div>
 <?php endif ?>
-
