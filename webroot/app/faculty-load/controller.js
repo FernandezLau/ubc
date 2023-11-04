@@ -64,26 +64,31 @@ app.controller('FacultyLoadController', function($scope, Select) {
 
       $scope.datas = e.data;
 
+      $scope.total_teaching_load = 0;
+
+      $scope.total_load = 0;
+
+      if($scope.datas.length > 0){
+
+        $.each($scope.datas, function(i,val){
+
+          $scope.total_teaching_load += parseFloat(val.credit_unit);
+
+          $scope.total_load += parseFloat(val.credit_unit);
+
+        });
+
+      }
+
     });
 
     $scope.showAll = 1;
 
   }
 
-  $scope.print = function(){
+  $scope.print = function(id){
 
-    date = "";
-    
-    if ($scope.conditionsPrint !== '') {
-    
-
-      printTable(base + 'print/FacultyLoad?print=1' + $scope.conditionsPrint);
-
-    }else{
-
-      printTable(base + 'print/FacultyLoad?print=1');
-
-    }
+    printTable(base + 'print/faculty_report_of_grades/' + id);
 
   }
 

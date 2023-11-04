@@ -35,19 +35,17 @@
                       </div>
                   </div>
                   <div class="col-md-2">
-                      <?php if (hasAccess('degree management/print', $currentUser)): ?>
-                          <div class="d-flex align-items-center h-100"> <!-- Vertically center the button -->
-                              <a ng-click="printSchedule()" class="btn btn-primary btn-sm btn-min">
-                                  <i class="fa fa-print"></i> PRINT FACULTY SCHEDULE
-                              </a>
-                          </div>
-                      <?php endif ?>
+                    <?php if (hasAccess('degree management/print', $currentUser)): ?>
+                        <div class="d-flex align-items-center h-100"> <!-- Vertically center the button -->
+                          <a ng-click="printSchedule()" class="btn btn-primary btn-sm btn-min">
+                            <i class="fa fa-print"></i> PRINT FACULTY SCHEDULE
+                          </a>
+                        </div>
+                    <?php endif ?>
                   </div>
               </div>
-          </div>
+            </div>
 
-
-              
             <div class="col-md-12">
               <table class="table table-bordered text-center">
                 <thead>
@@ -97,6 +95,44 @@
                     <td class="text-center" colspan="12">No data available.</td>
                   </tr>
                 </tbody>
+                <tfoot ng-if="datas != ''">
+                  <tr>
+                    <th class="text-left">Teaching Load</th>
+                    <th class="text-center" colspan="3"></th>
+                    <th class="text-center">{{ total_teaching_load }}</th>
+                    <th class="text-center" colspan="9"></th>
+                  </tr>
+                  <tr>
+                    <th class="text-left">Add'l Load (WEC):Research</th>
+                    <th class="text-center" colspan="3"></th>
+                    <th class="text-center"></th>
+                    <th class="text-center" colspan="9"></th>
+                  </tr>
+                  <tr>
+                    <th class="text-left">Extension</th>
+                    <th class="text-center" colspan="3"></th>
+                    <th class="text-center"></th>
+                    <th class="text-center" colspan="9"></th>
+                  </tr>
+                  <tr>
+                    <th class="text-left">Administration</th>
+                    <th class="text-center" colspan="3"></th>
+                    <th class="text-center"></th>
+                    <th class="text-center" colspan="9"></th>
+                  </tr>
+                  <tr>
+                    <th class="text-left">Total Load</th>
+                    <th class="text-center" colspan="3"></th>
+                    <th class="text-center">{{ total_load }}</th>
+                    <th class="text-center" colspan="9"></th>
+                  </tr>
+                  <tr>
+                    <th class="text-left">Overload</th>
+                    <th class="text-center" colspan="3"></th>
+                    <th class="text-center"></th>
+                    <th class="text-center" colspan="9"></th>
+                  </tr>
+                </tfoot>
               </table>
             </div>
 

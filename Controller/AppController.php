@@ -65,9 +65,13 @@ class AppController extends Controller {
 
 	public function beforeFilter() {
 
-		if($this->name == 'CakeError')
+		//Uncomment to show error, if not redirect to error landing page
 
-      $this->layout = 'error';
+    // if($this->name == 'CakeError'){
+
+    //   $this->layout = 'error';
+
+    // }
 
     $serverUrl = $this->serverUrl();
 

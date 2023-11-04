@@ -587,6 +587,8 @@ class TemplateController extends AppController {
 
   public function users__view() {}
 
+  public function users__change_profile() {}
+
   public function user_logs__index() {}
 
   public function backup__index() {}
@@ -621,25 +623,7 @@ class TemplateController extends AppController {
 
   public function faculty_qce__evaluate_faculty() {}
 
-  //ZAM
-  //REFERRAL SLIP
-  public function referral_slip__index() {}
-
-  public function referral_slip__add() {}
-
-  public function referral_slip__edit() {}
-
-  public function referral_slip__view() {}
-
-  //COUNESLING INTAKE
-
-  public function counseling_intake__index() {}
-
-  public function counseling_intake__add() {}
-
-  public function counseling_intake__edit() {}
-
-  public function counseling_intake__view() {}
+  public function certificate_of_registration__index() {}
 
 }
 

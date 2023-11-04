@@ -237,11 +237,7 @@
 
     'faculty-qce',
 
-    //ZAM
-
-    'referral-slip',
-
-    'counseling-intake',
+    'certificate-of-registration',
       
   );
 

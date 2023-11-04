@@ -341,14 +341,7 @@
 
     'faculty_qces',
 
-    //ZAM
-
-    'referral_slips',
-
-    'counseling_intakes',
-
-
-
+    'certificate_of_registrations',
 
   );
 

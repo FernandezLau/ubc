@@ -8907,6 +8907,178 @@ class SelectController extends AppController {
         
       }
 
+    } else if ($code == 'get-student-schedule') {
+
+      $academic_term_id = $this->request->query['academic_term_id'];
+
+      $student_id = $this->Session->read('Auth.User.studentId');
+
+      $schedules = $this->CourseSchedule->query("
+
+        SELECT 
+
+          ClassSchedule.*
+
+        FROM  
+
+          subject_lists as SubjectList LEFT JOIN 
+
+          class_schedules as ClassSchedule ON SubjectList.course_schedule_id = ClassSchedule.course_schedule_id
+
+        WHERE
+
+          SubjectList.academic_term_id = $academic_term_id  AND 
+
+          SubjectList.student_id = $student_id AND 
+
+          SubjectList.visible = true AND 
+
+          ClassSchedule.visible = true 
+
+      ");
+
+      $tmp = array();
+
+      if(!empty($schedules)){
+
+        foreach ($schedules as $keys => $values) {
+        
+          $day = '';
+
+          if($values['ClassSchedule']['sunday_yes']){
+
+            $day = 'Sunday';
+
+          }elseif($values['ClassSchedule']['monday_yes']){
+
+            $day = 'Monday';
+
+          }elseif($values['ClassSchedule']['tuesday_yes']){
+
+            $day = 'Tuesday';
+
+          }elseif($values['ClassSchedule']['wednesday_yes']){
+
+            $day = 'Wednesday';
+
+          }elseif($values['ClassSchedule']['thursday_yes']){
+
+            $day = 'Thursday';
+
+          }elseif($values['ClassSchedule']['friday_yes']){
+
+            $day = 'Friday';
+
+          }elseif($values['ClassSchedule']['saturday_yes']){
+
+            $day = 'Saturday';
+
+          }
+
+          $course_schedule = $this->CourseSchedule->findById($values['ClassSchedule']['course_schedule_id']);
+
+          $room = $this->Room->findById($values['ClassSchedule']['room_id']);
+          
+          $tmp[] = array(
+
+            'day' => $day,
+
+            'faculty_name' => $values['ClassSchedule']['faculty_name'],
+
+            'time_start' => $values['ClassSchedule']['start_time'],
+
+            'time_end' => $values['ClassSchedule']['end_time'],
+
+            'course' => $course_schedule['CourseSchedule']['class_name'],
+
+            'room' => $room['Room']['name'],
+
+          );
+          
+        }
+
+      }
+
+      $daysOfWeek = array('Subday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday');
+
+      $datas = [];
+
+      foreach ($daysOfWeek as $key => $value) {
+
+        $colors = array("#FAEDCB","#C9E4DE","#C6DEF1","#DBCDF0","#F2C6DE","#F7D9C4");
+
+        $perDay = [];
+        shuffle($colors);
+
+        foreach ($tmp as $data) {
+
+          if($value==$data['day']){
+
+            $start = date("H:i", strtotime($data['time_start']));
+
+            $end = date("H:i", strtotime($data['time_end']));
+
+            $randomIndex = array_rand($colors);
+
+            // Use the random index to access the randomly selected color
+            $randomColor = $colors[$randomIndex];
+
+            $perDay[] = array(
+
+              // 'id'            => $data['id'],
+
+              // 'code'     => $data['code'],
+
+              'faculty_name'   => $data['faculty_name'],
+
+              'day'   => $data['day'],
+
+              'course'        => $data['course'],
+
+              'room'        => $data['room'],
+
+              'time_start'        => $start,
+
+              'time_end'        => $end,
+
+              'color' => $randomColor
+
+            );
+
+            $indexToRemove = array_search($randomColor, $colors);
+
+            if ($indexToRemove !== false) {
+              // Unset the element with the found index
+              unset($colors[$indexToRemove]);
+
+            }
+
+          }
+
+        }
+
+        $datas[] = $perDay;
+        
+      }
+
+    } else if ($code == 'check-old-password') {
+
+      $id = $this->request->query['id'];
+
+      $old_password = $this->request->query['old_password'];
+
+      $user = $this->User->findById($id);
+
+      if ($this->Auth->password($old_password) === $user['User']['password']) {
+
+        $datas = 1;
+
+      } else {
+
+        $datas = 0;
+
+      }
+
     } else {
 
       $datas = array();

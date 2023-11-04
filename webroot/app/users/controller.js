@@ -941,3 +941,101 @@ app.controller('UsersEditController', function($scope, $routeParams, User, Selec
   }
 
 }); 
+
+app.controller('UsersChangeProfileController', function($scope, $routeParams, User, Select) {
+
+  $scope.id = $routeParams.id;
+
+  $scope.data = {};
+
+  $scope.data.PermissionSelection = [];
+
+  $scope.data.UserPermission = [];
+
+  // load 
+
+  $scope.load = function() {
+
+    User.get({ id: $scope.id }, function(e) {
+
+      $scope.data = e.data;
+
+    });
+
+  }
+
+  $scope.load();
+
+  $scope.save = function(){
+
+    bootbox.confirm('Are you sure you want to save changes?', function(c) {
+
+      if (c) {
+
+        Select.get({code: 'check-old-password', id : $scope.id, old_password : $scope.data.User.old_password}, function(x){
+
+          if(x.data){
+
+            if($scope.data.User.password == $scope.data.User.confirm_password){
+
+              User.update({id:$scope.id}, $scope.data, function(e) {
+
+                if (e.ok) {
+
+                  $.gritter.add({
+
+                    title: 'Successful!',
+
+                    text:  'User profile has been successfully updated',
+
+                  });
+
+                  window.location = '#/dashboard';
+
+                } else {
+
+                  $.gritter.add({
+
+                    title: 'Warning!',
+
+                    text:  e.msg,
+
+                  });
+
+                }
+
+              });
+
+            }else{
+
+              $.gritter.add({
+
+                title: 'Warning!',
+
+                text:  'New password does not match the confirmation password.',
+
+              });
+
+            }
+
+          }else{
+
+            $.gritter.add({
+
+              title: 'Warning!',
+
+              text:  'Old password is incorrect.',
+
+            });
+
+          }
+
+        });
+
+      }
+
+    });
+
+  }
+
+});

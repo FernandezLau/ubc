@@ -32,6 +32,14 @@ app.config(function($routeProvider) {
 
     controller: 'UsersViewController',
 
+  })
+
+  .when('/users/change-profile/:id', {
+
+    templateUrl: tmp + 'users__change_profile',
+
+    controller: 'UsersChangeProfileController',
+
   });
 
 });
