@@ -38,6 +38,23 @@ class CollegeBlock extends AppModel {
 
     ),
 
+    'CollegeProgram' => array(
+
+      'foreignKey' => 'program_id'
+
+    ),
+    'Department' => array(
+
+      'foreignKey' => 'department_id'
+
+    ),
+
+    'CourseSchedule' => array(
+
+      'foreignKey' => 'course_schedule_id'
+
+    ),
+
   );
 
   public function getAllCollegeBlock($conditions=array()){

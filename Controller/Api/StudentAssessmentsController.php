@@ -44,6 +44,20 @@ class StudentAssessmentsController extends AppController {
 
     }
 
+    $conditions['student'] = '';
+
+    if($this->Session->read('Auth.User.studentId')!=null){
+
+      $student_id = $this->Session->read('Auth.User.studentId');
+
+      $conditions['student'] = " AND StudentRegistration.student_id = $student_id"; 
+
+      $conditionsPrint .= '&student='.$student_id;
+
+    }
+
+    // var_dump($this->Session->read('Auth.User.studentId'));
+
     $this->paginate = array('StudentAssessment'=>array(
 
       'conditions' => $conditions,
@@ -55,6 +69,8 @@ class StudentAssessmentsController extends AppController {
       'extra' => array('conditions'=>$conditions)
 
     ));
+
+
 
     $tmpData = $this->paginate('StudentAssessment');
 

@@ -92,20 +92,9 @@ app.controller('FacultyLoadController', function($scope, Select) {
 
   }
 
-  $scope.printSchedule = function(){
+  $scope.printSchedule = function(term,id){
 
-    date = "";
-    
-    if ($scope.conditionsPrint !== '') {
-    
-
-      printTable(base + 'print/faculty_class_schedule?print=1' + $scope.conditionsPrint);
-
-    }else{
-
-      printTable(base + 'print/faculty_class_schedule?print=1');
-
-    }
+    printTable(base + 'print/faculty_class_schedule/' + term+'/'+id);
 
   }
 

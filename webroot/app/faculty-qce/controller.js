@@ -289,7 +289,7 @@ app.controller('FacultyQceEvaluateFacultyController', function($scope,$routePara
 
   $scope.load();
 
-  $(".next").click(function(){
+  $scope.next = function(index){
 
     if($scope.currentForm == 1){
 
@@ -349,14 +349,15 @@ app.controller('FacultyQceEvaluateFacultyController', function($scope,$routePara
 
       });
 
-      $scope.currentForm += 1;
+      $scope.load([$scope.currentForm += 1]);
 
     }
 
-  });
 
-  $(".previous").click(function(){
-  
+  }
+
+
+  $scope.previous = function(){
     current_fs = $(this).parent();
 
     previous_fs = $(this).parent().prev();
@@ -395,9 +396,119 @@ app.controller('FacultyQceEvaluateFacultyController', function($scope,$routePara
 
     });
 
-    $scope.currentForm -= 1;
+    $scope.load([$scope.currentForm -= 1]);
 
-  });
+  }
+
+  // $(".next").click(function(){
+
+  //   if($scope.currentForm == 1){
+
+  //     valid = $("#form1").validationEngine('validate');
+
+  //   }else if($scope.currentForm == 2){
+
+  //     valid = $("#form2").validationEngine('validate');
+
+  //   }else if($scope.currentForm == 3){
+
+  //     valid = $("#form3").validationEngine('validate');
+
+  //   }else if($scope.currentForm == 4){
+
+  //     valid = $("#form4").validationEngine('validate');
+
+  //   }
+
+  //   if (valid) {
+      
+  //     current_fs = $(this).parent();
+
+  //     next_fs = $(this).parent().next();
+
+  //     //Add Class Active
+
+  //     $("#progressbar li").eq($("fieldset").index(next_fs)).addClass("active");
+      
+  //     //show the next fieldset
+
+  //     next_fs.show();
+
+  //     //hide the current fieldset with style
+
+  //     current_fs.animate({opacity: 0}, {
+
+  //       step: function(now) {
+
+  //         // for making fielset appear animation
+
+  //         opacity = 1 - now;
+
+  //         current_fs.css({
+
+  //           'display': 'none',
+
+  //           'position': 'relative'
+
+  //         });
+
+  //         next_fs.css({'opacity': opacity});
+
+  //       }, 
+
+  //       duration: 600
+
+  //     });
+
+  //     $scope.currentForm += 1;
+
+  //   }
+
+  // });
+
+  // $(".previous").click(function(){
+  
+  //   current_fs = $(this).parent();
+
+  //   previous_fs = $(this).parent().prev();
+    
+  //   //Remove class active
+
+  //   $("#progressbar li").eq($("fieldset").index(current_fs)).removeClass("active");
+    
+  //   //show the previous fieldset
+
+  //   previous_fs.show();
+
+  //   //hide the current fieldset with style
+
+  //   current_fs.animate({opacity: 0}, {
+
+  //     step: function(now) {
+
+  //       // for making fielset appear animation
+
+  //       opacity = 1 - now;
+
+  //       current_fs.css({
+
+  //         'display': 'none',
+
+  //         'position': 'relative'
+
+  //       });
+
+  //       previous_fs.css({'opacity': opacity});
+
+  //     }, 
+
+  //     duration: 600
+
+  //   });
+
+  //   $scope.currentForm -= 1;
+
+  // });
 
   $scope.save = function() {
 

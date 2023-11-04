@@ -426,7 +426,7 @@ class ClassSchedulesController extends AppController {
 
     $this->ClassSchedule->create();
 
-    if($this->ClassSchedule->savemany($newMain)) {
+    if($this->ClassSchedule->save($main)) {
 
       $response = array(
 

@@ -35,6 +35,7 @@
                       </div>
                   </div>
                   <div class="col-md-2">
+<<<<<<< HEAD
                     <?php if (hasAccess('degree management/print', $currentUser)): ?>
                         <div class="d-flex align-items-center h-100"> <!-- Vertically center the button -->
                           <a ng-click="printSchedule()" class="btn btn-primary btn-sm btn-min">
@@ -42,6 +43,15 @@
                           </a>
                         </div>
                     <?php endif ?>
+=======
+                      <?php if (hasAccess('degree management/print', $currentUser)): ?>
+                          <div class="d-flex align-items-center h-100"> <!-- Vertically center the button -->
+                              <a ng-click="printSchedule(filter.academic_term_id,employee.id)" class="btn btn-primary btn-sm btn-min">
+                                  <i class="fa fa-print"></i> PRINT FACULTY SCHEDULE
+                              </a>
+                          </div>
+                      <?php endif ?>
+>>>>>>> 05395f3132ed3d7696d36329763a762526ec5d4e
                   </div>
               </div>
             </div>

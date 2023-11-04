@@ -120,8 +120,9 @@ app.controller('StudentAssessmentController', function($scope, StudentAssessment
   }
 
   $scope.print_assessment = function(data){
+    // console.log(data);
 
-    printTable(base + 'print/print_assessment/' + data.id);
+    printTable(base + 'print/assessment_form/' + data.id);
 
   };
 
