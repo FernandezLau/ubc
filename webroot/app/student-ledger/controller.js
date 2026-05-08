@@ -133,7 +133,9 @@ app.controller('StudentLedgerViewController', function($scope, $routeParams, Stu
 
     StudentLedger.get({ id: $scope.id }, function(e) {
 
-      $scope.datas = e.data;
+      $scope.data = e.data;
+
+      $scope.datas = e.datas;
 
     });
 
@@ -153,7 +155,5 @@ app.controller('StudentLedgerViewController', function($scope, $routeParams, Stu
       printTable(base + 'print/print_payment/' + $scope.data.Student.id);
 
   }
-
-
 
 });

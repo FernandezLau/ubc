@@ -14,7 +14,6 @@ class StudentLedger extends AppModel {
 
     ),
 
-
     'AcademicTerm' => array(
 
       'foreignKey' => 'term_id'

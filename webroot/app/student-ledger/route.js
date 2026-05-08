@@ -10,6 +10,14 @@ app.config(function($routeProvider) {
 
   })
 
+  .when('/student-ledger/admin-view/:id', {
+
+    templateUrl: tmp + 'student_ledger__admin_view',
+
+    controller: 'StudentLedgerViewController',
+
+  })
+
   .when('/student-ledger/view/:id', {
 
     templateUrl: tmp + 'student_ledger__view',

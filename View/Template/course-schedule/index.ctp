@@ -128,7 +128,7 @@
                 <div class="clearfix"></div><hr>
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label> COURSE <i class="required">*</i></label>
+                    <label> FACULTY <i class="required">*</i></label>
                     <select class="form-control" ng-change="getFacultySchedule(search.course_schedule_id)" ng-model="search.course_schedule_id" ng-options="opt.id as opt.value for opt in faculties" data-validation-engine="validate[required]">
                       <option value=""></option>
                     </select>

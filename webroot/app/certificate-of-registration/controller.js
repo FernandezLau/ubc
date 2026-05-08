@@ -56,8 +56,6 @@ app.controller('CertificateOfRegistrationController', function($scope, Certifica
 
     //CODE FOR THE SCHEDULE CHART
 
-      window.location.reload();
-
       setTimeout(function(){
 
         jQuery(document).ready(function($){

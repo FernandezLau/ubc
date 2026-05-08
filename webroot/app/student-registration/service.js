@@ -53,3 +53,31 @@ app.factory("AdminStudentRegistrationHideAccount", function($resource) {
   });
 
 });
+
+app.factory("AdminStudentRegistrationUpdateAssessmentDetail", function($resource) {
+
+  return $resource( api + "admin_student_registrations/update_assessment_details/:id", { id: '@id', search: '@search' }, {
+
+    query: { method: 'GET', isArray: false },
+
+    update: { method: 'PUT' },
+
+    search: { method: 'GET' },
+
+  });
+
+});
+
+app.factory("AdminStudentRegistrationUpdateTransactionDetail", function($resource) {
+
+  return $resource( api + "admin_student_registrations/update_transaction_details/:id", { id: '@id', search: '@search' }, {
+
+    query: { method: 'GET', isArray: false },
+
+    update: { method: 'PUT' },
+
+    search: { method: 'GET' },
+
+  });
+
+});

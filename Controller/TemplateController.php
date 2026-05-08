@@ -617,6 +617,8 @@ class TemplateController extends AppController {
 
   public function student_ledger__index() {}
 
+  public function student_ledger__admin_view() {}
+
   public function student_ledger__view() {}
 
   public function faculty_qce__index() {}

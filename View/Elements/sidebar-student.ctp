@@ -78,7 +78,7 @@
                 <a href="#/accounts" onclick="change('accounts')">Accounts</a>
               </li>
               <li class="nav-link-side nav-student-ledger">
-                <a href="#/student-ledger" onclick="change('student-ledger')">Student Ledger</a>
+                <a href="#/student-ledger/view/<?php echo $currentUser['User']['studentId'] ?>" onclick="change('student-ledger')">Student Ledger</a>
               </li>
             </ul>
           </li>

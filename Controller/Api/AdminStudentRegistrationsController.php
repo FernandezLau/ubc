@@ -402,13 +402,33 @@ class AdminStudentRegistrationsController extends AppController {
 
       foreach ($data['StudentRegistration'] as $key => $value) {
 
-        if(!is_null($value['year_term_id'])){
+        if($value['year_level'] == 1){
   
-          $data['StudentRegistration'][$key]['year_term'] = @$value['YearLevelTerm']['description'];
+          $data['StudentRegistration'][$key]['year_term'] = 'First Year'.' '.@$value['AcademicTerm']['semester'];
           
-        }else{
+        }elseif($value['year_level'] == 2){
   
-          $data['StudentRegistration'][$key]['year_term'] = '-';
+          $data['StudentRegistration'][$key]['year_term'] = 'Second Year'.' '.@$value['AcademicTerm']['semester'];
+
+        }elseif($value['year_level'] == 3){
+  
+          $data['StudentRegistration'][$key]['year_term'] = 'Third Year'.' '.@$value['AcademicTerm']['semester'];
+
+        }elseif($value['year_level'] == 4){
+  
+          $data['StudentRegistration'][$key]['year_term'] = 'Fourth Year'.' '.@$value['AcademicTerm']['semester'];
+
+        }elseif($value['year_level'] == 5){
+  
+          $data['StudentRegistration'][$key]['year_term'] = 'Fifth Year'.' '.@$value['AcademicTerm']['semester'];
+
+        }elseif($value['year_level'] == 6){
+  
+          $data['StudentRegistration'][$key]['year_term'] = 'Sixth Year'.' '.@$value['AcademicTerm']['semester'];
+
+        }elseif($value['year_level'] == 7){
+  
+          $data['StudentRegistration'][$key]['year_term'] = 'Seventh Year'.' '.@$value['AcademicTerm']['semester'];
 
         }
   
@@ -432,11 +452,11 @@ class AdminStudentRegistrationsController extends AppController {
 
             'contain' => array(
 
-              'ScholarshipSubtype' => array(
+              'ScholarshipSub' => array(
 
                 'conditions' => array(
 
-                  'ScholarshipSubtype.visible' => true,
+                  'ScholarshipSub.visible' => true,
 
                 ),
 
@@ -462,7 +482,7 @@ class AdminStudentRegistrationsController extends AppController {
 
           }else{
 
-            $sc = $scholar['ScholarshipSubtype']['scholarship_name'];
+            $sc = $scholar['ScholarshipSub']['subtype_name'];
 
           }
 
@@ -825,6 +845,86 @@ class AdminStudentRegistrationsController extends AppController {
         'ok'  => false,
 
         'msg' => 'Account cannot be hid this time.'
+
+      );
+
+    }
+
+    $this->set(array(
+
+      'response'   => $response,
+
+      '_serialize' => 'response',
+
+    ));
+
+  }
+
+  public function api_update_assessment_details($id = null) {
+
+    $data = $this->request->data;
+
+    if ($this->StudentRegistration->save($data)) {
+
+      $response = array(
+
+        'ok'   => true,
+
+        'msg'  => 'Assessment details has been successfully updated.'
+
+      );
+
+      $this->loadModel('UserLog');
+
+      $this->UserLog->addLogs('Assessment Details', 'Update',$data['id']); 
+
+    } else {
+
+      $response = array(
+
+        'ok'  => false,
+
+        'msg' => 'Assessment details cannot be updated this time.'
+
+      );
+
+    }
+
+    $this->set(array(
+
+      'response'   => $response,
+
+      '_serialize' => 'response',
+
+    ));
+
+  }
+
+  public function api_update_transaction_details($id = null) {
+
+    $data = $this->request->data;
+
+    if ($this->StudentLedger->save($data)) {
+
+      $response = array(
+
+        'ok'   => true,
+
+        'msg'  => 'Transcation details has been successfully updated.'
+
+      );
+
+      $this->loadModel('UserLog');
+
+      $this->UserLog->addLogs('Transaction Details', 'Update',$data['primary_refno']); 
+
+    } else {
+
+      $response = array(
+
+        'ok'  => false,
+
+        'msg' => 'Transcation details cannot be updated this time.'
 
       );
 

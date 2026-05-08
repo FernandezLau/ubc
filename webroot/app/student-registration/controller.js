@@ -443,8 +443,7 @@ app.controller('StudentRegistrationController', function($scope,AdminStudentRegi
 
 });
 
-
-app.controller('StudentRegistrationViewController', function($scope, $routeParams,AdminStudentRegistration,AdminStudentRegistrationDeleteAccount,AdminStudentRegistrationUpdateAccount,AdminStudentRegistrationHideAccount,Select) {
+app.controller('StudentRegistrationViewController', function($scope, $routeParams,AdminStudentRegistration,AdminStudentRegistrationDeleteAccount,AdminStudentRegistrationUpdateAccount,AdminStudentRegistrationHideAccount,AdminStudentRegistrationUpdateTransactionDetail, AdminStudentRegistrationUpdateAssessmentDetail,Select) {
 
   $scope.id = $routeParams.id;
 
@@ -491,7 +490,9 @@ app.controller('StudentRegistrationViewController', function($scope, $routeParam
 
   }
 
-  $scope.showLedgerBtn = function(sub){
+  $scope.showLedgerBtn = function(sub,index){
+
+    $scope.selected_index = index;
     
     $scope.data.StudentLedger = sub.StudentLedger;
 
@@ -521,13 +522,149 @@ app.controller('StudentRegistrationViewController', function($scope, $routeParam
 
   }
 
+  $scope.editAssessmentDetials = function(data,index) {
+
+    $('#edit_assessment_details_form').validationEngine('attach');
+  
+    $scope.assessment_tmp = {
+
+      id : data.id,
+
+      assess_fee : data.assess_fee,
+
+      actual_payment : data.actual_payment,
+
+      balance : data.balance,
+
+    };
+
+    $('#edit-assessment-details-modal').modal('show');
+
+  }
+
+  $scope.updateAssessmentDetails = function(data) {
+
+    valid = $("#edit_assessment_details_form").validationEngine('validate');
+
+    if(valid){
+
+      data.assess_fee = number_format(data.assess_fee, 2, '.', '');
+
+      data.actual_payment = number_format(data.actual_payment, 2, '.', '');
+
+      data.balance = number_format(data.balance, 2, '.', '');
+
+      AdminStudentRegistrationUpdateAssessmentDetail.update({ id : data.payment_id }, data, function(e) {
+
+        if (e.ok) {
+
+          $.gritter.add({
+
+            title: 'Successful!',
+
+            text:  e.msg,
+
+          });
+
+          $('#edit-assessment-details-modal').modal('hide');
+
+          $scope.load();
+
+          $scope.showLedger = false;
+
+          $scope.showAssessment = false;
+
+        } else {
+
+          $('#save').attr('disabled', false);
+
+          $.gritter.add({
+
+            title: 'Warning!',
+
+            text:  e.msg,
+
+          });
+
+        }
+
+      });
+
+    }
+
+  }
+
   $scope.edigRegistrationDetails = function(data,index) {
 
     $('#edit_registration_details_form').validationEngine('attach');
   
-    $scope.account_tmp = {};
+    $scope.account_tmp = {
+
+      id : data.StudentLedger.id,
+
+      primary_refno : data.StudentLedger.primary_refno,
+
+      debit : data.StudentLedger.debit,
+
+      credit : data.StudentLedger.credit,
+
+      balance : data.StudentLedger.balance,
+
+    };
 
     $('#edit-registration-details-modal').modal('show');
+
+  }
+
+  $scope.updateRegistrationDetails = function(data) {
+
+    valid = $("#edit_registration_details_form").validationEngine('validate');
+
+    if(valid){
+
+      data.debit = number_format(data.debit, 2, '.', '');
+
+      data.credit = number_format(data.credit, 2, '.', '');
+
+      data.balance = number_format(data.balance, 2, '.', '');
+
+      AdminStudentRegistrationUpdateTransactionDetail.update({ id : data.payment_id }, data, function(e) {
+
+        if (e.ok) {
+
+          $.gritter.add({
+
+            title: 'Successful!',
+
+            text:  e.msg,
+
+          });
+
+          $('#edit-registration-details-modal').modal('hide');
+
+          $scope.load();
+
+          $scope.showLedger = false;
+
+          $scope.showAssessment = false;
+
+        } else {
+
+          $('#save').attr('disabled', false);
+
+          $.gritter.add({
+
+            title: 'Warning!',
+
+            text:  e.msg,
+
+          });
+
+        }
+
+      });
+
+    }
 
   }
   

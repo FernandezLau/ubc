@@ -14,6 +14,12 @@ class ScholarshipTagging extends AppModel {
 
     ),
 
+    'ScholarshipSub' => array(
+
+      'foreignKey' => 'scholarship_subtype_id'
+
+    ),
+
   );
 
   public function getAllScholarshipTagging($conditions=array()){

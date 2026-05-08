@@ -1,4 +1,3 @@
-<?php if (hasAccess('student ledger/view', $currentUser)): ?>
 <div class="row">
   <div class="col-lg-12 mt-3">
     <div class="card">
@@ -11,19 +10,19 @@
               <table class="table table-striped">
                 <tr>
                   <th class="text-right" style="width:15%"> STUDENT NO. : </th>
-                  <td class="italic">{{ datas.0.Student.student_no }}</td>
+                  <td class="italic">{{ data.Student.student_no }}</td>
                 </tr>
                 <tr>
                   <th class="text-right" style="width:15%"> STUDENT NAME. : </th>
-                  <td class="italic">{{ datas.0.Student.last_name }}, {{ datas.0.Student.first_name }} {{ datas.0.Student.middle_name }}</td>
+                  <td class="italic">{{ data.Student.last_name }}, {{ data.Student.first_name }} {{ data.Student.middle_name }}</td>
                 </tr>
                 <tr>
                   <th class="text-right"> COLLEGE : </th>
-                  <td class="italic">{{ datas.0.Student.College.code }} - {{ datas.0.Student.College.name }}</td>
+                  <td class="italic">{{ data.College.code }} - {{ data.College.name }}</td>
                 </tr>
                 <tr>
                   <th class="text-right"> PROGRAM : </th>
-                  <td class="italic">{{ datas.0.Student.CollegeProgram.name }}</td>
+                  <td class="italic">{{ data.CollegeProgram.name }}</td>
                 </tr>
               </table>
             </div> 
@@ -42,14 +41,17 @@
                     <th class="text-center"> TRANSACTION </th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr ng-repeat="data in datas">
-                    <td class="text-center uppercase"> {{ data.StudentLedger.primary_refno }} </td>
-                    <td class="text-center uppercase"> {{ data.StudentLedger.transaction_date }} </td>
-                    <td class="text-center uppercase">{{ data.StudentLedger.debit | number : 2 }}</td>
-                    <td class="text-left uppercase">{{ data.StudentLedger.credit | number : 2 }}</td>
-                    <td class="text-center">{{ data.StudentLedger.balance | number : 2 }}</td>
-                    <td class="text-center">{{ data.StudentLedger.transaction_code }}</td>
+                <tbody ng-repeat="data in datas">
+                  <tr>
+                    <th class="text-center uppercase" colspan="6">{{ data.academic_term }}</th>
+                  </tr>
+                  <tr ng-repeat="subs in data.sub">
+                    <td class="text-center uppercase"> {{ subs.primary_refno }} </td>
+                    <td class="text-center uppercase"> {{ subs.transaction_date }} </td>
+                    <td class="text-center uppercase">{{ subs.debit | number : 2 }}</td>
+                    <td class="text-left uppercase">{{ subs.credit | number : 2 }}</td>
+                    <td class="text-center">{{ subs.balance | number : 2 }}</td>
+                    <td class="text-center">{{ subs.transaction_code }}</td>
                   </tr>
                   <tr ng-if="datas == '' || datas == null">
                     <td class="text-center" colspan="7">No data available.</td>
@@ -64,7 +66,7 @@
     </div>
   </div>
 </div>
-<?php endif ?>
+
 <style type="text/css">
   th {
     white-space: nowrap;

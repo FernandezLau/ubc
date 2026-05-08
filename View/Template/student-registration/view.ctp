@@ -176,10 +176,10 @@
                       <td>
                         <div class="btn-group btn-group-xs">
                           <?php if (hasAccess('student registration management/view ledger', $currentUser)): ?>
-                            <a href="javascript:void(0)" ng-click="showLedgerBtn(sub)" class="btn btn-info" title="VIEW LEDGER"><i class="icon glyphicon glyphicon glyphicon-list"></i></a>
+                            <a href="javascript:void(0)" ng-click="showLedgerBtn(sub,$index)" class="btn btn-info" title="VIEW LEDGER"><i class="icon glyphicon glyphicon glyphicon-list"></i></a>
                           <?php endif ?> 
                           <?php if (hasAccess('student registration management/edit registration details', $currentUser)): ?>
-                            <a href="javascript:void(0)" ng-click="remove()" class="btn btn-success" title="EDIT REGISTRATION DETAILS"><i class="icon glyphicon glyphicon-cog"></i></a>
+                            <a href="javascript:void(0)" ng-click="editAssessmentDetials(sub)" class="btn btn-success" title="EDIT REGISTRATION DETAILS"><i class="icon glyphicon glyphicon-cog"></i></a>
                           <?php endif ?> 
                           <?php if (hasAccess('student registration management/get assessment details', $currentUser)): ?>
                             <a href="javascript:void(0)" ng-click="showAssessmentBtn()" class="btn btn-warning" title="GET ASSESSMENT DETAILS"><i class="icon glyphicon glyphicon-pencil"></i></a>
@@ -313,6 +313,47 @@
 </div>
 <?php endif ?>
 
+<div class="modal fade" id="edit-assessment-details-modal" data-backdrop="static" data-keyboard="false">
+  <div class="modal-dialog">
+    <div class="modal-content ">
+      <div class="modal-header">
+        <h5 class="modal-title uppercase"><i class="fa fa-plus"></i> STUDENT ACCOUNT DETAILS </h5>
+        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+      </div>
+      <div class="modal-body">
+        <form id="edit_assessment_details_form"> 
+          <p>Reference No. : {{ assessment_tmp.id }}</p> 
+          <div class="clearfix"></div><hr>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label> ASSESSMENT <i class="required">*</i></label>
+              <input type="text" class="form-control" ng-model="assessment_tmp.assess_fee" decimal data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label> ACTUAL PAYMENT <i class="required">*</i></label>
+              <input type="text" class="form-control" ng-model="assessment_tmp.actual_payment" decimal data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label> OUTSTANDING BALANCE <i class="required">*</i></label>
+              <input type="text" class="form-control" ng-model="assessment_tmp.balance" decimal data-validation-engine="validate[required]">
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <div class="pull-right">
+          <button type="button" class="btn btn-danger btn-sm btn-min" data-dismiss="modal"><i class="fa fa-close"></i> CLOSE </button>
+          <button type="button" class="btn btn-primary btn-sm btn-min" ng-click="updateAssessmentDetails(assessment_tmp)"><i class="fa fa-save"></i> SAVE </button>
+        </div> 
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="modal fade" id="edit-registration-details-modal" data-backdrop="static" data-keyboard="false">
   <div class="modal-dialog">
     <div class="modal-content ">
@@ -322,12 +363,24 @@
       </div>
       <div class="modal-body">
         <form id="edit_registration_details_form"> 
-          <p>Reference No. : {{ RegID }}</p> 
+          <p>Reference No. : {{ account_tmp.primary_refno }}</p> 
           <div class="clearfix"></div><hr>
           <div class="col-md-12">
             <div class="form-group">
               <label> DEBIT AMOUNT <i class="required">*</i></label>
-              <input type="text" class="form-control" ng-model="account_tmp.amount" decimal data-validation-engine="validate[required]">
+              <input type="text" class="form-control" ng-model="account_tmp.debit" decimal data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label> CREDIT AMOUNT <i class="required">*</i></label>
+              <input type="text" class="form-control" ng-model="account_tmp.credit" decimal data-validation-engine="validate[required]">
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label> OUTSTANDING BALANCE <i class="required">*</i></label>
+              <input type="text" class="form-control" ng-model="account_tmp.balance" decimal data-validation-engine="validate[required]">
             </div>
           </div>
         </form>
@@ -335,7 +388,7 @@
       <div class="modal-footer">
         <div class="pull-right">
           <button type="button" class="btn btn-danger btn-sm btn-min" data-dismiss="modal"><i class="fa fa-close"></i> CLOSE </button>
-          <button type="button" class="btn btn-primary btn-sm btn-min" ng-click="updateAccount(account_tmp)"><i class="fa fa-save"></i> SAVE </button>
+          <button type="button" class="btn btn-primary btn-sm btn-min" ng-click="updateRegistrationDetails(account_tmp)"><i class="fa fa-save"></i> SAVE </button>
         </div> 
       </div>
     </div>

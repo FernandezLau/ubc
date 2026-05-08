@@ -14077,13 +14077,33 @@ class PrintController extends AppController {
 
       foreach ($data['StudentRegistration'] as $key => $value) {
 
-        if(!is_null($value['year_term_id'])){
+        if($value['year_level'] == 1){
   
-          $data['StudentRegistration'][$key]['year_term'] = @$value['YearLevelTerm']['description'];
+          $data['StudentRegistration'][$key]['year_term'] = 'First Year'.' '.@$value['AcademicTerm']['semester'];
           
-        }else{
+        }elseif($value['year_level'] == 2){
   
-          $data['StudentRegistration'][$key]['year_term'] = '-';
+          $data['StudentRegistration'][$key]['year_term'] = 'Second Year'.' '.@$value['AcademicTerm']['semester'];
+
+        }elseif($value['year_level'] == 3){
+  
+          $data['StudentRegistration'][$key]['year_term'] = 'Third Year'.' '.@$value['AcademicTerm']['semester'];
+
+        }elseif($value['year_level'] == 4){
+  
+          $data['StudentRegistration'][$key]['year_term'] = 'Fourth Year'.' '.@$value['AcademicTerm']['semester'];
+
+        }elseif($value['year_level'] == 5){
+  
+          $data['StudentRegistration'][$key]['year_term'] = 'Fifth Year'.' '.@$value['AcademicTerm']['semester'];
+
+        }elseif($value['year_level'] == 6){
+  
+          $data['StudentRegistration'][$key]['year_term'] = 'Sixth Year'.' '.@$value['AcademicTerm']['semester'];
+
+        }elseif($value['year_level'] == 7){
+  
+          $data['StudentRegistration'][$key]['year_term'] = 'Seventh Year'.' '.@$value['AcademicTerm']['semester'];
 
         }
   
@@ -14107,11 +14127,11 @@ class PrintController extends AppController {
 
             'contain' => array(
 
-              'ScholarshipSubtype' => array(
+              'ScholarshipSub' => array(
 
                 'conditions' => array(
 
-                  'ScholarshipSubtype.visible' => true,
+                  'ScholarshipSub.visible' => true,
 
                 ),
 
@@ -14130,14 +14150,14 @@ class PrintController extends AppController {
             ),
 
           ));
-          
+
           if(empty($scholar)){
 
             $sc = '-';
 
           }else{
 
-            $sc = $scholar['ScholarshipSubtype']['scholarship_name'];
+            $sc = $scholar['ScholarshipSub']['subtype_name'];
 
           }
 
@@ -14204,23 +14224,23 @@ class PrintController extends AppController {
 
           $key + 1,
 
-          $datas['id'],
+          @$datas['id'],
 
-          $datas['year_term'],
+          @$datas['year_term'],
 
-          $datas['template'],
+          @$datas['template'],
 
-          $datas['academic_term'],
+          @$datas['academic_term'],
 
-          $datas['payment_refno'],
+          @$datas['payment_refno'],
 
-          fnumber($datas['assess_fee'],2),
+          fnumber(@$datas['assess_fee'],2),
 
-          fnumber($datas['actual_payment'],2),
+          fnumber(@$datas['actual_payment'],2),
 
-          fnumber($datas['balance'],2),
+          fnumber(@$datas['balance'],2),
 
-          $datas['scholar'],
+          @$datas['scholar'],
 
         ));
 

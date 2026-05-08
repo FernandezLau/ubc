@@ -45,7 +45,7 @@
                   <td>
                     <div class="btn-group btn-group-xs">
                       <?php if (hasAccess('payment management/view', $currentUser)): ?>
-                        <a href="#/student-ledger/view/{{ data.id }}" class="btn btn-success" title="VIEW"><i class="fa fa-eye"></i></a>
+                        <a href="#/student-ledger/admin-view/{{ data.id }}" class="btn btn-success" title="VIEW"><i class="fa fa-eye"></i></a>
                       <?php endif ?> 
                     </div>
                   </td> 

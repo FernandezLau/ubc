@@ -526,7 +526,7 @@ class StudentsController extends AppController {
 
           SELECT 
 
-            ClassSchedule.id,
+            ClassSchedule.*,
 
             IFNULL(Room.name,'') as room_name,
 
@@ -578,77 +578,75 @@ class StudentsController extends AppController {
 
             ClassSchedule.course_schedule_id = $course_schedule_id
 
-          GROUP BY
-
-            ClassSchedule.day,
-
-            ClassSchedule.start_time,
-
-            ClassSchedule.end_time
-
         ");
-
-        $cs = @$classSchedules[0];
 
         $sched = '';
 
-        $faculty = '';
+        $sched_tmp = array();
 
-        if(!is_null($cs)){
+        if(!empty($classSchedules)){
 
-          $timestring1 = $cs['ClassSchedule']['start_time'];
+          foreach ($classSchedules as $k => $datax) {
 
-          $count1 = strlen($timestring1);
+            $sched_arr = array();
+            
+            if ($datax['ClassSchedule']['sunday_yes'] == 1) {
 
-          if($count1 == 3){
+              $sched_arr[] = 'Sun';
 
-            $hour1 = '0'.substr($timestring1,0,1);
+            }
 
-            $minute1 = substr($timestring1,1,3);
+            if ($datax['ClassSchedule']['monday_yes'] == 1) {
 
-          }else{
+              $sched_arr[] = 'Mon';
 
-            $hour1 = substr($timestring1,0,2);
+            } 
 
-            $minute1 = substr($timestring1,2,4);
+            if ($datax['ClassSchedule']['tuesday_yes'] == 1) {
+
+              $sched_arr[] = 'Tue';
+
+            } 
+
+            if ($datax['ClassSchedule']['wednesday_yes'] == 1) {
+
+              $sched_arr[] = 'Wed';
+
+            } 
+
+            if ($datax['ClassSchedule']['thursday_yes'] == 1) {
+
+              $sched_arr[] = 'Thu';
+
+            } 
+
+            if ($datax['ClassSchedule']['friday_yes'] == 1) {
+
+              $sched_arr[] = 'Fri';
+
+            } 
+
+            if ($datax['ClassSchedule']['saturday_yes'] == 1) {
+
+              $sched_arr[] = 'Sat';
+
+            } 
+
+            $sched = implode(', ', $sched_arr);
+
+            $sched_tmp[] = array(
+
+              'schedule' => $sched.' '.date("h:i A", strtotime($datax['ClassSchedule']['start_time'])).' - '.date("h:i A", strtotime($datax['ClassSchedule']['end_time'])),
+
+              'faculty' => $datax['ClassSchedule']['faculty_name']
+
+            );
 
           }
-
-          $timestring2 = $cs['ClassSchedule']['end_time'];
-
-          $count2 = strlen($timestring2);
-
-          if($count2 == 3){
-
-            $hour2 = '0'.substr($timestring2,0,1);
-
-            $minute2 = substr($timestring2,1,3);
-
-          } else {
-
-            $hour2 = substr($timestring2,0,2);
-
-            $minute2 = substr($timestring2,2,4);
-
-          }
-
-          $start = $hour1.':'.$minute1;      
-
-          $end = $hour2.':'.$minute2;
-
-          $d1 = fdate($start,'h:i A');
-
-          $d2 = fdate($end,'h:i A');
-
-          $sched .= ' '.dayview($cs['ClassSchedule']['day']).' '.$d1.'-'.$d2.' '.$cs[0]['room_name']; 
-
-          $faculty .= $cs['Employee']['full_name'];
 
         }
 
-        $data['PreregistrationSubject'][$key]['CourseSchedule']['schedule'] = $sched;
-
-        $data['PreregistrationSubject'][$key]['CourseSchedule']['faculty'] = $faculty;
+        $data['PreregistrationSubject'][$key]['CourseSchedule']['sub'] = $sched_tmp;
 
       }
 

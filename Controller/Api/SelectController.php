@@ -275,51 +275,51 @@ class SelectController extends AppController {
 
     } else if ($code == 'course-schedule-list') {
 
-        $tmp = $this->CourseSchedule->find('all', array(
+      $tmp = $this->CourseSchedule->find('all', array(
 
-          'contain' => array(
+        'contain' => array(
 
-            'AcademicTerm' => array(
+          'AcademicTerm' => array(
 
-              'conditions' => array(
+            'conditions' => array(
 
-                'AcademicTerm.visible' => true
-
-              ),
-
-            ),
-
-            'Employee' => array(
-
-              'conditions' => array(
-
-                'Employee.visible' => true
-
-              ),
-
-            ),
-
-            'Course' => array(
-
-              'conditions' => array(
-
-                'Course.visible' => true
-
-              ),
+              'AcademicTerm.visible' => true
 
             ),
 
           ),
 
-          'conditions' => array(
+          'Employee' => array(
 
-            'CourseSchedule.visible' => true ,
+            'conditions' => array(
 
-            // 'CourseSchedule.id'      => $id,
+              'Employee.visible' => true
 
-          )
+            ),
 
-        ));
+          ),
+
+          'Course' => array(
+
+            'conditions' => array(
+
+              'Course.visible' => true
+
+            ),
+
+          ),
+
+        ),
+
+        'conditions' => array(
+
+          'CourseSchedule.visible' => true ,
+
+          // 'CourseSchedule.id'      => $id,
+
+        )
+
+      ));
 
       if(!empty($tmp)){
 
@@ -338,6 +338,164 @@ class SelectController extends AppController {
             'course' => $data['Course']['title'],
 
             'unit' => $data['Course']['credit_unit'],
+
+          );
+
+        }
+
+      }
+
+    } else if ($code == 'course-schedule-list-admin') {
+
+      $course_id = $this->request->query['course_id'];
+
+      $academic_term_id = $this->request->query['academic_term_id'];
+
+      $tmp = $this->CourseSchedule->find('all', array(
+
+        'contain' => array(
+
+          'Course' => array(
+
+            'conditions' => array(
+
+              'Course.visible' => true
+
+            ),
+
+          ),
+
+        ),
+
+        'conditions' => array(
+
+          'CourseSchedule.visible' => true,
+
+          'CourseSchedule.course_id' => $course_id,
+
+          'CourseSchedule.academic_term_id' => $academic_term_id
+
+        )
+
+      ));
+
+      if(!empty($tmp)){
+
+        foreach ($tmp as $k => $data) {
+
+          $schedule = $this->ClassSchedule->find('all', array(
+
+            'conditions' => array(
+
+              'ClassSchedule.visible' => true,
+
+              'ClassSchedule.course_schedule_id' => $data['CourseSchedule']['id'],
+
+            )
+
+          ));
+
+          foreach ($schedule as $x => $datax) {
+
+          $sched = '';
+
+          $sched_arr = array();
+
+          $schedule[$x]['ClassSchedule']['sched'] = '';
+
+            if ($datax['ClassSchedule']['sunday_yes'] == 1) {
+
+              $sched_arr[] = 'Sun';
+
+            }
+
+            if ($datax['ClassSchedule']['monday_yes'] == 1) {
+
+              $sched_arr[] = 'Mon';
+
+            } 
+
+            if ($datax['ClassSchedule']['tuesday_yes'] == 1) {
+
+              $sched_arr[] = 'Tue';
+
+            } 
+
+            if ($datax['ClassSchedule']['wednesday_yes'] == 1) {
+
+              $sched_arr[] = 'Wed';
+
+            } 
+
+            if ($datax['ClassSchedule']['thursday_yes'] == 1) {
+
+              $sched_arr[] = 'Thu';
+
+            } 
+
+            if ($datax['ClassSchedule']['friday_yes'] == 1) {
+
+              $sched_arr[] = 'Fri';
+
+            } 
+
+            if ($datax['ClassSchedule']['saturday_yes'] == 1) {
+
+              $sched_arr[] = 'Sat';
+
+            } 
+
+            $sched = implode(', ', $sched_arr);
+
+            $schedule[$x]['ClassSchedule']['sched'] = $sched;
+
+            $twentyFourHourStartTime = substr($datax['ClassSchedule']['start_time'], 0, 2) . ":" . substr($datax['ClassSchedule']['start_time'], 2, 2) . ":00";
+
+            $twelveHourStartTime = date("h:i A", strtotime($twentyFourHourStartTime));
+
+            $twentyFourHourEndTime = substr($datax['ClassSchedule']['end_time'], 0, 2) . ":" . substr($datax['ClassSchedule']['end_time'], 2, 2) . ":00";
+
+            $twelveHourEndTime = date("h:i A", strtotime($twentyFourHourEndTime));
+
+            $schedule[$x]['ClassSchedule']['time'] = $twelveHourStartTime.' - '.$twelveHourEndTime;
+
+          }
+
+          $enrolled_subjects = $this->SubjectList->find('count', array(
+
+            'conditions' => array(
+
+              'SubjectList.visible' => true,
+
+              'SubjectList.course_schedule_id' => $data['CourseSchedule']['id']
+
+            )
+
+          ));
+
+          $enrolled_students = $data['CourseSchedule']['max_size'] - $enrolled_subjects;
+
+          $datas[] = array(
+
+            'id' => $data['CourseSchedule']['id'],
+
+            'course_id' => $data['CourseSchedule']['course_id'],
+
+            'course_schedule_id' => $data['CourseSchedule']['id'],
+
+            'class' => $data['CourseSchedule']['class_name'],
+
+            'faculty' => $data['CourseSchedule']['faculty_name'],
+
+            'code' => $data['Course']['code'],
+
+            'course' => $data['Course']['title'],
+
+            'unit' => $data['Course']['credit_unit'],
+
+            'enrolled_students' => $enrolled_students,
+
+            'schedule' => $schedule
 
           );
 
@@ -1661,6 +1819,8 @@ class SelectController extends AppController {
 
           CurriculumCourse.*,
 
+          Course.id,
+
           Course.code,
 
           Course.title,
@@ -1699,7 +1859,7 @@ class SelectController extends AppController {
 
           $datas[] = array(
 
-            'id'    => $data['CourseSchedule']['id'],
+            'id'    => $data['Course']['id'],
 
             'value' => $data['CourseSchedule']['title'].' :: '.$data['Course']['code'].' :: '.$data['Course']['title'],
 
@@ -7402,6 +7562,23 @@ class SelectController extends AppController {
 
       }
 
+      if(isset($this->request->query['student_id']) && isset($this->request->query['academic_term_id'])){
+
+        $student_id = $this->request->query['student_id'];
+
+        $conditions['PreregistrationSubject.student_id'] = $student_id;
+
+
+        $academic_term_id = $this->request->query['academic_term_id'];
+
+        $academicData = $this->AcademicTerm->findById($academic_term_id);
+
+        $conditions['PreregistrationSubject.academic_term_id'] = $academic_term_id;
+
+        $student = "AND PreregistrationSubject.student_id = $student_id AND PreregistrationSubject.academic_term_id = $academic_term_id";
+
+      }
+
       $ffsemcount = $this->PreregistrationSubject->find('count',array(
 
         'conditions' => $conditions,
@@ -9034,6 +9211,176 @@ class SelectController extends AppController {
               'day'   => $data['day'],
 
               'course'        => $data['course'],
+
+              'room'        => $data['room'],
+
+              'time_start'        => $start,
+
+              'time_end'        => $end,
+
+              'color' => $randomColor
+
+            );
+
+            $indexToRemove = array_search($randomColor, $colors);
+
+            if ($indexToRemove !== false) {
+              // Unset the element with the found index
+              unset($colors[$indexToRemove]);
+
+            }
+
+          }
+
+        }
+
+        $datas[] = $perDay;
+        
+      }
+
+    } else if ($code == 'get-student-prereg-schedule') {
+
+      $academic_term_id = $this->request->query['academic_term_id'];
+
+      $student_id = $this->request->query['student_id'];
+
+      $schedules = $this->PreregistrationSubject->query("
+
+        SELECT 
+
+          ClassSchedule.*
+
+        FROM  
+
+          preregistration_subjects as PreregistrationSubject LEFT JOIN 
+
+          class_schedules as ClassSchedule ON PreregistrationSubject.course_schedule_id = ClassSchedule.course_schedule_id
+
+        WHERE
+
+          PreregistrationSubject.academic_term_id = $academic_term_id  AND 
+
+          PreregistrationSubject.student_id = $student_id AND 
+
+          PreregistrationSubject.visible = true AND 
+
+          ClassSchedule.visible = true 
+
+      ");
+
+      $tmp = array();
+
+      if(!empty($schedules)){
+
+        foreach ($schedules as $keys => $values) {
+
+          $sched_arr = array();
+
+          if($values['ClassSchedule']['sunday_yes']){
+
+            $sched_arr[] = 'Sunday';
+
+          }
+
+          if($values['ClassSchedule']['monday_yes']){
+
+            $sched_arr[] = 'Monday';
+
+          }
+
+          if($values['ClassSchedule']['tuesday_yes']){
+
+            $sched_arr[] = 'Tuesday';
+
+          }
+
+          if($values['ClassSchedule']['wednesday_yes']){
+
+            $sched_arr[] = 'Wednesday';
+
+          }
+
+          if($values['ClassSchedule']['thursday_yes']){
+
+            $sched_arr[] = 'Thursday';
+
+          }
+
+          if($values['ClassSchedule']['friday_yes']){
+
+            $sched_arr[] = 'Friday';
+
+          }
+
+          if($values['ClassSchedule']['saturday_yes']){
+
+            $sched_arr[] = 'Saturday';
+
+          }
+
+          $course_schedule = $this->CourseSchedule->findById($values['ClassSchedule']['course_schedule_id']);
+
+          $room = $this->Room->findById($values['ClassSchedule']['room_id']);
+
+          foreach ($sched_arr as $k => $datax) {
+            
+            $tmp[] = array(
+
+              'day' => $datax,
+
+              'faculty_name' => $values['ClassSchedule']['faculty_name'],
+
+              'time_start' => $values['ClassSchedule']['start_time'],
+
+              'time_end' => $values['ClassSchedule']['end_time'],
+
+              'class_name' => $course_schedule['CourseSchedule']['class_name'],
+
+              'room' => $room['Room']['name'],
+
+            );
+
+          }
+
+        }
+
+      }
+
+      $daysOfWeek = array('Subday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday');
+
+      $datas = [];
+
+      foreach ($daysOfWeek as $key => $value) {
+
+        $colors = array("#FAEDCB","#C9E4DE","#C6DEF1","#DBCDF0","#F2C6DE","#F7D9C4");
+
+        $perDay = [];
+        shuffle($colors);
+
+        foreach ($tmp as $data) {
+
+          if($value==$data['day']){
+
+            $start = date("H:i", strtotime($data['time_start']));
+
+            $end = date("H:i", strtotime($data['time_end']));
+
+            $randomIndex = array_rand($colors);
+
+            // Use the random index to access the randomly selected color
+            $randomColor = $colors[$randomIndex];
+
+            $perDay[] = array(
+
+              // 'id'            => $data['id'],
+
+              // 'code'     => $data['code'],
+
+              'faculty_name'   => $data['faculty_name'],
+
+              'day'   => $data['day'],
+
+              'class_name'        => $data['class_name'],
 
               'room'        => $data['room'],
 

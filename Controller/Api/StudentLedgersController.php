@@ -242,61 +242,131 @@ class StudentLedgersController extends AppController {
 
   public function view($id = null){
 
-    $data = $this->StudentLedger->find('all', array(
+    $data = $this->Student->find('first', array(
 
-        'conditions' => array(
+      'contain' => array(
 
-          'StudentLedger.student_id' => $id,
+        'StudentLedger' => array(
 
-          'StudentLedger.visible' => true
+          'conditions' => array(
 
-        ),
-
-        'contain' => array(
-
-            'Student' => array(
-
-                'conditions' => array(
-
-                    'Student.visible' => true
-
-                ),
-
-                'CollegeProgram' => array(
-
-                    'conditions' => array(
-
-                        'CollegeProgram.visible' => true
-
-                    )
-
-                ),
-
-                'College' => array(
-
-                  'conditions' => array(
-
-                    'College.visible' => true
-
-                  )
-
-                )
-
-            ),
-
-          'AcademicTerm' => array(
-
-            'conditions' => array(
-
-              'AcademicTerm.visible' => true
-
-            )
+            'StudentLedger.visible' => true
 
           ),
 
-        )
+          'order' => array(
 
-      ));
+            'StudentLedger.id' => 'ASC'
+
+          )
+
+        ),
+
+        'CollegeProgram' => array(
+
+          'conditions' => array(
+
+            'CollegeProgram.visible' => true
+
+          )
+
+        ),
+
+        'College' => array(
+
+          'conditions' => array(
+
+            'College.visible' => true
+
+          )
+
+        ),
+
+      ),
+
+      'conditions' => array(
+
+        'Student.id' => $id,
+
+        'Student.visible' => true
+
+      )
+
+    ));
+
+    $academic_term = $this->AcademicTerm->find('all',array(
+
+      'conditions' => array(
+
+        'AcademicTerm.visible' => true,
+
+      ),
+
+      'order' => array(
+
+        'AcademicTerm.chronological_order' => 'ASC'
+
+      )
+
+    ));
+
+    $datas = array();
+
+    if(!empty($academic_term)){
+
+      foreach ($academic_term as $key => $value) {
+
+        $tmp = array();
+        
+        if(!empty($data['StudentLedger'])){
+
+          foreach ($data['StudentLedger'] as $keys => $values) {
+            
+            if($value['AcademicTerm']['id'] == $values['term_id']){
+
+              $tmp[] = array(
+
+                'primary_refno' => $values['primary_refno'],
+
+                'transaction_date' => fdate($values['transaction_date'],'m/d/Y'),
+
+                'debit' => $values['debit'],
+
+                'credit' => $values['credit'],
+
+                'balance' => $values['balance'],
+
+                'transaction_code' => $values['transaction_code'],
+
+              );
+
+              $proceed = 1;
+
+            }else{
+
+              $proceed = 0;
+
+            }
+
+          }
+
+        }
+
+        if($proceed == 1){
+
+          $datas[] = array(
+
+            'academic_term' => $value['AcademicTerm']['school_year'].' '.$value['AcademicTerm']['semester'],
+
+            'sub' => $tmp
+
+          );
+
+        }
+
+      }
+
+    }
 
 
     $response = array(
@@ -304,6 +374,8 @@ class StudentLedgersController extends AppController {
       'ok'   => true,
 
       'data' => $data,
+
+      'datas' => $datas,
 
     );
       
